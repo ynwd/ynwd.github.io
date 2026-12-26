@@ -1,5 +1,10 @@
 [
   {
+    "title": "ynwd.github.io",
+    "description": "Beranda dan portofolio proyek di GitHub.",
+    "url": "https://ynwd.github.io/"
+  },
+  {
     "title": "gatralaya/framework",
     "description": "Golang + React modular monolith framework for building full-stack web apps.",
     "url": "https://github.com/gatralaya/framework"
@@ -11,7 +16,7 @@
   },
   {
     "title": "gatralaya.com",
-    "description": "Gatralaya — project and business management SaaS platform.",
+    "description": "Gatralaya \u2014 project and business management SaaS platform.",
     "url": "https://gatralaya.com/"
   },
   {
