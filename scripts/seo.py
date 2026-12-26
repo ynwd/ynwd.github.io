@@ -130,3 +130,25 @@ def post_content(lang, slug):
     first_para = next((line.strip() for line in body if line.strip()), SITE[lang]["description"])
     iso_date = next((parse_iso_date(line, date_marker) for line in lines if date_marker in line), "")
     return heading, first_para, iso_date
+
+
+def course_content(lang, slug):
+    lines = (ROOT / "course" / lang / f"{slug}.md").read_text(encoding="utf-8").splitlines()
+    marker = SITE["headingMarker"]
+    heading = next((line[len(marker):] for line in lines if line.startswith(marker)), slug)
+    body = [line for line in lines if not line.startswith(marker)]
+    first_para = next((line.strip() for line in body if line.strip()), SITE[lang]["description"])
+    return heading, first_para
+
+
+def postal_address():
+    return {"@type": "PostalAddress", **IDENTITY.get("addressParts", {})}
+
+
+def organization():
+    return {
+        "@type": "EducationalOrganization",
+        "name": SITE_NAME,
+        "url": BASE + "/",
+        "address": postal_address(),
+    }

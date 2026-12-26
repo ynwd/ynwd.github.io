@@ -3,6 +3,7 @@ __pycache__/
 /index.html
 /dist/output.css
 /posts/*/*.html
+/course/*/*.html
 /og-image.png
 /sitemap.xml
 /robots.txt

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Bun">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  
+  <circle cx="680" cy="70" r="170" fill="#f472b6" opacity="0.10"/>
+  <circle cx="110" cy="390" r="180" fill="#f59e0b" opacity="0.10"/>
+  <g stroke="#f472b6" stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <line x1="100" y1="150" x2="220" y2="150"/>
+    <line x1="70" y1="195" x2="210" y2="195"/>
+    <line x1="110" y1="240" x2="230" y2="240"/>
+    <line x1="80" y1="285" x2="190" y2="285"/>
+  </g>
+  <g transform="translate(480 225)">
+    <circle r="128" fill="transparent" stroke="url(#edge)" stroke-width="3"/>
+    <circle r="96" fill="transparent" stroke="#27272a" stroke-width="2"/>
+    <path d="M-58 30 C-70 -18 -46 -62 0 -62 C46 -62 70 -18 58 30 C46 52 -46 52 -58 30 Z" fill="url(#edge)"/>
+    <circle cx="-20" cy="-12" r="6" fill="transparent"/>
+    <circle cx="20" cy="-12" r="6" fill="transparent"/>
+    <path d="M-14 8 Q0 22 14 8" fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g stroke="url(#edge)" stroke-width="6" stroke-linecap="round">
+    <line x1="300" y1="90" x2="350" y2="90"/>
+    <line x1="280" y1="120" x2="330" y2="120"/>
+  </g>
+</svg>

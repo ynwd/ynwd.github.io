@@ -21,6 +21,12 @@ def main():
             title, description, iso_date = post_content(lang, slug)
             urls.append((f"{BASE}/posts/{lang}/{slug}.html", iso_date or None))
 
+    # Courses
+    courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
+    for lang, items in courses.items():
+        for item in items:
+            urls.append((f"{BASE}/course/{lang}/{item['slug']}.html", None))
+
     # sitemap.xml
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')

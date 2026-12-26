@@ -11,15 +11,21 @@ All user-facing text, identity, language codes, and content lists live in JSON/m
 | `site.json` | `baseUrl`, `ogImage`, `languages`, `dateMarker`, `headingMarker`, `icons`, `identity` (`handle`, `avatar`, `url`, `repo`), and per-language copy (`title`, `subtitle`, `footer`, `description`, `sections`, `back`, `close`, `share`, `copied`, `openPost`, `repoLabel`, `errors`) |
 | `posts.json` | Post slugs per language: `{ "id": [...], "en": [...] }` |
 | `portfolio.json` | Portfolio items: `{ title, description, url }` |
+| `courses.json` | Course items per language: `{ slug, title, description, price, amount, thumbnail }` |
 | `posts/<lang>/<slug>.md` | Post content: `# Heading` then `📅 Date` then body |
+| `course/<lang>/<slug>.md` | Course content: `# Heading` then body |
 | `src/post.html` | Single source template for every post detail page (`{{LANG}}` placeholder + empty SEO tags) |
+| `src/course.html` | Single source template for every course detail page (`{{LANG}}` placeholder + empty SEO tags) |
 | `posts/<lang>/<slug>.html` | Generated from `src/post.html` by `scripts/build-posts.py`; never edit directly |
+| `course/<lang>/<slug>.html` | Generated from `src/course.html` by `scripts/build-courses.py`; never edit directly |
 | `og-image.png` | 1200×630 dark zinc social preview card generated from `site.json` (dot grid + concentric arc backdrop, avatar, title/subtitle, complete footer with GitHub icon + `identity.repo`) |
 
 Generator scripts keep config and shipped HTML in sync:
 - `python3 scripts/og-image.py` renders `og-image.png` from `site.json` (title, subtitle, footer, identity avatar, languages) using the same zinc palette as the site.
 - `python3 scripts/build-meta.py` fills static `<title>`, `description`, `og:*`, `twitter:*`, and `canonical` tags in root `index.html`.
 - `python3 scripts/build-posts.py` renders one static `posts/<lang>/<slug>.html` per entry in `posts.json` from `src/post.html`, with `<html lang>`, `robots`, canonical, OG/Twitter tags, `article:*`, `og:locale`, `hreflang` alternates, `<time datetime>`, and `BlogPosting` JSON-LD derived from `site.json` and the post markdown; stale generated `.html` files are removed. Shared helpers live in `scripts/seo.py`.
+- `python3 scripts/build-courses.py` renders one static `course/<lang>/<slug>.html` per entry in `courses.json` from `src/course.html`, with canonical, OG/Twitter tags, `og:locale`, `hreflang` alternates, and `Course` JSON-LD; stale generated `.html` files are removed.
+- `python3 scripts/build-sitemap.py` generates root `sitemap.xml` (home, posts, courses) and `robots.txt` from `site.json`, `posts.json`, and `courses.json`.
 - **Social crawlers do not execute JS**, so static tags must be present in raw HTML; JS only overrides language-dependent tags in-browser. `npm run build` runs both `build-meta.py` and `build-posts.py` after any copy or post change.
 
 If a new JSON asset is fetched by the browser, add `--mount=/<file>:./<file>` to the `dev` script in `package.json` (live-server serves `src` as root). Production serves the whole repo from root, so no extra config is needed there.
@@ -99,6 +105,7 @@ Current visual language: dark, minimalist, compact, monochrome zinc. One shared 
 - **Add a post:** create `posts/id/<slug>.md` and `posts/en/<slug>.md`, add `<slug>` to both arrays in `posts.json`, then run `npm run build` to generate `posts/<lang>/<slug>.html` from `src/post.html` with full SEO tags.
 - **Remove a post:** remove `<slug>` from `posts.json` and run `npm run build` (stale generated `.html` is deleted automatically).
 - **Add a portfolio item:** append `{ "title", "description", "url" }` to `portfolio.json`.
+- **Add a course:** create `course/id/<slug>.md` and `course/en/<slug>.md`, add matching `{ slug, title, description, price, amount, thumbnail }` to both arrays in `courses.json`, then run `npm run build`.
 
 ## Verify before finishing
 

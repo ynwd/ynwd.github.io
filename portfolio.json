@@ -6,16 +6,16 @@
     "thumbnail": "https://opengraph.githubassets.com/1/ynwd/ynwd.github.io"
   },
   {
-    "title": "gatralaya/framework",
-    "description": "Golang + React modular monolith framework for building full-stack web apps.",
-    "url": "https://github.com/gatralaya/framework",
-    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/framework"
-  },
-  {
     "title": "fastrodev/fastro",
     "description": "High-performance, minimalist web framework for Deno.",
     "url": "https://github.com/fastrodev/fastro",
     "thumbnail": "https://opengraph.githubassets.com/1/fastrodev/fastro"
+  },
+  {
+    "title": "gatralaya/framework",
+    "description": "Golang + React modular monolith framework for building full-stack web apps.",
+    "url": "https://github.com/gatralaya/framework",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/framework"
   },
   {
     "title": "gatralaya.com",
