@@ -1,0 +1,59 @@
+{
+  "baseUrl": "https://ynwd.github.io",
+  "siteName": "ynwd.github.io",
+  "languages": ["id", "en"],
+  "locales": { "id": "id_ID", "en": "en_US" },
+  "dateMarker": "📅",
+  "headingMarker": "# ",
+  "ogImage": "/og-image.png",
+  "icons": {
+    "external": "↗",
+    "close": "✕"
+  },
+  "identity": {
+    "handle": "@ynwd",
+    "avatar": "https://github.com/ynwd.png?size=64",
+    "url": "https://github.com/ynwd",
+    "repo": "https://github.com/ynwd/ynwd.github.io"
+  },
+  "id": {
+    "title": "Cepat Terkirim. Tetap Pragmatis.",
+    "subtitle": "Fokus pada yang penting. Lewati seremoninya.",
+    "footer": "Dikerjakan tanpa seremoni. © 2026",
+    "description": "Panduan dan portfolio tentang pragmatisme dalam development, framework, dan produktivitas engineering.",
+    "sections": {
+      "feed": "Feed",
+      "portfolio": "Portfolio"
+    },
+    "back": "← Beranda",
+    "close": "Tutup",
+    "share": "Salin tautan",
+    "copied": "Tersalin",
+    "openPost": "Buka halaman",
+    "repoLabel": "Repositori GitHub",
+    "errors": {
+      "feed": "Gagal memuat feed.",
+      "post": "Gagal memuat artikel."
+    }
+  },
+  "en": {
+    "title": "Ship Fast. Stay Pragmatic.",
+    "subtitle": "Build what matters. Skip the ceremony.",
+    "footer": "Built with pragmatism. © 2026",
+    "description": "Guides and portfolio on pragmatism in development, frameworks, and engineering productivity.",
+    "sections": {
+      "feed": "Feed",
+      "portfolio": "Portfolio"
+    },
+    "back": "← Home",
+    "close": "Close",
+    "share": "Copy link",
+    "copied": "Copied",
+    "openPost": "Open post",
+    "repoLabel": "GitHub repository",
+    "errors": {
+      "feed": "Failed to load feed.",
+      "post": "Failed to load post."
+    }
+  }
+}

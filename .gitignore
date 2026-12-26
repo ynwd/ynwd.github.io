@@ -1,1 +1,6 @@
 node_modules/
+__pycache__/
+/index.html
+/dist/output.css
+/posts/*/*.html
+/og-image.png
