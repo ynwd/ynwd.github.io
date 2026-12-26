@@ -25,3 +25,7 @@ Agent dan skill sangat berguna saat pekerjaan berulang, seperti membuat boilerpl
 Agent tidak selalu memahami konteks bisnis. Skill yang terlalu panjang juga bisa membingungkan. Gunakan keduanya sebagai alat bantu, lalu andalkan penilaian developer untuk keputusan penting.
 
 > Agent dan skill mempercepat kerja, tetapi kualitas tetap bergantung pada review manusia.
+
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+Tertarik menerapkan agent dalam proyek nyata? Ikuti <a href="/course/id/nodejs-bun.html" class="underline">kursus privat Node.js + Bun + Nest.js</a>.
+</div>

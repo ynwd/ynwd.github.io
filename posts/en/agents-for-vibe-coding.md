@@ -34,3 +34,7 @@ The reviewer checks the builder's output. It looks for bugs, standard violations
 Do not merge all roles into one agent. Separating roles makes errors easier to find. Start with small tasks, then expand scope once the flow is stable.
 
 Agents assist, but the final decision stays with the developer.
+
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+Want to apply agents in real projects? Take our <a href="/course/en/nodejs-bun.html" class="underline">private Node.js + Bun + Nest.js course</a>.
+</div>

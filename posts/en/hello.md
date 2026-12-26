@@ -15,3 +15,7 @@ A pragmatic developer focuses on solutions that work, not theoretical perfection
 Pragmatic teams learn faster from user feedback. They do not wait for perfect designs; they release early versions, measure, and refine. This reduces the risk of building features nobody needs.
 
 > Pragmatism is not compromising quality, but focusing on value.
+
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+Want to go deeper? Take our <a href="/course/en/git.html" class="underline">private Git course</a>.
+</div>

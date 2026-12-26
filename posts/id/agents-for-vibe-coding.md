@@ -34,3 +34,7 @@ Reviewer memeriksa hasil builder. Ia mencari bug, pelanggaran standar, dan dampa
 Jangan satukan semua peran dalam satu agent. Pemisahan peran membuat kesalahan lebih mudah ditemukan. Mulai dari tugas kecil, lalu perbesar cakupan setelah alur stabil.
 
 Agent membantu, tetapi keputusan akhir tetap pada developer.
+
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+Tertarik menerapkan agent dalam proyek nyata? Ikuti <a href="/course/id/nodejs-bun.html" class="underline">kursus privat Node.js + Bun + Nest.js</a>.
+</div>

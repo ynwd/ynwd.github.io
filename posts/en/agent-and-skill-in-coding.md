@@ -25,3 +25,7 @@ Agents and skills are useful for repetitive work, such as creating boilerplate, 
 An agent does not always understand business context. A skill that is too long can also confuse. Use both as tools, then rely on developer judgment for important decisions.
 
 > Agents and skills speed up work, but quality still depends on human review.
+
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+Want to apply agents in real projects? Take our <a href="/course/en/nodejs-bun.html" class="underline">private Node.js + Bun + Nest.js course</a>.
+</div>

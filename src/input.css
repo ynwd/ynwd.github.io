@@ -38,3 +38,19 @@
 :root:not(.dark) .course-thumb {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Harmonize prose dividers with the modal border color (subtle). */
+.prose hr {
+  border-color: rgb(228 228 231);
+  border-top-width: 0.5px;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+.prose-invert hr {
+  border-color: rgb(39 39 42);
+  border-top-width: 0.5px;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}

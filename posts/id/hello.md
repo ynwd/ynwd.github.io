@@ -15,3 +15,7 @@ Developer yang pragmatik fokus pada solusi yang bekerja, bukan kesempurnaan teor
 Tim pragmatik lebih cepat belajar dari feedback pengguna. Mereka tidak menunggu desain sempurna, melainkan merilis versi awal, mengukur, lalu menyempurnakan. Ini mengurangi risiko membangun fitur yang tidak dibutuhkan.
 
 > Pragmatisme bukan kompromi kualitas, melainkan fokus pada nilai.
+
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+Tertarik mendalami topik ini? Ikuti <a href="/course/id/git.html" class="underline">kursus privat Git</a>.
+</div>
