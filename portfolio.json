@@ -1,0 +1,22 @@
+[
+  {
+    "title": "gatralaya/framework",
+    "description": "Golang + React modular monolith framework for building full-stack web apps.",
+    "url": "https://github.com/gatralaya/framework"
+  },
+  {
+    "title": "fastrodev/fastro",
+    "description": "High-performance, minimalist web framework for Deno.",
+    "url": "https://github.com/fastrodev/fastro"
+  },
+  {
+    "title": "gatralaya.com",
+    "description": "Gatralaya — project and business management SaaS platform.",
+    "url": "https://gatralaya.com/"
+  },
+  {
+    "title": "collectionstore",
+    "description": "Reusable collection store package for the Gatra framework.",
+    "url": "https://github.com/gatralaya/framework/tree/main/pkg/collectionstore"
+  }
+]

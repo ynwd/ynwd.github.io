@@ -1,0 +1,25 @@
+@plugin "@tailwindcss/typography";
+@import "tailwindcss";
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(75 85 99) rgb(17 24 39);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgb(17 24 39);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgb(75 85 99);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(107 114 128);
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship Fast. Stay Pragmatic.</title>
+<meta name="description" content="Ship Fast. Stay Pragmatic. Panduan dan portfolio tentang pragmatisme dalam development, framework, dan produktivitas engineering.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Ship Fast. Stay Pragmatic.">
+<meta property="og:description" content="Panduan dan portfolio tentang pragmatisme dalam development, framework, dan produktivitas engineering.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/dist/output.css">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-gray-100 antialiased">
+<main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-start px-6 pt-24 sm:pt-16">
+<div class="flex flex-col items-center gap-2">
+<img src="https://github.com/ynwd.png?size=48" alt="ynwd" class="min-w-12 min-h-12 h-12 w-12 mt-1 rounded-full border border-gray-700 bg-gray-700 animate-pulse" style="border-radius:9999px" onload="this.classList.remove('animate-pulse','bg-gray-700')">
+<div class="text-center">
+<h1 id="siteTitle" class="text-4xl font-bold tracking-tight sm:text-5xl">Cepat Terkirim. Tetap Pragmatis.</h1>
+<div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-400 sm:text-base">
+<a href="https://github.com/ynwd" class="text-base text-gray-300 hover:text-white">@ynwd</a>
+<span>·</span>
+<span id="siteMeta">Bangun yang penting. Lewati pameran.</span>
+</div>
+</div>
+</div>
+
+<section class="mt-10">
+<h2 class="text-xl font-semibold">Feed</h2>
+<button id="lang" class="fixed top-4 right-4 rounded border border-gray-600 px-2 py-1 text-xs">ID</button>
+<div id="feed" class="mt-3 flex flex-col gap-2"></div>
+</section>
+
+<section class="mt-10">
+<h2 class="text-xl font-semibold">Portfolio</h2>
+<div id="portfolio" class="mt-3 flex flex-col gap-2"></div>
+</section>
+
+<footer id="footer" class="mt-24 border-t border-gray-800 pt-6 pb-8 text-xs text-gray-500"></footer>
+</main>
+
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+<div class="flex max-h-[85vh] w-[92vw] max-w-2xl flex-col rounded-2xl border border-gray-700 bg-gray-900 p-6 text-gray-100 shadow-2xl" style="max-height:85vh">
+<div class="flex items-center justify-between gap-4">
+<h3 id="modalTitle" class="text-lg font-semibold leading-tight"></h3>
+<button id="closeModal" type="button" class="rounded-full p-1 text-gray-400 transition hover:bg-white/10 hover:text-white">✕</button>
+</div>
+<div class="mt-4 min-h-0 flex-1 overflow-y-auto rounded-xl bg-black/30 p-4">
+<div id="modalBody" class="prose prose-invert prose-sm max-w-none text-gray-200"></div>
+</div>
+</div>
+</div>
+
+<script>
+function loadFeed() {
+  const lang = localStorage.getItem('lang') || 'id';
+  const base = lang === 'en' ? '/posts/en' : '/posts/id';
+  const files = [base + '/hello.md', base + '/pragmatic.md'];
+  document.getElementById('lang').textContent = lang.toUpperCase();
+  document.getElementById('siteTitle').textContent = lang === 'en' ? 'Ship Fast. Stay Pragmatic.' : 'Cepat Terkirim. Tetap Pragmatis.';
+  document.getElementById('siteMeta').textContent = lang === 'en' ? 'Build what matters. Skip the ceremony.' : 'Bangun yang penting. Lewati pameran.';
+  const footer = document.getElementById('footer');
+  if (footer) footer.textContent = lang === 'en' ? 'Built with pragmatism. © 2026' : 'Dibangun dengan pragmatisme. © 2026';
+  const el = document.getElementById('feed');
+  el.innerHTML = '<div class="h-[4.5rem] animate-pulse rounded-xl bg-white/10"></div>'.repeat(files.length);
+  Promise.all(files.map(file => fetch(file + '?v=' + Date.now()).then(r => r.text()).then(text => ({file, text}))))
+    .then(results => {
+      el.innerHTML = results.map(r => {
+        const lines = r.text.split('\n');
+        const title = lines.find(l => l.startsWith('# '))?.replace(/^#\s*/, '') || r.file;
+        const date = lines.find(l => l.includes('📅'))?.replace(/^.*📅\s*/, '') || '';
+        const contentLines = lines.filter(l => l.trim() && !l.startsWith('#') && !l.includes('📅'));
+        const snippet = contentLines.slice(0,2).join(' ');
+        return `
+        <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" class="feed-item flex min-h-[4.5rem] flex-col gap-2 rounded-xl border-2 border-gray-600 bg-white/5 px-4 py-3 mb-2 backdrop-blur transition hover:border-gray-500 hover:bg-white/10">
+          <p class="text-sm font-medium">${title}</p>
+          <p class="text-[10px] text-gray-500">${date}</p>
+          <p class="text-xs text-gray-400 line-clamp-2 overflow-hidden">${snippet}</p>
+        </a>
+        `;
+      }).join('');
+    })
+    .catch(err => { el.innerHTML = '<p class="text-xs text-red-400">Failed to load feed.</p>'; console.error(err); });
+}
+
+function openModal(file, title) {
+  fetch(file + '?v=' + Date.now())
+    .then(r => r.text())
+    .then(text => {
+      const lines = text.split('\n');
+      const h = lines.find(l => l.startsWith('# '));
+      const content = lines.filter(l => l !== h && !l.includes('📅')).join('\n');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = (window.marked ? marked.parse(content) : content);
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.add('hidden');
+  document.getElementById('modal').classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+loadFeed();
+document.getElementById('lang').addEventListener('click', () => {
+  const cur = localStorage.getItem('lang') || 'id';
+  localStorage.setItem('lang', cur === 'id' ? 'en' : 'id');
+  loadFeed();
+});
+
+fetch('/portfolio.json')
+  .then(r => r.json())
+  .then(items => {
+    const el = document.getElementById('portfolio');
+    el.innerHTML = '<div class="h-[4.5rem] animate-pulse rounded-xl bg-white/10"></div>'.repeat(2);
+    setTimeout(() => {
+      el.innerHTML = items.map(i => `
+        <a href="${i.url}" class="flex min-h-[4.5rem] items-center justify-between gap-4 rounded-xl border-2 border-gray-600 bg-white/5 px-4 py-3 mb-2 backdrop-blur transition hover:border-gray-500 hover:bg-white/10">
+          <div>
+            <p class="text-sm font-medium">${i.title}</p>
+            <p class="text-xs text-gray-400">${i.description}</p>
+          </div>
+          <span class="text-gray-400">↗</span>
+        </a>
+      `).join('');
+    }, 400);
+  });
+</script>
+</body>
+</html>

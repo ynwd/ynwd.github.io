@@ -1,0 +1,13 @@
+{
+  "name": "ynwd-github-io",
+  "private": true,
+  "scripts": {
+    "dev": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch & npx live-server --port=1313 --no-browser --entry-file=/src/index.html",
+    "build": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --minify && npx html-minifier-terser --collapse-whitespace --remove-comments --minify-css true --minify-js true -o index.html src/index.html"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "tailwindcss": "^4.3.5"
+  }
+}
