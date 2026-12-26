@@ -19,11 +19,15 @@
 <script>document.documentElement.lang = localStorage.getItem('lang') || document.documentElement.lang;</script>
 </head>
 <body class="min-h-screen bg-zinc-950 text-zinc-200 antialiased">
-<main class="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute -top-32 -left-24 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+  <div class="absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+</div>
+<main class="relative mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
 
 <header class="flex items-center justify-between gap-4">
   <div class="flex items-center gap-3">
-    <img id="siteAvatar" src="" alt="" class="h-8 w-8 rounded-full bg-zinc-800 object-cover ring-1 ring-zinc-800">
+    <img id="siteAvatar" src="" alt="" class="h-6 w-6 animate-pulse rounded-full bg-zinc-800 object-cover ring-1 ring-zinc-800" onload="this.classList.remove('animate-pulse')" onerror="this.classList.remove('animate-pulse')">
     <a id="siteHandle" href="" class="text-sm font-medium text-zinc-300 transition hover:text-white"></a>
   </div>
   <button id="lang" type="button" class="rounded-md border border-zinc-800 px-2 py-1 text-[11px] font-medium tracking-wide text-zinc-400 transition hover:border-zinc-700 hover:text-zinc-200"></button>
@@ -56,13 +60,30 @@
   <div class="flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
     <div class="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3">
       <h3 id="modalTitle" class="text-sm font-medium text-zinc-100"></h3>
-      <div class="flex shrink-0 items-center gap-3">
-        <a id="modalPermalink" href="" class="text-xs text-zinc-500 transition hover:text-zinc-200"></a>
-        <button id="closeModal" type="button" aria-label="" class="rounded p-1 text-zinc-500 transition hover:text-zinc-200"></button>
+      <div class="relative shrink-0">
+        <button id="modalMenu" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="" class="rounded p-1 text-zinc-500 transition hover:text-zinc-200"></button>
+        <div id="modalMenuDropdown" role="menu" class="absolute right-0 top-full z-10 mt-1 hidden min-w-[8rem] rounded-md border border-zinc-800 bg-zinc-950 py-1">
+          <a id="modalPermalink" role="menuitem" href="" class="block px-3 py-2 text-xs text-zinc-400 transition hover:bg-zinc-900/60 hover:text-zinc-200"></a>
+          <button id="closeModal" role="menuitem" type="button" class="block w-full px-3 py-2 text-left text-xs text-zinc-400 transition hover:bg-zinc-900/60 hover:text-zinc-200"></button>
+        </div>
       </div>
     </div>
     <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
       <div id="modalBody" class="prose prose-invert prose-sm max-w-none prose-headings:font-semibold prose-headings:text-zinc-100 prose-p:text-zinc-400 prose-a:text-zinc-200 prose-strong:text-zinc-200 prose-blockquote:border-zinc-700 prose-blockquote:text-zinc-400"></div>
+    </div>
+  </div>
+</div>
+
+<div id="portfolioModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle">
+  <div class="flex max-h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950">
+    <div class="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-3">
+      <h3 id="portfolioModalTitle" class="text-sm font-medium text-zinc-100"></h3>
+      <button id="portfolioClose" type="button" aria-label="" class="rounded p-1 text-zinc-500 transition hover:text-zinc-200"></button>
+    </div>
+    <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+      <div id="portfolioModalThumb" class="mb-4 overflow-hidden rounded-md border border-zinc-800 bg-zinc-900"></div>
+      <p id="portfolioModalDesc" class="text-sm text-zinc-400"></p>
+      <a id="portfolioModalCta" href="" target="_blank" rel="noopener noreferrer" class="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-zinc-700 hover:text-white"></a>
     </div>
   </div>
 </div>
@@ -104,8 +125,15 @@ function applyConfig() {
   repo.setAttribute('aria-label', copy.repoLabel);
   document.getElementById('feedHeading').textContent = copy.sections.feed;
   document.getElementById('portfolioHeading').textContent = copy.sections.portfolio;
+  document.getElementById('modalMenu').textContent = siteConfig.icons.more;
+  document.getElementById('modalMenu').setAttribute('aria-label', copy.more);
   document.getElementById('modalPermalink').textContent = `${copy.openPost} ${siteConfig.icons.external}`;
-  document.getElementById('closeModal').textContent = siteConfig.icons.close;
+  const portfolioClose = document.getElementById('portfolioClose');
+  if (portfolioClose) {
+    portfolioClose.textContent = siteConfig.icons.close;
+    portfolioClose.setAttribute('aria-label', copy.close);
+  }
+  document.getElementById('closeModal').textContent = copy.close;
   document.getElementById('closeModal').setAttribute('aria-label', copy.close);
 }
 
@@ -124,9 +152,19 @@ function loadFeed() {
         const date = lines.find(l => l.includes(siteConfig.dateMarker))?.split(siteConfig.dateMarker).pop().trim() || '';
         const contentLines = lines.filter(l => l.trim() && !l.startsWith(siteConfig.headingMarker.trim()) && !l.includes(siteConfig.dateMarker));
         const snippet = contentLines.slice(0,2).join(' ');
+        const imgMatch = r.text.match(/!\[[^\]]*\]\(([^)]+)\)/);
+        let thumb = imgMatch ? imgMatch[1].trim() : (siteConfig.ogImage || '');
+        if (thumb && !/^https?:\/\//.test(thumb) && !thumb.startsWith('/')) {
+          const lang = r.file.split('/')[2];
+          thumb = '/posts/' + lang + '/' + thumb.replace(/^\.\//, '');
+        }
+        const thumbHtml = thumb
+          ? `<img src="${thumb}" alt="" class="feed-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-800 bg-zinc-900">`
+          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-xs text-zinc-600 ring-1 ring-zinc-800">${siteConfig.icons.external}</div>`;
         return `
-        <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" data-file="${r.file}" class="feed-item group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-3 transition hover:bg-zinc-900/60">
-          <div class="min-w-0">
+        <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" data-file="${r.file}" class="feed-item group -mx-2 flex w-full items-center gap-4 rounded-md px-2 py-3 text-left transition hover:bg-zinc-900/60">
+          ${thumbHtml}
+          <div class="min-w-0 flex-1">
             <div class="flex items-baseline gap-2">
               <p class="truncate text-sm font-medium text-zinc-200 transition group-hover:text-white">${title}</p>
               <span class="hidden shrink-0 text-[11px] text-zinc-600 sm:inline">${date}</span>
@@ -137,28 +175,93 @@ function loadFeed() {
         </a>
         `;
       }).join('');
+      el.querySelectorAll('.feed-thumb').forEach(img => {
+        img.addEventListener('error', () => {
+          const ph = document.createElement('div');
+          ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-xs text-zinc-600 ring-1 ring-zinc-800';
+          ph.textContent = siteConfig.icons.external;
+          img.replaceWith(ph);
+        });
+      });
     })
     .catch(err => { el.innerHTML = `<p class="py-3 text-xs text-red-400">${copy.errors.feed}</p>`; console.error(err); });
+}
+
+let portfolioItems = [];
+
+function portfolioThumb(item) {
+  return item.thumbnail || item.image || item.cover || item.preview || '';
 }
 
 function loadPortfolio() {
   fetch('/portfolio.json')
     .then(r => r.json())
     .then(items => {
+      portfolioItems = items;
       const el = document.getElementById('portfolio');
       el.innerHTML = '<div class="h-14 animate-pulse rounded-md bg-zinc-900"></div>';
       setTimeout(() => {
-        el.innerHTML = items.map(i => `
-          <a href="${i.url}" target="_blank" rel="noopener noreferrer" class="group -mx-2 flex items-center justify-between gap-4 rounded-md px-2 py-3 transition hover:bg-zinc-900/60">
-            <div class="min-w-0">
+        el.innerHTML = items.map((i, idx) => {
+          const t = portfolioThumb(i);
+          const thumb = t
+            ? `<img src="${t}" alt="" class="portfolio-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-800 bg-zinc-900">`
+            : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-xs text-zinc-600 ring-1 ring-zinc-800">${siteConfig.icons.external}</div>`;
+          return `
+          <button type="button" data-portfolio-index="${idx}" class="portfolio-item group -mx-2 flex w-full items-center gap-4 rounded-md px-2 py-3 text-left transition hover:bg-zinc-900/60">
+            ${thumb}
+            <div class="min-w-0 flex-1">
               <p class="truncate text-sm font-medium text-zinc-200 transition group-hover:text-white">${i.title}</p>
               <p class="mt-1 truncate text-xs text-zinc-500">${i.description}</p>
             </div>
             <span class="shrink-0 text-xs text-zinc-700 transition group-hover:text-zinc-400">${siteConfig.icons.external}</span>
-          </a>
-        `).join('');
+          </button>
+          `;
+        }).join('');
+        el.querySelectorAll('.portfolio-thumb').forEach(img => {
+          img.addEventListener('error', () => {
+            const ph = document.createElement('div');
+            ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-xs text-zinc-600 ring-1 ring-zinc-800';
+            ph.textContent = siteConfig.icons.external;
+            img.replaceWith(ph);
+          });
+        });
       }, 400);
     });
+}
+
+function openPortfolioModal(index) {
+  const item = portfolioItems[index];
+  if (!item) return;
+  const copy = siteConfig[currentLang()];
+  document.getElementById('portfolioModalTitle').textContent = item.title;
+  document.getElementById('portfolioModalDesc').textContent = item.description;
+  const cta = document.getElementById('portfolioModalCta');
+  cta.href = item.url;
+  cta.textContent = `${copy.visit} ${siteConfig.icons.external}`;
+  const thumbBox = document.getElementById('portfolioModalThumb');
+  const src = portfolioThumb(item);
+  thumbBox.innerHTML = '';
+  if (src) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = item.title;
+    img.className = 'h-40 w-full object-cover';
+    img.onerror = () => { thumbBox.innerHTML = '<div class="flex h-40 items-center justify-center text-xs text-zinc-600">' + siteConfig.icons.external + '</div>'; };
+    thumbBox.appendChild(img);
+  } else {
+    thumbBox.innerHTML = '<div class="flex h-40 items-center justify-center text-xs text-zinc-600">' + siteConfig.icons.external + '</div>';
+  }
+  const modal = document.getElementById('portfolioModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePortfolioModal() {
+  const modal = document.getElementById('portfolioModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.body.style.overflow = '';
 }
 
 function openModal(file, title) {
@@ -184,6 +287,24 @@ function closeModal() {
   modal.classList.add('hidden');
   modal.classList.remove('flex');
   document.body.style.overflow = '';
+  const dropdown = document.getElementById('modalMenuDropdown');
+  if (dropdown) dropdown.classList.add('hidden');
+  const menu = document.getElementById('modalMenu');
+  if (menu) menu.setAttribute('aria-expanded', 'false');
+}
+
+function toggleModalMenu(force) {
+  const dropdown = document.getElementById('modalMenuDropdown');
+  const menu = document.getElementById('modalMenu');
+  if (!dropdown || !menu) return;
+  const open = (force !== undefined) ? force : dropdown.classList.contains('hidden');
+  if (open) {
+    dropdown.classList.remove('hidden');
+    menu.setAttribute('aria-expanded', 'true');
+  } else {
+    dropdown.classList.add('hidden');
+    menu.setAttribute('aria-expanded', 'false');
+  }
 }
 
 Promise.all([
@@ -207,9 +328,26 @@ Promise.all([
     e.preventDefault();
     openModal(item.dataset.file, item.dataset.title);
   });
+  document.getElementById('portfolio').addEventListener('click', e => {
+    const item = e.target.closest('.portfolio-item');
+    if (!item) return;
+    e.preventDefault();
+    openPortfolioModal(Number(item.dataset.portfolioIndex));
+  });
+  document.getElementById('modalMenu').addEventListener('click', e => { e.stopPropagation(); toggleModalMenu(); });
   document.getElementById('closeModal').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.getElementById('portfolioClose').addEventListener('click', closePortfolioModal);
+  document.getElementById('portfolioModal').addEventListener('click', e => { if (e.target.id === 'portfolioModal') closePortfolioModal(); });
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('modalMenu');
+    const dropdown = document.getElementById('modalMenuDropdown');
+    if (!menu || !dropdown) return;
+    if (menu.contains(e.target) || dropdown.contains(e.target)) return;
+    dropdown.classList.add('hidden');
+    menu.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePortfolioModal(); } });
 }).catch(err => console.error(err));
 </script>
 </body>

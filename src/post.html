@@ -29,7 +29,11 @@
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body class="min-h-screen bg-zinc-950 text-zinc-200 antialiased">
-<main class="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute -top-32 -left-24 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+  <div class="absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+</div>
+<main class="relative mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
 
 <header class="flex items-center justify-between gap-4">
   <a id="back" href="/" class="text-xs text-zinc-500 transition hover:text-zinc-200"></a>
