@@ -24,7 +24,15 @@ TEXT = "#f4f4f5"      # zinc-100
 HANDLE = "#d4d4d8"    # zinc-300
 MUTED = "#a1a1aa"     # zinc-400
 FAINT = "#71717a"     # zinc-500
-FONT_PATH = "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf"
+FONT_CANDIDATES = (
+    "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+)
+FONT_PATH = next((path for path in FONT_CANDIDATES if Path(path).is_file()), None)
+if FONT_PATH is None:
+    raise RuntimeError("No supported TrueType font found for og-image generation")
 GITHUB_PATH = (
     "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 "
     "0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13"
@@ -43,7 +51,10 @@ def px(value):
 
 def font(size, weight="Regular"):
     f = ImageFont.truetype(FONT_PATH, size * S)
-    f.set_variation_by_name(weight)
+    try:
+        f.set_variation_by_name(weight)
+    except (AttributeError, OSError, ValueError):
+        pass
     return f
 
 
