@@ -33,3 +33,8 @@
   background: rgb(63 63 70);
   color: white;
 }
+
+/* Course thumbnails are dark SVGs; flip them to the light palette when the dark class is off. */
+:root:not(.dark) .course-thumb {
+  filter: invert(1) hue-rotate(180deg);
+}

@@ -1,15 +1,9 @@
 [
   {
     "title": "ynwd.github.io",
-    "description": "Beranda dan portofolio proyek di GitHub.",
+    "description": "Beranda dan repositori proyek di GitHub.",
     "url": "https://github.com/ynwd/ynwd.github.io",
     "thumbnail": "https://opengraph.githubassets.com/1/ynwd/ynwd.github.io"
-  },
-  {
-    "title": "fastrodev/fastro",
-    "description": "High-performance, minimalist web framework for Deno.",
-    "url": "https://github.com/fastrodev/fastro",
-    "thumbnail": "https://opengraph.githubassets.com/1/fastrodev/fastro"
   },
   {
     "title": "gatralaya/framework",

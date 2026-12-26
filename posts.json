@@ -1,4 +1,14 @@
 {
-  "id": ["hello", "pragmatic"],
-  "en": ["hello", "pragmatic"]
+  "id": [
+    "hello",
+    "pragmatic",
+    "agent-and-skill-in-coding",
+    "agents-for-vibe-coding"
+  ],
+  "en": [
+    "hello",
+    "pragmatic",
+    "agent-and-skill-in-coding",
+    "agents-for-vibe-coding"
+  ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="JavaScript">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" data-tabler="code" aria-label="HTML + CSS + JavaScript">
   <defs>
     <radialGradient id="bg" cx="50%" cy="45%" r="75%">
       <stop offset="0%" stop-color="#18181b"/>
@@ -6,15 +6,22 @@
     </radialGradient>
     <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
   </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
   
   <circle cx="130" cy="80" r="170" fill="#8b5cf6" opacity="0.10"/>
   <circle cx="680" cy="380" r="180" fill="#06b6d4" opacity="0.10"/>
   <g transform="translate(400 225)">
     <circle r="128" fill="transparent" stroke="url(#edge)" stroke-width="3"/>
     <circle r="96" fill="transparent" stroke="#27272a" stroke-width="2"/>
-    <path d="M18 -84 L-38 6 L2 6 L-16 84 L44 -12 L4 -12 Z" fill="url(#edge)"/>
+    <!-- Tabler Icons: code (https://tabler.io/icons/detail/code) -->
+    <g transform="scale(5.5) translate(-12 -12)" fill="none" stroke="url(#edge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 8l-4 4l4 4" />
+      <path d="M17 8l4 4l-4 4" />
+      <path d="M14 4l-4 16" />
+    </g>
   </g>
 </svg>

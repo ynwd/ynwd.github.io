@@ -31,7 +31,10 @@
 
 <header class="flex items-center justify-between gap-4">
   <div class="flex items-center gap-3">
-    <img id="siteAvatar" src="" alt="" class="h-6 w-6 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800 object-cover ring-1 ring-zinc-200 dark:ring-zinc-800" onload="this.classList.remove('animate-pulse')" onerror="this.classList.remove('animate-pulse')">
+    <div class="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-zinc-200 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-800">
+      <div id="siteAvatarSkeleton" class="absolute inset-0 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+      <img id="siteAvatar" alt="" class="absolute inset-0 hidden h-full w-full rounded-full object-cover">
+    </div>
     <span id="siteHandle" class="text-sm font-medium text-zinc-700 dark:text-zinc-300"></span>
   </div>
   <div class="flex items-center gap-2">
@@ -53,7 +56,7 @@
 <section class="mt-8">
   <h2 id="coursesHeading" class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] font-medium uppercase tracking-widest text-zinc-500"></h2>
   <p id="coursesNote" class="mt-2 text-xs text-zinc-500 dark:text-zinc-500"></p>
-  <div id="courses" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+  <div id="courses" class="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2"></div>
   <a id="coursesCta" href="" target="_blank" rel="noopener noreferrer" class="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 px-3 py-2 text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"></a>
 </section>
 
@@ -142,8 +145,22 @@ function applyConfig() {
     }
   }
   const avatar = document.getElementById('siteAvatar');
-  avatar.src = identity.avatar;
+  const avatarSkeleton = document.getElementById('siteAvatarSkeleton');
   avatar.alt = identity.handle.replace(/^@/, '');
+  if (avatar.dataset.src !== identity.avatar) {
+    avatar.dataset.src = identity.avatar;
+    avatar.classList.add('hidden');
+    avatarSkeleton.classList.remove('hidden');
+    avatar.onload = () => {
+      avatar.classList.remove('hidden');
+      avatarSkeleton.classList.add('hidden');
+    };
+    avatar.onerror = () => {
+      avatar.classList.add('hidden');
+      avatarSkeleton.classList.remove('hidden');
+    };
+    avatar.src = identity.avatar;
+  }
   const handle = document.getElementById('siteHandle');
   handle.textContent = identity.handle;
   document.getElementById('siteTitle').textContent = copy.title;
@@ -238,7 +255,7 @@ function loadCourses() {
         <a href="/course/${lang}/${c.slug}.html" class="group flex flex-col rounded-md border border-zinc-200 dark:border-zinc-800 p-4 transition hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900/60">
           <img src="${c.thumbnail || ''}" alt="" class="course-thumb mb-3 h-28 w-full rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">
           <p class="text-sm font-medium text-zinc-900 dark:text-zinc-200 transition group-hover:text-zinc-950 dark:group-hover:text-white">${c.title}</p>
-          <p class="mt-1 flex-1 text-xs text-zinc-600 dark:text-zinc-500">${c.description}</p>
+          <p class="mt-1 flex-1 text-xs text-zinc-600 dark:text-zinc-500 line-clamp-3 sm:line-clamp-none">${c.description}</p>
           <p class="mt-3 text-xs font-medium text-zinc-800 dark:text-zinc-300">${c.price}</p>
         </a>
       `).join('');
@@ -304,7 +321,7 @@ function openPortfolioModal(index) {
   document.getElementById('portfolioModalDesc').textContent = item.description;
   const cta = document.getElementById('portfolioModalCta');
   cta.href = item.url;
-  cta.textContent = `${copy.visit} ${siteConfig.icons.external}`;
+  cta.innerHTML = `${copy.visit} ${siteConfig.icons.externalLink}`;
   const thumbBox = document.getElementById('portfolioModalThumb');
   const src = portfolioThumb(item);
   thumbBox.innerHTML = '';

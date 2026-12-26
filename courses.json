@@ -1,166 +1,102 @@
 {
   "id": [
     {
-      "slug": "html",
-      "title": "HTML",
-      "description": "Kursus privat offline HTML di Tulungagung (maks. 3 peserta): struktur dokumen, semantik, form, dan aksesibilitas.",
-      "price": "Rp 750.000",
-      "amount": 750000,
-      "thumbnail": "/course/thumbnails/html.svg"
+      "slug": "git",
+      "title": "Git",
+      "description": "Kursus privat offline Git dasar di Tulungagung (maks. 3 peserta): init, commit, branch, merge, dan alur kerja GitHub. Terintegrasi prompt & vibe coding.",
+      "price": "Rp 500.000",
+      "amount": 500000,
+      "thumbnail": "/course/thumbnails/git.svg"
     },
     {
-      "slug": "css",
-      "title": "CSS",
-      "description": "Kursus privat offline CSS di Tulungagung (maks. 3 peserta): layout modern, flexbox, grid, responsif, dan animasi.",
-      "price": "Rp 750.000",
-      "amount": 750000,
-      "thumbnail": "/course/thumbnails/css.svg"
-    },
-    {
-      "slug": "tailwindcss",
-      "title": "Tailwind CSS",
-      "description": "Kursus privat offline Tailwind CSS di Tulungagung (maks. 3 peserta): utility class, komponen, tema, dan desain responsif.",
+      "slug": "html-css-javascript",
+      "title": "HTML + CSS + JavaScript",
+      "description": "Kursus privat offline HTML, CSS, Tailwind CSS, dan JavaScript di Tulungagung (maks. 3 peserta): struktur & semantik, layout responsif, hingga interaksi dan async. Terintegrasi prompt & vibe coding.",
       "price": "Rp 1.000.000",
       "amount": 1000000,
-      "thumbnail": "/course/thumbnails/tailwindcss.svg"
+      "thumbnail": "/course/thumbnails/html-css-javascript.svg"
     },
     {
-      "slug": "javascript",
-      "title": "JavaScript",
-      "description": "Kursus privat offline JavaScript di Tulungagung (maks. 3 peserta): dasar bahasa, DOM, async, dan pola praktis.",
-      "price": "Rp 1.500.000",
-      "amount": 1500000,
-      "thumbnail": "/course/thumbnails/javascript.svg"
+      "slug": "typescript-reactjs",
+      "title": "TypeScript + React.js",
+      "description": "Kursus privat offline TypeScript dan React.js di Tulungagung (maks. 3 peserta): tipe aman, komponen, hooks, routing, dan integrasi API. Terintegrasi prompt & vibe coding.",
+      "price": "Rp 1.000.000",
+      "amount": 1000000,
+      "thumbnail": "/course/thumbnails/typescript-reactjs.svg"
     },
     {
-      "slug": "typescript",
-      "title": "TypeScript",
-      "description": "Kursus privat offline TypeScript di Tulungagung (maks. 3 peserta): tipe, generics, dan pola kode aman untuk proyek nyata.",
-      "price": "Rp 1.750.000",
-      "amount": 1750000,
-      "thumbnail": "/course/thumbnails/typescript.svg"
-    },
-    {
-      "slug": "reactjs",
-      "title": "React.js",
-      "description": "Kursus privat offline React.js di Tulungagung (maks. 3 peserta): komponen, state, hooks, routing, dan aplikasi web modern.",
-      "price": "Rp 2.000.000",
-      "amount": 2000000,
-      "thumbnail": "/course/thumbnails/reactjs.svg"
-    },
-    {
-      "slug": "nodejs",
-      "title": "Node.js",
-      "description": "Kursus privat offline Node.js di Tulungagung (maks. 3 peserta): runtime JavaScript, HTTP server, Express, dan backend API.",
-      "price": "Rp 2.250.000",
-      "amount": 2250000,
-      "thumbnail": "/course/thumbnails/nodejs.svg"
-    },
-    {
-      "slug": "bun",
-      "title": "Bun",
-      "description": "Kursus privat offline Bun di Tulungagung (maks. 3 peserta): runtime JavaScript/TypeScript, package manager, bundler, dan server cepat.",
-      "price": "Rp 2.500.000",
-      "amount": 2500000,
-      "thumbnail": "/course/thumbnails/bun.svg"
+      "slug": "nodejs-bun",
+      "title": "Node.js + Bun + Nest.js",
+      "description": "Kursus privat offline Node.js, Bun, dan Nest.js di Tulungagung (maks. 3 peserta): runtime, REST API, Express, Nest.js, bundler, dan server cepat. Terintegrasi prompt & vibe coding.",
+      "price": "Rp 1.000.000",
+      "amount": 1000000,
+      "thumbnail": "/course/thumbnails/nodejs-bun.svg"
     },
     {
       "slug": "golang",
-      "title": "Golang",
-      "description": "Kursus privat offline Golang di Tulungagung (maks. 3 peserta): sintaks, concurrency, dan membangun layanan backend.",
-      "price": "Rp 2.000.000",
-      "amount": 2000000,
+      "title": "Golang + Modular Monolith + Collection Store",
+      "description": "Kursus privat offline Golang, Modular Monolith, dan Collection Store di Tulungagung (maks. 3 peserta): sintaks, concurrency, layanan backend, modular monolith, dan collection store. Terintegrasi prompt & vibe coding.",
+      "price": "Rp 1.000.000",
+      "amount": 1000000,
       "thumbnail": "/course/thumbnails/golang.svg"
     },
     {
-      "slug": "artificial-intelligence",
-      "title": "Kecerdasan Artifisial",
-      "description": "Kursus privat offline Artificial Intelligence di Tulungagung (maks. 3 peserta): dasar machine learning, prompt engineering, dan penerapan praktis.",
-      "price": "Rp 3.500.000",
-      "amount": 3500000,
-      "thumbnail": "/course/thumbnails/artificial-intelligence.svg"
+      "slug": "deployment-gce",
+      "title": "Deployment ke GCE Secara Gratis",
+      "description": "Kursus privat offline deployment aplikasi ke Google Compute Engine (GCE) secara gratis di Tulungagung (maks. 3 peserta): instance, SSH, firewall, deploy, domain, dan HTTPS. Terintegrasi prompt & vibe coding.",
+      "price": "Rp 500.000",
+      "amount": 500000,
+      "thumbnail": "/course/thumbnails/deployment-gce.svg"
     }
   ],
   "en": [
     {
-      "slug": "html",
-      "title": "HTML",
-      "description": "Private offline HTML course in Tulungagung (max. 3 participants): document structure, semantics, forms, and accessibility.",
-      "price": "IDR 750,000",
-      "amount": 750000,
-      "thumbnail": "/course/thumbnails/html.svg"
+      "slug": "git",
+      "title": "Git",
+      "description": "Private offline Git basics course in Tulungagung (max. 3 participants): init, commit, branch, merge, and a GitHub workflow. Includes prompt & vibe coding.",
+      "price": "IDR 500,000",
+      "amount": 500000,
+      "thumbnail": "/course/thumbnails/git.svg"
     },
     {
-      "slug": "css",
-      "title": "CSS",
-      "description": "Private offline CSS course in Tulungagung (max. 3 participants): modern layout, flexbox, grid, responsive design, and animation.",
-      "price": "IDR 750,000",
-      "amount": 750000,
-      "thumbnail": "/course/thumbnails/css.svg"
-    },
-    {
-      "slug": "tailwindcss",
-      "title": "Tailwind CSS",
-      "description": "Private offline Tailwind CSS course in Tulungagung (max. 3 participants): utility classes, components, theming, and responsive design.",
+      "slug": "html-css-javascript",
+      "title": "HTML + CSS + JavaScript",
+      "description": "Private offline HTML, CSS, Tailwind CSS, and JavaScript course in Tulungagung (max. 3 participants): structure and semantics, responsive layout, to interactivity and async. Includes prompt & vibe coding.",
       "price": "IDR 1,000,000",
       "amount": 1000000,
-      "thumbnail": "/course/thumbnails/tailwindcss.svg"
+      "thumbnail": "/course/thumbnails/html-css-javascript.svg"
     },
     {
-      "slug": "javascript",
-      "title": "JavaScript",
-      "description": "Private offline JavaScript course in Tulungagung (max. 3 participants): language basics, DOM, async, and practical patterns.",
-      "price": "IDR 1,500,000",
-      "amount": 1500000,
-      "thumbnail": "/course/thumbnails/javascript.svg"
+      "slug": "typescript-reactjs",
+      "title": "TypeScript + React.js",
+      "description": "Private offline TypeScript and React.js course in Tulungagung (max. 3 participants): safe typing, components, hooks, routing, and API integration. Includes prompt & vibe coding.",
+      "price": "IDR 1,000,000",
+      "amount": 1000000,
+      "thumbnail": "/course/thumbnails/typescript-reactjs.svg"
     },
     {
-      "slug": "typescript",
-      "title": "TypeScript",
-      "description": "Private offline TypeScript course in Tulungagung (max. 3 participants): types, generics, and safe code patterns for real projects.",
-      "price": "IDR 1,750,000",
-      "amount": 1750000,
-      "thumbnail": "/course/thumbnails/typescript.svg"
-    },
-    {
-      "slug": "reactjs",
-      "title": "React.js",
-      "description": "Private offline React.js course in Tulungagung (max. 3 participants): components, state, hooks, routing, and modern web apps.",
-      "price": "IDR 2,000,000",
-      "amount": 2000000,
-      "thumbnail": "/course/thumbnails/reactjs.svg"
-    },
-    {
-      "slug": "nodejs",
-      "title": "Node.js",
-      "description": "Private offline Node.js course in Tulungagung (max. 3 participants): JavaScript runtime, HTTP servers, Express, and backend APIs.",
-      "price": "IDR 2,250,000",
-      "amount": 2250000,
-      "thumbnail": "/course/thumbnails/nodejs.svg"
-    },
-    {
-      "slug": "bun",
-      "title": "Bun",
-      "description": "Private offline Bun course in Tulungagung (max. 3 participants): JavaScript/TypeScript runtime, package manager, bundler, and fast servers.",
-      "price": "IDR 2,500,000",
-      "amount": 2500000,
-      "thumbnail": "/course/thumbnails/bun.svg"
+      "slug": "nodejs-bun",
+      "title": "Node.js + Bun + Nest.js",
+      "description": "Private offline Node.js, Bun, and Nest.js course in Tulungagung (max. 3 participants): runtimes, REST APIs, Express, Nest.js, bundler, and fast servers. Includes prompt & vibe coding.",
+      "price": "IDR 1,000,000",
+      "amount": 1000000,
+      "thumbnail": "/course/thumbnails/nodejs-bun.svg"
     },
     {
       "slug": "golang",
-      "title": "Golang",
-      "description": "Private offline Golang course in Tulungagung (max. 3 participants): syntax, concurrency, and building backend services.",
-      "price": "IDR 2,000,000",
-      "amount": 2000000,
+      "title": "Golang + Modular Monolith + Collection Store",
+      "description": "Private offline Golang, Modular Monolith, and Collection Store course in Tulungagung (max. 3 participants): syntax, concurrency, backend services, modular monolith, and collection store. Includes prompt & vibe coding.",
+      "price": "IDR 1,000,000",
+      "amount": 1000000,
       "thumbnail": "/course/thumbnails/golang.svg"
     },
     {
-      "slug": "artificial-intelligence",
-      "title": "Artificial Intelligence",
-      "description": "Private offline Artificial Intelligence course in Tulungagung (max. 3 participants): machine learning basics, prompt engineering, and practical application.",
-      "price": "IDR 3,500,000",
-      "amount": 3500000,
-      "thumbnail": "/course/thumbnails/artificial-intelligence.svg"
+      "slug": "deployment-gce",
+      "title": "Deploy to GCE for Free",
+      "description": "Private offline course on deploying apps to Google Compute Engine (GCE) for free in Tulungagung (max. 3 participants): instances, SSH, firewall, deploy, domain, and HTTPS. Includes prompt & vibe coding.",
+      "price": "IDR 500,000",
+      "amount": 500000,
+      "thumbnail": "/course/thumbnails/deployment-gce.svg"
     }
   ]
 }

@@ -37,7 +37,7 @@
 <main class="relative mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
 
 <header class="flex items-center justify-between gap-4">
-  <a id="back" href="/" class="text-xs text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200"></a>
+  <a id="back" href="/" class="inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200"></a>
   <div class="flex items-center gap-2">
     <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
     <button id="lang" type="button" class="rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
@@ -75,7 +75,7 @@ fetch('/site.json')
     const copy = cfg[lang];
     const langs = cfg.languages;
     const alt = langs[(langs.indexOf(lang) + 1) % langs.length];
-    document.getElementById('back').textContent = copy.back;
+    document.getElementById('back').innerHTML = cfg.icons.back + copy.back;
     document.getElementById('lang').textContent = lang.toUpperCase();
     const themeBtn = document.getElementById('theme');
     if (themeBtn) {
