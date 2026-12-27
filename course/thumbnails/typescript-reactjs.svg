@@ -11,11 +11,8 @@
   </defs>
   <rect width="800" height="450" fill="url(#bg)"/>
   
-  <circle cx="130" cy="80" r="170" fill="#3178c6" opacity="0.10"/>
-  <circle cx="680" cy="380" r="180" fill="#61dafb" opacity="0.10"/>
   <g transform="translate(400 225)">
     <circle r="128" fill="transparent" stroke="url(#edge)" stroke-width="3"/>
-    <circle r="96" fill="transparent" stroke="#27272a" stroke-width="2"/>
     <!-- TypeScript logo 2020 (Wikimedia Commons, public domain): https://commons.wikimedia.org/wiki/File:Typescript_logo_2020.svg -->
     <g transform="translate(-75.7 -36) scale(0.14)">
       <rect fill="#3178c6" height="512" rx="50" width="512"/>

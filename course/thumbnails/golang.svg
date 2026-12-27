@@ -11,11 +11,8 @@
   </defs>
   <rect width="800" height="450" fill="url(#bg)"/>
   
-  <circle cx="700" cy="60" r="170" fill="#00ACD7" opacity="0.10"/>
-  <circle cx="100" cy="400" r="180" fill="#2DBCAF" opacity="0.10"/>
   <g transform="translate(400 225)">
     <circle r="128" fill="transparent" stroke="url(#edge)" stroke-width="3"/>
-    <circle r="96" fill="transparent" stroke="#27272a" stroke-width="2"/>
     <!-- Go Logo Blue (go.dev, Go brand assets): https://go.dev/blog/go-brand/Go-Logo/SVG/Go-Logo_Blue.svg -->
     <g transform="scale(0.52) translate(-127.25 -112.5)">
       <path fill="#00ACD7" d="M40.2,101.1c-0.4,0-0.5-0.2-0.3-0.5l2.1-2.7c0.2-0.3,0.7-0.5,1.1-0.5l35.7,0c0.4,0,0.5,0.3,0.3,0.6 l-1.7,2.6c-0.2,0.3-0.7,0.6-1,0.6L40.2,101.1z"/>
