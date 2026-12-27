@@ -26,5 +26,5 @@ Formal education often moves slowly because its curriculum must pass centralized
 > Formal education still matters, but it must adapt faster so it does not fall behind industry.
 
 <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-Want to close the gap between education and industry? <a href="/#courses" class="underline">Join the pragmatic class</a>.
+Want to close the gap between education and industry? <a href="/course/en/git.html" class="underline">Join the pragmatic class</a>.
 </div>
