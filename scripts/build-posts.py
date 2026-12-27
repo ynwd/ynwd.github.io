@@ -54,10 +54,13 @@ def main():
                 )
             text = set_alternates(text, "\n".join(alternates))
 
+            copy = SITE[lang]
             structured = {
                 "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                "headline": title,
+                "@graph": [
+                    {
+                        "@type": "BlogPosting",
+                        "headline": title,
                 "description": description,
                 "datePublished": iso_date,
                 "inLanguage": LOCALES.get(lang, lang),
@@ -66,6 +69,25 @@ def main():
                 "image": IMAGE,
                 "author": {"@type": "Person", "name": IDENTITY["handle"], "url": IDENTITY["url"]},
                 "publisher": {"@type": "Organization", "name": SITE_NAME, "url": BASE},
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": copy.get("back", "Home"),
+                                "item": BASE + "/",
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": title,
+                                "item": url,
+                            },
+                        ],
+                    },
+                ],
             }
             text = set_jsonld(text, {k: v for k, v in structured.items() if v})
 
