@@ -25,6 +25,6 @@ Pendidikan formal sering bergerak lambat karena kurikulumnya harus melewati pers
 
 > Pendidikan formal tetap penting, tetapi harus lebih cepat beradaptasi agar tidak ketinggalan dari industri.
 
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-Tertarik menutup kesenjangan antara pendidikan dan industri? <a href="/course/id/git.html" class="underline">Gabung kelas pragmatis</a>.
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
+Tertarik menutup kesenjangan antara pendidikan dan industri? <a href="/course/id/git.html" class="underline text-zinc-600 dark:text-zinc-400">Gabung kelas pragmatis</a>.
 </div>

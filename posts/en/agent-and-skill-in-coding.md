@@ -26,6 +26,6 @@ An agent does not always understand business context. A skill that is too long c
 
 > Agents and skills speed up work, but quality still depends on human review.
 
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-Want to apply agents in real projects? Take our <a href="/course/en/nodejs-bun.html" class="underline">private Node.js + Bun + Nest.js course</a>.
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
+Want to apply agents in real projects? Take our <a href="/course/en/nodejs-bun.html" class="underline text-zinc-600 dark:text-zinc-400">private Node.js + Bun + Nest.js course</a>.
 </div>

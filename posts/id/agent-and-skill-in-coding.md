@@ -26,6 +26,6 @@ Agent tidak selalu memahami konteks bisnis. Skill yang terlalu panjang juga bisa
 
 > Agent dan skill mempercepat kerja, tetapi kualitas tetap bergantung pada review manusia.
 
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-Tertarik menerapkan agent dalam proyek nyata? Ikuti <a href="/course/id/nodejs-bun.html" class="underline">kursus privat Node.js + Bun + Nest.js</a>.
+<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
+Tertarik menerapkan agent dalam proyek nyata? Ikuti <a href="/course/id/nodejs-bun.html" class="underline text-zinc-600 dark:text-zinc-400">kursus privat Node.js + Bun + Nest.js</a>.
 </div>
