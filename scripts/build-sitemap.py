@@ -10,31 +10,48 @@ POSTS = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
 
 
 def main():
+    today = date.today().isoformat()
     urls = []
 
     # Home page
-    urls.append((f"{BASE}/", None))
+    urls.append({
+        "loc": f"{BASE}/",
+        "lastmod": today,
+        "changefreq": "weekly",
+        "priority": "1.0",
+    })
 
     # Posts
     for lang in LANGS:
         for slug in POSTS.get(lang, []):
             title, description, iso_date = post_content(lang, slug)
-            urls.append((f"{BASE}/posts/{lang}/{slug}.html", iso_date or None))
+            urls.append({
+                "loc": f"{BASE}/posts/{lang}/{slug}.html",
+                "lastmod": iso_date or today,
+                "changefreq": "monthly",
+                "priority": "0.8",
+            })
 
     # Courses
     courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
     for lang, items in courses.items():
         for item in items:
-            urls.append((f"{BASE}/course/{lang}/{item['slug']}.html", None))
+            urls.append({
+                "loc": f"{BASE}/course/{lang}/{item['slug']}.html",
+                "lastmod": today,
+                "changefreq": "monthly",
+                "priority": "0.9",
+            })
 
     # sitemap.xml
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for url, lastmod in urls:
+    for entry in urls:
         lines.append("  <url>")
-        lines.append(f"    <loc>{url}</loc>")
-        if lastmod:
-            lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        lines.append(f"    <loc>{entry['loc']}</loc>")
+        lines.append(f"    <lastmod>{entry['lastmod']}</lastmod>")
+        lines.append(f"    <changefreq>{entry['changefreq']}</changefreq>")
+        lines.append(f"    <priority>{entry['priority']}</priority>")
         lines.append("  </url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
 <meta name="description" content="">
+<meta name="keywords" content="">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="">
 <meta property="og:type" content="website">
@@ -99,6 +100,8 @@ Promise.all([
   repo.href = cfg.identity.repo;
   repo.setAttribute('aria-label', copy.repoLabel);
   document.getElementById('coursePriceNote').textContent = copy.priceNote;
+  const courseKeywordsMeta = document.querySelector('meta[name="keywords"]');
+  if (courseKeywordsMeta) courseKeywordsMeta.content = copy.keywords || '';
   const item = (courses[lang] || []).find(c => c.slug === slug);
   const waMsg = copy.whatsappMessage.replace('{title}', item ? item.title : '');
   const waHref = `https://api.whatsapp.com/send?phone=${cfg.identity.whatsapp}&text=${encodeURIComponent(waMsg)}`;

@@ -42,6 +42,7 @@ def main():
             url = f"{BASE}/course/{lang}/{slug}.html"
             text = template.replace("{{LANG}}", lang)
             text = apply_common(text, title=seo_title, description=description, url=url, image_alt=seo_title)
+            text = set_meta(text, "name", "keywords", SITE[lang].get("keywords", ""), required=False)
             text = set_meta(text, "property", "og:locale", LOCALES.get(lang, lang))
             if alt_locale:
                 text = set_meta(text, "property", "og:locale:alternate", alt_locale)

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
 <meta name="description" content="">
+<meta name="keywords" content="">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="">
 <meta property="og:type" content="article">
@@ -96,6 +97,8 @@ fetch('/site.json')
     const footerAddress = document.getElementById('footerAddress');
     if (footerAddress) footerAddress.textContent = cfg.identity.address;
     document.querySelector('meta[name="description"]').content = copy.description;
+    const postKeywordsMeta = document.querySelector('meta[name="keywords"]');
+    if (postKeywordsMeta) postKeywordsMeta.content = copy.keywords || '';
     document.querySelector('meta[name="twitter:description"]').content = copy.description;
     document.querySelector('link[rel="canonical"]').href = location.href;
     document.querySelector('meta[property="og:url"]').content = location.href;

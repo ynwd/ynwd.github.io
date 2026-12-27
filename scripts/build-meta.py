@@ -15,6 +15,7 @@ from seo import (
     apply_common,
     organization,
     set_jsonld,
+    set_meta,
 )
 
 
@@ -29,6 +30,7 @@ def main():
         url=BASE + "/",
         image_alt=copy["title"],
     )
+    text = set_meta(text, "name", "keywords", copy.get("keywords", ""), required=False)
 
     courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
     items = []
@@ -44,6 +46,8 @@ def main():
             position += 1
 
     org = organization()
+    if copy.get("keywords"):
+        org["keywords"] = copy["keywords"]
     if IDENTITY.get("whatsapp"):
         org["contactPoint"] = {
             "@type": "ContactPoint",

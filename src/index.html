@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title></title>
 <meta name="description" content="">
+<meta name="keywords" content="">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="">
 <meta property="og:description" content="">
@@ -123,6 +124,8 @@ function applyConfig() {
   document.documentElement.lang = lang;
   document.title = copy.title;
   document.querySelector('meta[name="description"]').content = copy.description;
+  const keywordsMeta = document.querySelector('meta[name="keywords"]');
+  if (keywordsMeta) keywordsMeta.content = copy.keywords || '';
   document.querySelector('meta[property="og:title"]').content = copy.title;
   document.querySelector('meta[property="og:description"]').content = copy.description;
   document.querySelector('meta[property="og:url"]').content = location.href;
