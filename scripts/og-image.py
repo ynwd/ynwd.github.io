@@ -125,7 +125,7 @@ d.text((px0 + px(pw / 2), av_y), langs, font=pill_font, fill=FAINT, anchor="mm")
 
 parts = COPY["title"].split(". ")
 lines = [parts[0] + ".", ". ".join(parts[1:])] if len(parts) >= 2 else [COPY["title"]]
-y = 470
+y = 450
 title_font = font(64, "SemiBold")
 for line in lines:
     d.text((px(PAD + 24), px(y)), line, font=title_font, fill=TEXT, anchor="lm")
