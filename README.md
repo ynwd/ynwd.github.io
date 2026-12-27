@@ -38,7 +38,7 @@ Urutan build:
 python3 scripts/og-image.py
 ```
 
-Membuat `og-image.png` (1200×630) dari `site.json` (butuh `Pillow` dan `cairosvg`). Jalankan ulang setelah mengubah judul, subtitle, footer, avatar, atau `identity.repo`.
+Membuat `og-image.png` (1080×1080) dari `site.json` (butuh `Pillow` dan `cairosvg`). Jalankan ulang setelah mengubah judul, subtitle, footer, avatar, atau `identity.repo`.
 
 ## Deploy
 
@@ -50,7 +50,7 @@ Membuat `og-image.png` (1200×630) dari `site.json` (butuh `Pillow` dan `cairosv
 - `posts.json` — daftar slug artikel per bahasa; tiap slug memuat `posts/<lang>/<slug>.md`, sedangkan `posts/<lang>/<slug>.html` di-generate dari `src/post.html`.
 - `portfolio.json` — daftar item portfolio (`title`, `description`, `url`).
 - `src/post.html` — satu template untuk semua halaman detail post.
-- `og-image.png` — kartu pratinjau 1200×630 untuk Open Graph/Twitter, dihasilkan dari `site.json` oleh `python3 scripts/og-image.py`.
+- `og-image.png` — kartu pratinjau 1080×1080 untuk Open Graph/Twitter, dihasilkan dari `site.json` oleh `python3 scripts/og-image.py`.
 - `scripts/seo.py`, `scripts/build-meta.py`, `scripts/build-posts.py` — helper dan generator SEO/HTML statis (dijalankan otomatis oleh `npm run build`).
 
 Aturan layout, konvensi tanpa hardcoded konten, dan alur kerja agent ada di `AGENTS.md` serta skill `.opencode/skills/ynwd-site-content/SKILL.md`.

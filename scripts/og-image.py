@@ -14,7 +14,7 @@ SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 COPY = SITE["id"]
 IDENTITY = SITE["identity"]
 
-W, H, S = 1200, 630, 2
+W, H, S = 1080, 1080, 2
 BG = "#09090b"        # zinc-950
 DOT = "#151518"       # subtle grid texture
 PANEL = "#18181b"     # zinc-900
@@ -58,23 +58,50 @@ def font(size, weight="Regular"):
     return f
 
 
+def wrap_text(text, font_obj, max_width):
+    words = text.split()
+    lines = []
+    current = ""
+    for word in words:
+        test = (current + " " + word).strip()
+        if font_obj.getlength(test) <= max_width:
+            current = test
+        else:
+            if current:
+                lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
+
+
 img = Image.new("RGB", (W * S, H * S), BG)
 d = ImageDraw.Draw(img)
 PAD = 80
 
-# Artistic monochrome backdrop: faint dot grid + concentric arcs from the bottom-right
+# Artistic monochrome backdrop: faint dot grid + soft glow + concentric arcs
 for x in range(40, W, 40):
     for y in range(40, H, 40):
         d.ellipse((px(x) - S, px(y) - S, px(x) + S, px(y) + S), fill=DOT)
+# Soft glow behind the title block
+overlay = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+od = ImageDraw.Draw(overlay)
+img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+d = ImageDraw.Draw(img)
 cx, cy = px(W), px(H)
-for radius in (160, 230, 300, 370, 440, 510, 580, 650, 720):
-    color = BORDER if radius == 370 else PANEL
+for radius in (140, 210, 280, 350, 420, 490, 560, 630, 700):
+    color = BORDER if radius in (350, 560) else PANEL
     box = (cx - px(radius), cy - px(radius), cx + px(radius), cy + px(radius))
     d.arc(box, start=180, end=270, fill=color, width=2 * S)
+# Secondary arcs from the top-left for depth
+cx2, cy2 = px(0), px(0)
+for radius in (120, 190, 260, 330):
+    box = (cx2 - px(radius), cy2 - px(radius), cx2 + px(radius), cy2 + px(radius))
+    d.arc(box, start=0, end=90, fill=PANEL, width=1 * S)
 
 # Header: avatar + handle on the left, language pill on the right
 r = 16
-av_x, av_y = px(PAD + r), px(76)
+av_x, av_y = px(PAD + 24 + r), px(294)
 d.ellipse((av_x - px(r), av_y - px(r), av_x + px(r), av_y + px(r)), fill=PANEL, outline=BORDER, width=2 * S)
 try:
     with urllib.request.urlopen(IDENTITY["avatar"], timeout=8) as resp:
@@ -86,43 +113,45 @@ try:
     img.paste(avatar, (av_x - size // 2, av_y - size // 2), mask)
 except Exception:
     pass
-d.text((px(PAD + 2 * r + 14), av_y), IDENTITY["handle"], font=font(22, "Medium"), fill=HANDLE, anchor="lm")
+d.text((px(PAD + 24 + 2 * r + 14), av_y), IDENTITY["handle"], font=font(24, "Medium"), fill=HANDLE, anchor="lm")
 
 langs = " / ".join(lang.upper() for lang in SITE["languages"])
-pill_font = font(14, "Medium")
+pill_font = font(15, "Medium")
 bbox = d.textbbox((0, 0), langs, font=pill_font)
 pw, ph = (bbox[2] - bbox[0]) // S + 28, 30
-px0, py0 = px(W - PAD - pw), px(76 - ph / 2)
+px0, py0 = px(W - PAD - pw), px(294 - ph / 2)
 d.rounded_rectangle((px0, py0, px0 + px(pw), py0 + px(ph)), radius=px(6), outline=BORDER, width=S)
 d.text((px0 + px(pw / 2), av_y), langs, font=pill_font, fill=FAINT, anchor="mm")
 
-# Title block with a quiet vertical accent rule
-d.rectangle((px(PAD), px(205), px(PAD + 3), px(267)), fill=ACCENT)
 parts = COPY["title"].split(". ")
 lines = [parts[0] + ".", ". ".join(parts[1:])] if len(parts) >= 2 else [COPY["title"]]
-y = 235
-title_font = font(62, "SemiBold")
+y = 384
+title_font = font(64, "SemiBold")
 for line in lines:
     d.text((px(PAD + 24), px(y)), line, font=title_font, fill=TEXT, anchor="lm")
-    y += 82
+    y += 86
 
-d.text((px(PAD + 24), px(y + 18)), COPY["subtitle"], font=font(25), fill=MUTED, anchor="lm")
+subtitle_font = font(28)
+max_subtitle_width = px(W - 2 * PAD - 24)
+subtitle_lines = wrap_text(COPY["subtitle"], subtitle_font, max_subtitle_width)
+sy = y + 18
+for sline in subtitle_lines:
+    d.text((px(PAD + 24), px(sy)), sline, font=subtitle_font, fill=MUTED, anchor="lm")
+    sy += 34
 
-# Complete footer mirroring the site: copy on the left, GitHub icon + repo on the right
-fy = H - 112
-d.line((px(PAD), px(fy), px(W - PAD), px(fy)), fill=BORDER, width=S)
-d.text((px(PAD), px(fy + 38)), COPY["footer"], font=font(17), fill=FAINT, anchor="lm")
+# Footer stacked to avoid overlap on narrow/mobile screens
+fy = 740
+d.line((px(PAD + 24), px(fy), px(W - PAD), px(fy)), fill=BORDER, width=S)
+d.text((px(PAD + 24), px(fy + 24)), COPY["footer"], font=font(20), fill=FAINT, anchor="lm")
 
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="{FAINT}"><path d="{GITHUB_PATH}"/></svg>'
 gh = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=16 * S, output_height=16 * S))).convert("RGBA")
 repo_text = IDENTITY["repo"].removeprefix("https://").removeprefix("http://")
-repo_font = font(16, "Medium")
-bbox = d.textbbox((0, 0), repo_text, font=repo_font)
-tw = (bbox[2] - bbox[0]) // S
-text_x = W - PAD - tw
-icon_x = text_x - 26
-img.paste(gh, (px(icon_x), px(fy + 38) - gh.height // 2), gh)
-d.text((px(text_x), px(fy + 38)), repo_text, font=repo_font, fill=FAINT, anchor="lm")
+repo_font = font(18, "Medium")
+icon_x = PAD + 24
+text_x = PAD + 24 + 26
+img.paste(gh, (px(icon_x), px(fy + 52) - gh.height // 2), gh)
+d.text((px(text_x), px(fy + 52)), repo_text, font=repo_font, fill=FAINT, anchor="lm")
 
 img.resize((W, H), Image.Resampling.LANCZOS).save(ROOT / "og-image.png", optimize=True)
 print("Wrote", ROOT / "og-image.png")
