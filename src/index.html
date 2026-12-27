@@ -200,7 +200,7 @@ function applyConfig() {
 function loadFeed() {
   const lang = currentLang();
   const copy = siteConfig[lang];
-  const files = (postsConfig[lang] || []).map(slug => `/posts/${lang}/${slug}.md`);
+  const files = (postsConfig[lang] || []).slice().reverse().map(slug => `/posts/${lang}/${slug}.md`);
   const el = document.getElementById('feed');
   el.innerHTML = '<div class="h-14 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-900"></div>'.repeat(files.length);
   Promise.all(files.map(file => fetch(file + '?v=' + Date.now()).then(r => r.text()).then(text => ({file, text}))))
