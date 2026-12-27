@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
+<style>@view-transition { navigation: auto; }</style>
+<script>window.addEventListener('unhandledrejection',function(e){if(e&&e.reason&&typeof e.reason.message==='string'&&e.reason.message.indexOf('Page already revealed')!==-1)e.preventDefault();});</script>
 <meta charset="utf-8">
 <script>document.documentElement.lang = localStorage.getItem('lang') || document.documentElement.lang; document.documentElement.classList.toggle('dark', (localStorage.getItem('theme') || 'dark') === 'dark');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
