@@ -24,6 +24,10 @@
 <meta property="og:site_name" content="">
 <script type="application/ld+json">{"@context":"https://schema.org"}</script>
 <link rel="icon" href="/favicon.ico" sizes="any" type="image/x-icon">
+<link rel="preload" href="/site.json" as="fetch">
+<link rel="preload" href="/posts.json" as="fetch">
+<link rel="preload" href="/courses.json" as="fetch">
+<link rel="preload" href="/portfolio.json" as="fetch">
 <link rel="stylesheet" href="/dist/output.css">
 </head>
 <body class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-200">
@@ -122,7 +126,6 @@
   </div>
 </div>
 
-<script src="/js/marked.min.js"></script>
 <script>
 let siteConfig = null;
 let postsConfig = null;
@@ -401,7 +404,8 @@ function openModal(file, title) {
       const content = lines.filter(l => l !== h && !l.includes(siteConfig.dateMarker)).join('\n');
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalPermalink').href = file.replace(/\.md$/, '.html');
-      document.getElementById('modalBody').innerHTML = (window.marked ? marked.parse(content) : content);
+      const renderModalBody = () => { document.getElementById('modalBody').innerHTML = (window.marked ? marked.parse(content) : content); };
+      if (window.marked) renderModalBody(); else { const markedScript = document.createElement('script'); markedScript.src = '/js/marked.min.js'; markedScript.onload = renderModalBody; document.head.appendChild(markedScript); }
       const ctaWrap = document.getElementById('modalCtaWrap');
       if (file.indexOf('/course/') !== -1) {
         const waMsg = copy.whatsappMessage.replace('{title}', title);
@@ -461,9 +465,11 @@ Promise.all([
   siteConfig = site;
   postsConfig = posts;
   applyConfig();
-  loadFeed();
-  loadCourses();
-  loadPortfolio();
+  setTimeout(() => {
+    loadFeed();
+    loadCourses();
+    loadPortfolio();
+  }, 0);
   document.getElementById('lang').addEventListener('click', () => {
     const langs = siteConfig.languages;
     localStorage.setItem('lang', langs[(langs.indexOf(currentLang()) + 1) % langs.length]);
