@@ -69,7 +69,7 @@
   <div id="portfolio" class="divide-y divide-zinc-200 dark:divide-zinc-800/70"></div>
 </section>
 
-<footer class="mt-12 flex items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-900 pt-5 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600">
+<footer class="mt-12 flex items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-900 pt-5 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600">
   <div class="min-w-0">
     <span id="footer" class="block"></span>
     <p id="footerAddress" class="mt-1"></p>
@@ -225,7 +225,7 @@ function loadFeed() {
         }
         const thumbHtml = thumb
           ? `<img src="${thumb}" alt="" class="feed-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">`
-          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
+          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
         return `
         <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" data-file="${r.file}" class="feed-item group -mx-2 flex w-full items-center gap-4 rounded-md px-2 py-3 text-left transition hover:bg-zinc-100 dark:hover:bg-zinc-900/60">
           ${thumbHtml}
@@ -243,7 +243,7 @@ function loadFeed() {
       el.querySelectorAll('.feed-thumb').forEach(img => {
         img.addEventListener('error', () => {
           const ph = document.createElement('div');
-          ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800';
+          ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800';
           ph.textContent = siteConfig.icons.external;
           img.replaceWith(ph);
         });
@@ -272,7 +272,7 @@ function loadCourses() {
       el.querySelectorAll('.course-thumb').forEach(img => {
         img.addEventListener('error', () => {
           const ph = document.createElement('div');
-          ph.className = 'mb-3 flex h-28 w-full items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800';
+          ph.className = 'mb-3 flex h-28 w-full items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800';
           ph.textContent = siteConfig.icons.external;
           img.replaceWith(ph);
         });
@@ -299,7 +299,7 @@ function loadPortfolio() {
           const t = portfolioThumb(i);
           const thumb = t
             ? `<img src="${t}" alt="" class="portfolio-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">`
-            : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
+            : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
           return `
           <button type="button" data-portfolio-index="${idx}" class="portfolio-item group -mx-2 flex w-full items-center gap-4 rounded-md px-2 py-3 text-left transition hover:bg-zinc-100 dark:hover:bg-zinc-900/60">
             ${thumb}
@@ -314,7 +314,7 @@ function loadPortfolio() {
         el.querySelectorAll('.portfolio-thumb').forEach(img => {
           img.addEventListener('error', () => {
             const ph = document.createElement('div');
-            ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-xs sm:text-sm text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800';
+            ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600 ring-1 ring-zinc-200 dark:ring-zinc-800';
             ph.textContent = siteConfig.icons.external;
             img.replaceWith(ph);
           });
@@ -340,10 +340,10 @@ function openPortfolioModal(index) {
     img.src = src;
     img.alt = item.title;
     img.className = 'h-40 w-full object-cover';
-    img.onerror = () => { thumbBox.innerHTML = '<div class="flex h-40 items-center justify-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-600">' + siteConfig.icons.external + '</div>'; };
+    img.onerror = () => { thumbBox.innerHTML = '<div class="flex h-40 items-center justify-center text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600">' + siteConfig.icons.external + '</div>'; };
     thumbBox.appendChild(img);
   } else {
-    thumbBox.innerHTML = '<div class="flex h-40 items-center justify-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-600">' + siteConfig.icons.external + '</div>';
+    thumbBox.innerHTML = '<div class="flex h-40 items-center justify-center text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600">' + siteConfig.icons.external + '</div>';
   }
   const modal = document.getElementById('portfolioModal');
   const panel = modal.querySelector('div');
