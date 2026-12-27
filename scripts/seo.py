@@ -146,9 +146,13 @@ def postal_address():
 
 
 def organization():
-    return {
-        "@type": "EducationalOrganization",
+    org = {
+        "@type": ["EducationalOrganization", "LocalBusiness"],
         "name": SITE_NAME,
         "url": BASE + "/",
         "address": postal_address(),
+        "areaServed": "Tulungagung, Jawa Timur, Indonesia",
     }
+    if IDENTITY.get("whatsapp"):
+        org["telephone"] = "+" + IDENTITY["whatsapp"]
+    return org

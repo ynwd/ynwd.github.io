@@ -8,6 +8,7 @@
 <meta name="description" content="">
 <meta name="keywords" content="">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="">
 <meta property="og:title" content="">
 <meta property="og:description" content="">
 <meta property="og:url" content="">
@@ -122,16 +123,17 @@ function applyConfig() {
   const copy = siteConfig[lang];
   const identity = siteConfig.identity;
   document.documentElement.lang = lang;
-  document.title = copy.title;
+  const seoTitle = copy.seoTitle || copy.title;
+  document.title = seoTitle;
   document.querySelector('meta[name="description"]').content = copy.description;
   const keywordsMeta = document.querySelector('meta[name="keywords"]');
   if (keywordsMeta) keywordsMeta.content = copy.keywords || '';
-  document.querySelector('meta[property="og:title"]').content = copy.title;
+  document.querySelector('meta[property="og:title"]').content = seoTitle;
   document.querySelector('meta[property="og:description"]').content = copy.description;
   document.querySelector('meta[property="og:url"]').content = location.href;
   const imageUrl = new URL(siteConfig.ogImage, location.origin).href;
   document.querySelector('meta[property="og:image"]').content = imageUrl;
-  document.querySelector('meta[property="og:image:alt"]').content = copy.title;
+  document.querySelector('meta[property="og:image:alt"]').content = seoTitle;
   document.querySelector('meta[name="twitter:image"]').content = imageUrl;
   document.getElementById('lang').textContent = lang.toUpperCase();
   const themeBtn = document.getElementById('theme');
