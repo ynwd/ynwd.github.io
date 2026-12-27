@@ -141,6 +141,45 @@ def course_content(lang, slug):
     return heading, first_para
 
 
+STOPWORDS = {
+    "ke", "di", "dan", "yang", "untuk", "dari", "dengan", "pada", "dalam", "ini", "itu",
+    "the", "a", "an", "to", "of", "in", "for", "and", "or", "is", "are", "be", "as",
+    "satu", "dua", "tiga", "lebih", "tanpa", "agar", "bisa", "juga",
+}
+
+def _words(text):
+    return {w for w in re.findall(r"[A-Za-z0-9]+", (text or "").lower()) if w not in STOPWORDS and len(w) > 1}
+
+
+def related_courses(lang, text):
+    courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
+    words = _words(text)
+    related = []
+    for item in courses.get(lang, []):
+        title_words = _words(item.get("title", ""))
+        if title_words and (title_words & words):
+            related.append(item)
+    if not related:
+        related = courses.get(lang, [])[:3]
+    return related[:6]
+
+
+def related_posts(lang, text):
+    posts = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
+    words = _words(text)
+    related = []
+    for slug in posts.get(lang, []):
+        title, _, _ = post_content(lang, slug)
+        title_words = _words(title)
+        if title_words and (title_words & words):
+            related.append((slug, title))
+    if not related:
+        for slug in posts.get(lang, [])[:3]:
+            title, _, _ = post_content(lang, slug)
+            related.append((slug, title))
+    return related[:6]
+
+
 def postal_address():
     return {"@type": "PostalAddress", **IDENTITY.get("addressParts", {})}
 

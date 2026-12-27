@@ -79,7 +79,3 @@ Why: an app that cannot be reached gives no value. A small free instance is enou
 4. Use a coding assistant, but always review the result.
 
 Why: unnecessary complexity slows change and hides bugs. Evidence-based decisions keep direction clear.
-
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
-Want to go deeper? Take our <a href="/course/en/git.html" class="underline text-zinc-600 dark:text-zinc-400">private Git course</a>, <a href="/course/en/html-css-javascript.html" class="underline text-zinc-600 dark:text-zinc-400">HTML + CSS + JavaScript</a>, and <a href="/course/en/deployment-gce.html" class="underline text-zinc-600 dark:text-zinc-400">Deploy to GCE for Free</a>.
-</div>

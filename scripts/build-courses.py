@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generate course/<lang>/<slug>.html from the single src/course.html template."""
 
+import html
 import json
+import re
 
 from seo import (
     BASE,
@@ -15,6 +17,8 @@ from seo import (
     course_content,
     organization,
     postal_address,
+    related_courses,
+    related_posts,
     set_alternates,
     set_jsonld,
     set_meta,
@@ -129,6 +133,28 @@ def main():
             ],
             }
             text = set_jsonld(text, structured)
+
+            # Inject related posts section
+            related = related_posts(lang, (title or "") + " " + (description or ""))
+            related_section = ""
+            if related:
+                links = "\n".join(
+                    f'<a href="/posts/{lang}/{s}.html" class="block py-3 text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200">{html.escape(t)}</a>'
+                    for s, t in related
+                )
+                related_section = (
+                    f'<section class="mt-8">\n'
+                    f'  <h2 class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-500">{html.escape(SITE[lang].get("relatedPosts", ""))}</h2>\n'
+                    f'  <div class="divide-y divide-zinc-200 dark:divide-zinc-800/70">{links}</div>\n'
+                    f'</section>'
+                )
+            text = re.sub(
+                r"<!-- seo:related -->.*?<!-- /seo:related -->",
+                lambda _: related_section,
+                text,
+                count=1,
+                flags=re.S,
+            )
 
             out = ROOT / "course" / lang / f"{slug}.html"
             out.write_text(text, encoding="utf-8")

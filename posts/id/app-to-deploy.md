@@ -79,7 +79,3 @@ Mengapa: aplikasi yang tidak bisa diakses tidak memberi nilai. Instance kecil gr
 4. Gunakan asisten kode, tetapi selalu review hasilnya.
 
 Mengapa: kompleksitas yang tidak perlu memperlambat perubahan dan menyembunyikan bug. Keputusan berbasis bukti menjaga arah tetap jelas.
-
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
-Tertarik mendalami topik ini? Ikuti <a href="/course/id/git.html" class="underline text-zinc-600 dark:text-zinc-400">kursus privat Git</a>, <a href="/course/id/html-css-javascript.html" class="underline text-zinc-600 dark:text-zinc-400">HTML + CSS + JavaScript</a>, dan <a href="/course/id/deployment-gce.html" class="underline text-zinc-600 dark:text-zinc-400">Deployment ke GCE</a>.
-</div>

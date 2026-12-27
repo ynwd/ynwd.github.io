@@ -14,6 +14,3 @@ Good enough code meets today's needs without adding unnecessary future burden. T
 
 Quality still matters. Pragmatism does not mean skipping tests or reviews. Instead, it prioritizes practices that deliver the most value at the lowest cost. This keeps teams productive and code healthy.
 
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
-Want to go deeper? Take our <a href="/course/en/git.html" class="underline text-zinc-600 dark:text-zinc-400">private Git course</a>.
-</div>

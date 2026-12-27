@@ -16,6 +16,3 @@ Pragmatic teams learn faster from user feedback. They do not wait for perfect de
 
 > Pragmatism is not compromising quality, but focusing on value.
 
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
-Want to go deeper? Take our <a href="/course/en/git.html" class="underline text-zinc-600 dark:text-zinc-400">private Git course</a>.
-</div>

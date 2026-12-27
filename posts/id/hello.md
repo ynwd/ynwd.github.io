@@ -16,6 +16,3 @@ Tim pragmatik lebih cepat belajar dari feedback pengguna. Mereka tidak menunggu 
 
 > Pragmatisme bukan kompromi kualitas, melainkan fokus pada nilai.
 
-<div class="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-xs">
-Tertarik mendalami topik ini? Ikuti <a href="/course/id/git.html" class="underline text-zinc-600 dark:text-zinc-400">kursus privat Git</a>.
-</div>
