@@ -39,12 +39,12 @@
   },
   "id": {
     "title": "Rakit Aplikasi Tepat Guna",
-    "seoTitle": "Kursus Programming Tulungagung & Les Programming Tulungagung | Kursus Coding Privat Offline | ynwd",
-    "coursesSeoTitle": "Kursus Programming Tulungagung: {title} | Les Programming Tulungagung | {site}",
-    "subtitle": "Skip hafalan & slide panjang. Praktik selesaikan masalah nyata dengan kecerdasan buatan, langsung dari kasus sehari-hari.",
+    "seoTitle": "Kursus Koding Tulungagung | Kursus Programming & Les Coding Privat Offline | ynwd",
+    "coursesSeoTitle": "Kursus Koding Tulungagung: {title} | Kursus Programming Tulungagung | {site}",
+    "subtitle": "Kursus koding Tulungagung: skip hafalan & slide panjang. Praktik selesaikan masalah nyata dengan kecerdasan buatan, langsung dari kasus sehari-hari.",
     "footer": "Dikerjakan dengan pendekatan pragmatis. © 2026",
-    "description": "Kursus programming Tulungagung dan les programming Tulungagung: kursus privat offline HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Node.js, Bun, Nest.js, dan Golang di Tulungagung, Jawa Timur. Setiap kelas terintegrasi prompt, vibe coding, dan kecerdasan buatan, lengkap dengan panduan dan repositori proyek.",
-    "keywords": "Kursus Programming Tulungagung, Les Programming Tulungagung, kursus coding Tulungagung, les coding Tulungagung, kursus privat programming, belajar programming Tulungagung, kecerdasan buatan, AI, prompt, vibe coding",
+    "description": "Kursus koding Tulungagung: kursus programming Tulungagung dan les programming Tulungagung privat offline HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Node.js, Bun, Nest.js, dan Golang di Tulungagung, Jawa Timur. Setiap kelas terintegrasi prompt, vibe coding, dan kecerdasan buatan, lengkap dengan panduan dan repositori proyek.",
+    "keywords": "Kursus Koding Tulungagung, Kursus Programming Tulungagung, Les Programming Tulungagung, kursus coding Tulungagung, les coding Tulungagung, kursus privat programming, belajar programming Tulungagung, kecerdasan buatan, AI, prompt, vibe coding",
     "sections": {
       "feed": "Feed",
       "portfolio": "Repositori",
@@ -76,7 +76,7 @@
       "items": [
         {
           "q": "Apakah kursus berjalan offline?",
-          "a": "Ya. Kursus berjalan privat offline di Tulungagung, Jawa Timur. Maksimal 2 peserta per kelas, bisa juga 1 orang."
+          "a": "Ya. Kursus koding Tulungagung berjalan privat offline di Tulungagung, Jawa Timur. Maksimal 2 peserta per kelas, bisa juga 1 orang."
         },
         {
           "q": "Apakah cocok untuk pemula?",
