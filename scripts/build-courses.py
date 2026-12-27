@@ -57,10 +57,13 @@ def main():
                 )
             text = set_alternates(text, "\n".join(alternates))
 
+            copy = SITE[lang]
             structured = {
                 "@context": "https://schema.org",
-                "@type": "Course",
-                "name": title,
+                "@graph": [
+                    {
+                        "@type": "Course",
+                        "name": title,
                 "description": description,
                 "inLanguage": LOCALES.get(lang, lang),
                 "url": url,
@@ -85,6 +88,31 @@ def main():
                         "address": postal_address(),
                     },
                 },
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": copy.get("back", "Home"),
+                            "item": BASE + "/",
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": copy.get("sections", {}).get("courses", "Courses"),
+                            "item": BASE + "/#courses",
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 3,
+                            "name": title,
+                            "item": url,
+                        },
+                    ],
+                },
+            ],
             }
             text = set_jsonld(text, structured)
 
