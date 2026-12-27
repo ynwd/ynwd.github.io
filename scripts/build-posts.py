@@ -103,7 +103,7 @@ def main():
                 )
                 section = (
                     f'<section class="mt-8">\n'
-                    f'  <h2 class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-500">{html.escape(SITE[lang].get("relatedCourses", ""))}</h2>\n'
+                    f'  <h2 class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400">{html.escape(SITE[lang].get("relatedCourses", ""))}</h2>\n'
                     f'  <div class="divide-y divide-zinc-200 dark:divide-zinc-800/70">{links}</div>\n'
                     f'</section>'
                 )
