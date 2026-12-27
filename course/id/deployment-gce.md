@@ -1,6 +1,6 @@
 # Deployment ke GCE Secara Gratis
 
-Kursus privat offline deployment aplikasi ke Google Compute Engine (GCE) secara gratis di Tulungagung. Terintegrasi prompt & vibe coding. Maksimal 3 peserta, bisa juga 1 orang.
+Kursus privat offline deployment aplikasi ke Google Compute Engine (GCE) secara gratis di Tulungagung. Terintegrasi prompt & vibe coding. Maksimal 2 peserta, bisa juga 1 orang.
 
 ## Yang dipelajari
 
@@ -12,4 +12,4 @@ Kursus privat offline deployment aplikasi ke Google Compute Engine (GCE) secara 
 
 ## Format
 
-Private, offline, maksimal 3 peserta (bisa juga 1 orang). Satu harga berlaku untuk hingga 3 peserta. Durasi fleksibel.
+Private, offline, maksimal 2 peserta (bisa juga 1 orang). Satu harga berlaku untuk hingga 2 peserta. Durasi fleksibel.

@@ -125,7 +125,7 @@ d.text((px0 + px(pw / 2), av_y), langs, font=pill_font, fill=FAINT, anchor="mm")
 
 parts = COPY["title"].split(". ")
 lines = [parts[0] + ".", ". ".join(parts[1:])] if len(parts) >= 2 else [COPY["title"]]
-y = 384
+y = 470
 title_font = font(64, "SemiBold")
 for line in lines:
     d.text((px(PAD + 24), px(y)), line, font=title_font, fill=TEXT, anchor="lm")
@@ -138,20 +138,6 @@ sy = y + 18
 for sline in subtitle_lines:
     d.text((px(PAD + 24), px(sy)), sline, font=subtitle_font, fill=MUTED, anchor="lm")
     sy += 34
-
-# Footer stacked to avoid overlap on narrow/mobile screens
-fy = 740
-d.line((px(PAD + 24), px(fy), px(W - PAD), px(fy)), fill=BORDER, width=S)
-d.text((px(PAD + 24), px(fy + 24)), COPY["footer"], font=font(20), fill=FAINT, anchor="lm")
-
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="{FAINT}"><path d="{GITHUB_PATH}"/></svg>'
-gh = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=16 * S, output_height=16 * S))).convert("RGBA")
-repo_text = IDENTITY["repo"].removeprefix("https://").removeprefix("http://")
-repo_font = font(18, "Medium")
-icon_x = PAD + 24
-text_x = PAD + 24 + 26
-img.paste(gh, (px(icon_x), px(fy + 52) - gh.height // 2), gh)
-d.text((px(text_x), px(fy + 52)), repo_text, font=repo_font, fill=FAINT, anchor="lm")
 
 img.resize((W, H), Image.Resampling.LANCZOS).save(ROOT / "og-image.png", optimize=True)
 print("Wrote", ROOT / "og-image.png")
