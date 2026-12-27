@@ -63,7 +63,7 @@ def set_attr(text, tag_id, attr, value):
 def set_alternates(text, links):
     pattern = r"(<!-- seo:alternates -->).*?(<!-- /seo:alternates -->)"
     result, count = re.subn(
-        pattern, lambda m: m.group(1) + "\n" + links + "\n" + m.group(2), text, count=1, flags=re.S
+        pattern, lambda m: m.group(1) + links + m.group(2), text, count=1, flags=re.S
     )
     if count != 1:
         raise ValueError("Missing seo:alternates markers")
@@ -71,10 +71,10 @@ def set_alternates(text, links):
 
 
 def set_jsonld(text, data):
-    payload = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     result, count = re.subn(
         r'<script type="application/ld\+json">.*?</script>',
-        lambda _: f'<script type="application/ld+json">\n{payload}\n</script>',
+        lambda _: f'<script type="application/ld+json">{payload}</script>',
         text,
         count=1,
         flags=re.S,
