@@ -6,9 +6,21 @@
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 
+:root {
+  --scrollbar-thumb: rgb(161 161 170);
+  --scrollbar-track: rgb(244 244 245);
+  --scrollbar-thumb-hover: rgb(113 113 122);
+}
+
+.dark {
+  --scrollbar-thumb: rgb(63 63 70);
+  --scrollbar-track: rgb(9 9 11);
+  --scrollbar-thumb-hover: rgb(82 82 91);
+}
+
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(63 63 70) rgb(9 9 11);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 *::-webkit-scrollbar {
@@ -17,16 +29,16 @@
 }
 
 *::-webkit-scrollbar-track {
-  background: rgb(9 9 11);
+  background: var(--scrollbar-track);
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgb(63 63 70);
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgb(82 82 91);
+  background: var(--scrollbar-thumb-hover);
 }
 
 ::selection {
@@ -42,6 +54,27 @@
 /* Enable smooth cross-document transitions in supporting browsers. */
 @view-transition {
   navigation: auto;
+}
+
+/* Auto-hide the modal scrollbar unless it is active or hovered. */
+#modalScroll {
+  scrollbar-width: none;
+}
+
+#modalScroll.is-scrolling,
+#modalScroll:hover {
+  scrollbar-width: thin;
+}
+
+#modalScroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+#modalScroll.is-scrolling::-webkit-scrollbar,
+#modalScroll:hover::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
 /* Harmonize prose dividers with the modal border color (subtle). */

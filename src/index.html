@@ -92,8 +92,11 @@
         </div>
       </div>
     </div>
-    <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+    <div id="modalScroll" class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
       <div id="modalBody" class="prose dark:prose-invert prose-sm sm:prose-base max-w-none prose-headings:font-semibold prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100 prose-p:text-zinc-600 dark:prose-p:text-zinc-400 prose-a:text-zinc-800 dark:prose-a:text-zinc-200 prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200 prose-blockquote:border-zinc-300 dark:prose-blockquote:border-zinc-700 prose-blockquote:text-zinc-600 dark:prose-blockquote:text-zinc-400 prose-li:text-zinc-600 dark:prose-li:text-zinc-400"></div>
+    </div>
+    <div id="modalCtaWrap" class="hidden border-t border-zinc-200 dark:border-zinc-800 px-5 py-3">
+      <a id="modalCta" href="" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 dark:border-zinc-800 px-3 py-2 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white"></a>
     </div>
   </div>
 </div>
@@ -259,7 +262,7 @@ function loadCourses() {
     .then(data => {
       const items = data[lang] || [];
       el.innerHTML = items.map(c => `
-        <a href="/course/${lang}/${c.slug}.html" class="group flex flex-col rounded-md border border-zinc-200 dark:border-zinc-800 p-4 transition hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900/60">
+        <a href="/course/${lang}/${c.slug}.html" data-file="/course/${lang}/${c.slug}.md" data-title="${c.title}" class="course-item group flex flex-col rounded-md border border-zinc-200 dark:border-zinc-800 p-4 transition hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900/60">
           <img src="${c.thumbnail || ''}" alt="" class="course-thumb mb-3 h-28 w-full rounded-md object-cover bg-zinc-200 dark:bg-zinc-900">
           <p class="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-200 transition group-hover:text-zinc-950 dark:group-hover:text-white">${c.title}</p>
           <p class="mt-1 flex-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-500 hidden sm:line-clamp-2">${c.description}</p>
@@ -362,6 +365,9 @@ function closePortfolioModal() {
 }
 
 function openModal(file, title) {
+  const copy = siteConfig[currentLang()];
+  const modalScroll = document.getElementById('modalScroll');
+  if (modalScroll) modalScroll.scrollTop = 0;
   fetch(file + '?v=' + Date.now())
     .then(r => r.text())
     .then(text => {
@@ -371,6 +377,17 @@ function openModal(file, title) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalPermalink').href = file.replace(/\.md$/, '.html');
       document.getElementById('modalBody').innerHTML = (window.marked ? marked.parse(content) : content);
+      const ctaWrap = document.getElementById('modalCtaWrap');
+      if (file.indexOf('/course/') !== -1) {
+        const waMsg = copy.whatsappMessage.replace('{title}', title);
+        const waHref = `https://api.whatsapp.com/send?phone=${siteConfig.identity.whatsapp}&text=${encodeURIComponent(waMsg)}`;
+        const cta = document.getElementById('modalCta');
+        cta.href = waHref;
+        cta.innerHTML = `<span>${copy.whatsappCta}</span>${siteConfig.icons.whatsapp}`;
+        ctaWrap.classList.remove('hidden');
+      } else {
+        ctaWrap.classList.add('hidden');
+      }
       const modal = document.getElementById('modal');
       const panel = modal.querySelector('div');
       modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -385,6 +402,8 @@ function openModal(file, title) {
 function closeModal() {
   const modal = document.getElementById('modal');
   const panel = modal.querySelector('div');
+  const modalScroll = document.getElementById('modalScroll');
+  if (modalScroll) { modalScroll.classList.remove('is-scrolling'); modalScroll.scrollTop = 0; }
   modal.classList.remove('opacity-100', 'pointer-events-auto');
   modal.classList.add('opacity-0', 'pointer-events-none');
   panel.classList.remove('opacity-100', 'scale-100');
@@ -438,7 +457,22 @@ Promise.all([
     e.preventDefault();
     openPortfolioModal(Number(item.dataset.portfolioIndex));
   });
+  document.getElementById('courses').addEventListener('click', e => {
+    const item = e.target.closest('.course-item');
+    if (!item) return;
+    e.preventDefault();
+    openModal(item.dataset.file, item.dataset.title);
+  });
   document.getElementById('modalMenu').addEventListener('click', e => { e.stopPropagation(); toggleModalMenu(); });
+  const modalScrollEl = document.getElementById('modalScroll');
+  if (modalScrollEl) {
+    let modalScrollTimer = null;
+    modalScrollEl.addEventListener('scroll', () => {
+      modalScrollEl.classList.add('is-scrolling');
+      clearTimeout(modalScrollTimer);
+      modalScrollTimer = setTimeout(() => modalScrollEl.classList.remove('is-scrolling'), 900);
+    });
+  }
   document.getElementById('closeModal').addEventListener('click', closeModal);
   document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
   document.getElementById('portfolioClose').addEventListener('click', closePortfolioModal);
