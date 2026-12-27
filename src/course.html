@@ -40,6 +40,7 @@
 <header class="flex items-center justify-between gap-4">
   <a id="back" href="/" class="inline-flex items-center gap-1 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 transition hover:text-zinc-800 dark:hover:text-zinc-200"></a>
   <div class="flex items-center gap-2">
+    <button id="copyLink" type="button" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-zinc-500 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
     <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
     <button id="lang" type="button" class="rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
   </div>
@@ -126,6 +127,21 @@ Promise.all([
       box.classList.remove('hidden');
     }
   }
+  const copyBtn = document.getElementById('copyLink');
+  const copyIcon = '<svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg>';
+  const copiedIcon = '<svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l5 5l10 -10" /></svg>';
+  copyBtn.innerHTML = copyIcon;
+  copyBtn.setAttribute('aria-label', copy.share);
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(location.href).then(() => {
+      copyBtn.innerHTML = copiedIcon;
+      copyBtn.setAttribute('aria-label', copy.copied);
+      setTimeout(() => {
+        copyBtn.innerHTML = copyIcon;
+        copyBtn.setAttribute('aria-label', copy.share);
+      }, 1500);
+    });
+  });
   document.getElementById('lang').addEventListener('click', () => {
     localStorage.setItem('lang', alt);
     location.href = `/course/${alt}/${slug}.html`;
