@@ -58,6 +58,11 @@
 
 <article id="courseBody" class="mt-8 prose dark:prose-invert prose-sm sm:prose-base max-w-none prose-headings:font-semibold prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100 prose-p:text-zinc-600 dark:prose-p:text-zinc-400 prose-a:text-zinc-800 dark:prose-a:text-zinc-200 prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200 prose-blockquote:border-zinc-300 dark:prose-blockquote:border-zinc-700 prose-blockquote:text-zinc-600 dark:prose-blockquote:text-zinc-400 prose-li:text-zinc-600 dark:prose-li:text-zinc-400"><div class="animate-pulse space-y-3"><div class="h-4 w-3/4 rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-full rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-5/6 rounded bg-zinc-200 dark:bg-zinc-900"></div></div></article>
 
+<section class="mt-8">
+  <h2 id="faqHeading" class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-500"></h2>
+  <div id="faq" class="divide-y divide-zinc-200 dark:divide-zinc-800/70"></div>
+</section>
+
 <a id="courseCtaBottom" href="" target="_blank" rel="noopener noreferrer" class="mt-8 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 dark:border-zinc-800 px-3 py-2 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white"></a>
 
 <footer class="mt-12 flex items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-900 pt-5 text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-600">
@@ -157,6 +162,15 @@ Promise.all([
       const seoTitle = (copy.coursesSeoTitle || '{title}').replace('{title}', title).replace('{site}', cfg.siteName || '');
       document.title = seoTitle;
       document.getElementById('courseBody').innerHTML = window.marked ? marked.parse(body) : body;
+      const faqHeading = document.getElementById('faqHeading');
+      if (faqHeading && copy.faq) faqHeading.textContent = copy.faq.heading;
+      const faqEl = document.getElementById('faq');
+      if (faqEl && copy.faq) faqEl.innerHTML = (copy.faq.items || []).map(item => `
+        <div class="py-3">
+          <p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${item.q}</p>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${item.a}</p>
+        </div>
+      `).join('');
     })
     .catch(() => { document.getElementById('courseBody').textContent = copy.errors.course; });
 }).catch(err => console.error(err));

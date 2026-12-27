@@ -74,6 +74,20 @@ def main():
                 "name": copy["sections"]["courses"],
                 "itemListElement": items,
             },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": item["q"],
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": item["a"],
+                        },
+                    }
+                    for item in copy.get("faq", {}).get("items", [])
+                ],
+            },
         ],
     }
     text = set_jsonld(text, structured)

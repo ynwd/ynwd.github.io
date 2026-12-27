@@ -68,6 +68,31 @@
       "post": "Gagal memuat artikel.",
       "courses": "Gagal memuat kursus.",
       "course": "Gagal memuat kursus."
+    },
+    "faq": {
+      "heading": "FAQ",
+      "items": [
+        {
+          "q": "Apakah kursus berjalan offline?",
+          "a": "Ya. Kursus berjalan privat offline di Tulungagung, Jawa Timur. Maksimal 2 peserta per kelas, bisa juga 1 orang."
+        },
+        {
+          "q": "Apakah cocok untuk pemula?",
+          "a": "Bisa. Materi dimulai dari dasar dan disesuaikan dengan kemampuan peserta."
+        },
+        {
+          "q": "Apakah memakai kecerdasan buatan?",
+          "a": "Ya. Setiap kelas terintegrasi prompt, vibe coding, dan kecerdasan buatan untuk menyelesaikan masalah nyata."
+        },
+        {
+          "q": "Berapa biaya dan durasinya?",
+          "a": "Harga dan durasi disepakati saat konsultasi via WhatsApp. Harga berlaku untuk maksimal 2 peserta."
+        },
+        {
+          "q": "Di mana lokasi kursus?",
+          "a": "Di Tulungagung, Jawa Timur. Alamat lengkap dikirim saat konfirmasi jadwal."
+        }
+      ]
     }
   },
   "en": {
@@ -101,6 +126,31 @@
       "post": "Failed to load post.",
       "courses": "Failed to load courses.",
       "course": "Failed to load course."
+    },
+    "faq": {
+      "heading": "FAQ",
+      "items": [
+        {
+          "q": "Is the course offline?",
+          "a": "Yes. Courses run as private offline sessions in Tulungagung, East Java. Up to 2 participants per class, 1 person is fine."
+        },
+        {
+          "q": "Is it suitable for beginners?",
+          "a": "Yes. The material starts from the basics and adapts to the participant's level."
+        },
+        {
+          "q": "Does it use artificial intelligence?",
+          "a": "Yes. Every class integrates prompt, vibe coding, and artificial intelligence to solve real problems."
+        },
+        {
+          "q": "What about price and duration?",
+          "a": "Price and duration are agreed during a WhatsApp consultation. Price covers up to 2 participants."
+        },
+        {
+          "q": "Where is the course located?",
+          "a": "In Tulungagung, East Java. The full address is sent when the schedule is confirmed."
+        }
+      ]
     }
   }
 }
