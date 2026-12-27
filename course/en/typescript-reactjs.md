@@ -1,6 +1,6 @@
 # TypeScript + React.js
 
-Private offline TypeScript and React.js course in Tulungagung for building safe, well-structured web interfaces. Includes prompt & vibe coding. Up to 2 participants, 1 person is fine.
+Private offline TypeScript and React.js course in Tulungagung for building safe, well-structured web interfaces. Includes prompt, vibe coding, & artificial intelligence. Up to 2 participants, 1 person is fine.
 
 ## What you will learn
 

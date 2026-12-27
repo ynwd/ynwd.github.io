@@ -1,6 +1,6 @@
 # TypeScript + React.js
 
-Kursus privat offline TypeScript dan React.js di Tulungagung untuk membangun antarmuka web yang aman dan terstruktur. Terintegrasi prompt & vibe coding. Maksimal 2 peserta, bisa juga 1 orang.
+Kursus privat offline TypeScript dan React.js di Tulungagung untuk membangun antarmuka web yang aman dan terstruktur. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 2 peserta, bisa juga 1 orang.
 
 ## Yang dipelajari
 

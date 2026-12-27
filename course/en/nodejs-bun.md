@@ -1,6 +1,6 @@
 # Node.js + Bun + Nest.js
 
-Private offline Node.js, Bun, and Nest.js course in Tulungagung for building fast, well-structured JavaScript backends. Includes prompt & vibe coding. Up to 2 participants, 1 person is fine.
+Private offline Node.js, Bun, and Nest.js course in Tulungagung for building fast, well-structured JavaScript backends. Includes prompt, vibe coding, & artificial intelligence. Up to 2 participants, 1 person is fine.
 
 ## What you will learn
 

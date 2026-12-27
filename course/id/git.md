@@ -1,6 +1,6 @@
 # Git
 
-Kursus privat offline dasar Git di Tulungagung untuk mulai mengelola kode dengan rapi dan aman. Terintegrasi prompt & vibe coding. Maksimal 2 peserta, bisa juga 1 orang.
+Kursus privat offline dasar Git di Tulungagung untuk mulai mengelola kode dengan rapi dan aman. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 2 peserta, bisa juga 1 orang.
 
 ## Yang dipelajari
 

@@ -1,6 +1,6 @@
 # Deploy to GCE for Free
 
-Private offline course on deploying apps to Google Compute Engine (GCE) for free in Tulungagung. Includes prompt & vibe coding. Up to 2 participants, 1 person is fine.
+Private offline course on deploying apps to Google Compute Engine (GCE) for free in Tulungagung. Includes prompt, vibe coding, & artificial intelligence. Up to 2 participants, 1 person is fine.
 
 ## What you will learn
 

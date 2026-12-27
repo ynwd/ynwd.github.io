@@ -1,6 +1,6 @@
 # Git
 
-Private offline Git basics course in Tulungagung for managing your code cleanly and safely. Includes prompt & vibe coding. Up to 2 participants, 1 person is fine.
+Private offline Git basics course in Tulungagung for managing your code cleanly and safely. Includes prompt, vibe coding, & artificial intelligence. Up to 2 participants, 1 person is fine.
 
 ## What you will learn
 
