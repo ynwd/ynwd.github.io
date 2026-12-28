@@ -5,6 +5,7 @@ __pycache__/
 /posts/*/*.html
 /courses/*/*.html
 /usecases/*/*.html
+/about.html
 /og-image.png
 /sitemap.xml
 /robots.txt
