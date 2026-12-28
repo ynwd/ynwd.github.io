@@ -96,6 +96,10 @@
   <div id="portfolio" class="min-h-[12rem] divide-y divide-zinc-200 dark:divide-zinc-800/70"></div>
 </section>
 
+<div class="mt-8 overflow-hidden rounded-md border border-zinc-200 dark:border-zinc-800">
+  <iframe id="siteMap" title="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-64 w-full border-0" src=""></iframe>
+</div>
+
 <footer class="mt-12 flex items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-900 pt-5 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400">
   <div class="min-w-0">
     <span id="footer" class="block"></span>
@@ -216,6 +220,11 @@ function applyConfig() {
   repo.setAttribute('aria-label', copy.repoLabel);
   const footerAddress = document.getElementById('footerAddress');
   if (footerAddress) footerAddress.textContent = identity.address;
+  const siteMap = document.getElementById('siteMap');
+  if (siteMap && identity.mapEmbed) {
+    siteMap.src = identity.mapEmbed;
+    siteMap.title = identity.address || '';
+  }
   document.getElementById('feedHeading').textContent = copy.sections.feed;
   document.getElementById('coursesHeading').textContent = copy.sections.courses;
   document.getElementById('coursesNote').textContent = copy.priceNote;
