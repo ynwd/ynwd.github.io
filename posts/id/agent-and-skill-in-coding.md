@@ -1,4 +1,4 @@
-# Kegunaan Agent dan Skill dalam Koding
+# Kegunaan Agent dan Skill dalam Coding
 
 📅 27 Desember 2026
 
