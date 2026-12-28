@@ -1,5 +1,3 @@
 # @ynwd
 
-Programmer sejak 2008. Alumni PENS dan ITS Surabaya, jurusan teknologi informasi dan komputer kontrol.
-
-Kursus coding pragmatis di Tulungagung. Fokus pada penyelesaian masalah nyata dengan kecerdasan buatan.
+Belajar di ITS dan PENS Surabaya, jurusan komputer kontrol dan teknologi informasi. Setelah itu bekerja sebagai programmer sejak 2008. Kini saya membuka kursus coding pragmatis di Tulungagung: belajar dari kasus nyata, selesaikan dengan kecerdasan buatan.

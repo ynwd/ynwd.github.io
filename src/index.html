@@ -46,10 +46,21 @@
     <span id="siteHandle" class="text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300"></span>
   </a>
   <div class="flex items-center gap-2">
-    <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
-    <button id="lang" type="button" class="rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+    <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7"></button>
+    <button id="lang" type="button" class="rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-8"></button>
   </div>
 </header>
+<script>
+(function(){
+  var lang = localStorage.getItem('lang') || document.documentElement.lang || 'id';
+  var theme = localStorage.getItem('theme') || 'dark';
+  var isDark = theme === 'dark';
+  var t = document.getElementById('theme');
+  if (t) t.innerHTML = isDark ? '<svg class=\'h-3 w-3\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' aria-hidden=\'true\'><circle cx=\'12\' cy=\'12\' r=\'4\'/><path d=\'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\'/></svg>' : '<svg class=\'h-3 w-3\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' aria-hidden=\'true\'><path d=\'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\'/></svg>';
+  var l = document.getElementById('lang');
+  if (l) l.textContent = lang.toUpperCase();
+})();
+</script>
 
 <div class="mt-10 sm:mt-12">
   <div id="siteTitleSkeleton" class="h-8 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800 sm:h-12"></div>
