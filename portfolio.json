@@ -1,26 +1,32 @@
 [
   {
-    "title": "ynwd.github.io",
-    "description": "Beranda dan repositori proyek di GitHub.",
-    "url": "https://github.com/ynwd/ynwd.github.io",
-    "thumbnail": "https://opengraph.githubassets.com/1/ynwd/ynwd.github.io"
-  },
-  {
-    "title": "gatralaya/framework",
-    "description": "Golang + React modular monolith framework for building full-stack web apps.",
-    "url": "https://github.com/gatralaya/framework",
-    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/framework"
-  },
-  {
-    "title": "ynwd/ai",
+    "title": "gatralaya/ai",
     "description": "Kumpulan 19 skill standar dan 7 agent untuk membangun perangkat lunak yang konsisten, aman, aksesibel, dan dapat diverifikasi.",
-    "url": "https://github.com/ynwd/ai",
-    "thumbnail": "https://opengraph.githubassets.com/1/ynwd/ai"
+    "url": "https://github.com/gatralaya/ai",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/ai"
   },
   {
-    "title": "collectionstore",
-    "description": "Reusable collection store package for the Gatra framework.",
-    "url": "https://github.com/gatralaya/framework/tree/main/pkg/collectionstore",
-    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/framework"
+    "title": "template-employee-attendance",
+    "description": "Template repository for the employee-attendance use case.",
+    "url": "https://github.com/gatralaya/template-employee-attendance",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-employee-attendance"
+  },
+  {
+    "title": "template-small-shop-pos",
+    "description": "Template repository for the small-shop-pos use case.",
+    "url": "https://github.com/gatralaya/template-small-shop-pos",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-small-shop-pos"
+  },
+  {
+    "title": "template-inventory-tracking",
+    "description": "Template repository for the inventory-tracking use case.",
+    "url": "https://github.com/gatralaya/template-inventory-tracking",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-inventory-tracking"
+  },
+  {
+    "title": "template-daily-finances",
+    "description": "Template repository for the daily-finances use case.",
+    "url": "https://github.com/gatralaya/template-daily-finances",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-daily-finances"
   }
 ]
