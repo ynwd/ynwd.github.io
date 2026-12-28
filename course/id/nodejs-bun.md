@@ -1,6 +1,6 @@
 # Node.js + Bun + Nest.js
 
-Kursus privat offline Node.js, Bun, dan Nest.js di Tulungagung untuk membangun backend JavaScript yang cepat dan terstruktur. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 2 peserta, bisa juga 1 orang.
+Kursus privat offline Node.js, Bun, dan Nest.js di Tulungagung untuk membangun backend JavaScript yang cepat dan terstruktur. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 3 peserta, bisa juga 1 orang.
 
 ## Yang dipelajari
 
@@ -12,4 +12,4 @@ Kursus privat offline Node.js, Bun, dan Nest.js di Tulungagung untuk membangun b
 
 ## Format
 
-Private, offline, maksimal 2 peserta (bisa juga 1 orang). Satu harga berlaku untuk hingga 2 peserta. Durasi fleksibel.
+Private, offline, maksimal 3 peserta (bisa juga 1 orang). Satu harga berlaku untuk hingga 3 peserta. Durasi fleksibel.

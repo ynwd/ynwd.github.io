@@ -66,7 +66,7 @@
 <section class="mt-8">
   <h2 id="coursesHeading" class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400"></h2>
   <p id="coursesNote" class="mt-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400"></p>
-  <div id="courses" class="mt-4 grid min-h-[72rem] grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:min-h-[36rem]"></div>
+  <div id="courses" class="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2"></div>
   <a id="coursesCta" href="" target="_blank" rel="noopener noreferrer" class="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 px-3 py-2 text-xs sm:text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"></a>
 </section>
 
@@ -293,7 +293,7 @@ function loadCourses() {
         <a href="/course/${lang}/${c.slug}.html" data-file="/course/${lang}/${c.slug}.md" data-title="${c.title}" class="course-item group flex flex-col rounded-md border border-zinc-200 dark:border-zinc-800 p-4 transition hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900/60">
           <img src="${c.thumbnail || ''}" alt="" class="course-thumb mb-3 h-28 w-full rounded-md object-cover bg-zinc-200 dark:bg-zinc-900">
           <p class="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-200 transition group-hover:text-zinc-950 dark:group-hover:text-white">${c.title}</p>
-          <p class="mt-1 flex-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">${c.description}</p>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${c.description}</p>
           <p class="mt-auto pt-3 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-300">${c.price}</p>
         </a>
       `).join('');
@@ -396,36 +396,39 @@ function openModal(file, title) {
   const copy = siteConfig[currentLang()];
   const modalScroll = document.getElementById('modalScroll');
   if (modalScroll) modalScroll.scrollTop = 0;
+  const modalBody = document.getElementById('modalBody');
+  const skeleton = '<div class="animate-pulse space-y-3"><div class="h-4 w-3/4 rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-full rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-5/6 rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-2/3 rounded bg-zinc-200 dark:bg-zinc-900"></div></div>';
+  if (modalBody) modalBody.innerHTML = skeleton;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalPermalink').href = file.replace(/\.md$/, '.html');
+  const ctaWrap = document.getElementById('modalCtaWrap');
+  if (file.indexOf('/course/') !== -1) {
+    const waMsg = copy.whatsappMessage.replace('{title}', title);
+    const waHref = `https://api.whatsapp.com/send?phone=${siteConfig.identity.whatsapp}&text=${encodeURIComponent(waMsg)}`;
+    const cta = document.getElementById('modalCta');
+    cta.href = waHref;
+    cta.innerHTML = `<span>${copy.whatsappCta}</span>${siteConfig.icons.whatsapp}`;
+    ctaWrap.classList.remove('hidden');
+  } else {
+    ctaWrap.classList.add('hidden');
+  }
+  const modal = document.getElementById('modal');
+  const panel = modal.querySelector('div');
+  modal.classList.remove('opacity-0', 'pointer-events-none');
+  modal.classList.add('opacity-100', 'pointer-events-auto');
+  panel.classList.remove('opacity-0', 'scale-95');
+  panel.classList.add('opacity-100', 'scale-100');
+  document.body.style.overflow = 'hidden';
   fetch(file + '?v=' + Date.now())
     .then(r => r.text())
     .then(text => {
       const lines = text.split('\n');
       const h = lines.find(l => l.startsWith(siteConfig.headingMarker));
       const content = lines.filter(l => l !== h && !l.includes(siteConfig.dateMarker)).join('\n');
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalPermalink').href = file.replace(/\.md$/, '.html');
-      const renderModalBody = () => { document.getElementById('modalBody').innerHTML = (window.marked ? marked.parse(content) : content); };
+      const renderModalBody = () => { if (modalBody) modalBody.innerHTML = (window.marked ? marked.parse(content) : content); };
       if (window.marked) renderModalBody(); else { const markedScript = document.createElement('script'); markedScript.src = '/js/marked.min.js'; markedScript.onload = renderModalBody; document.head.appendChild(markedScript); }
-      const ctaWrap = document.getElementById('modalCtaWrap');
-      if (file.indexOf('/course/') !== -1) {
-        const waMsg = copy.whatsappMessage.replace('{title}', title);
-        const waHref = `https://api.whatsapp.com/send?phone=${siteConfig.identity.whatsapp}&text=${encodeURIComponent(waMsg)}`;
-        const cta = document.getElementById('modalCta');
-        cta.href = waHref;
-        cta.innerHTML = `<span>${copy.whatsappCta}</span>${siteConfig.icons.whatsapp}`;
-        ctaWrap.classList.remove('hidden');
-      } else {
-        ctaWrap.classList.add('hidden');
-      }
-      const modal = document.getElementById('modal');
-      const panel = modal.querySelector('div');
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      modal.classList.add('opacity-100', 'pointer-events-auto');
-      panel.classList.remove('opacity-0', 'scale-95');
-      panel.classList.add('opacity-100', 'scale-100');
-      document.body.style.overflow = 'hidden';
     })
-    .catch(() => { document.getElementById('modalBody').textContent = siteConfig[currentLang()].errors.post; });
+    .catch(() => { if (modalBody) modalBody.textContent = siteConfig[currentLang()].errors.post; });
 }
 
 function closeModal() {

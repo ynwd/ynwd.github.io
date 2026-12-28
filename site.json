@@ -12,7 +12,7 @@
   "dateMarker": "📅",
   "headingMarker": "# ",
   "ogImage": "/og-image.png",
-  "coursesMaxParticipants": 2,
+  "coursesMaxParticipants": 3,
   "icons": {
     "external": "↗",
     "close": "✕",
@@ -58,8 +58,8 @@
     "visit": "Kunjungi",
     "whatsappCta": "Hubungi via WhatsApp",
     "whatsappGeneral": "Halo, saya ingin bertanya tentang kursus.",
-    "whatsappMessage": "Halo, saya tertarik dengan kursus {title} untuk 1–2 peserta.",
-    "priceNote": "Harga berlaku untuk maksimal 2 peserta (bisa juga 1 orang).",
+    "whatsappMessage": "Halo, saya tertarik dengan kursus {title} untuk 1–3 peserta.",
+    "priceNote": "Harga berlaku untuk maksimal 3 peserta (bisa juga 1 orang).",
     "more": "Lainnya",
     "repoLabel": "Repositori GitHub",
     "relatedCourses": "Kursus terkait",
@@ -76,7 +76,7 @@
       "items": [
         {
           "q": "Apakah kursus berjalan offline?",
-          "a": "Ya. Kursus coding Tulungagung berjalan privat offline di Tulungagung, Jawa Timur. Maksimal 2 peserta per kelas, bisa juga 1 orang."
+          "a": "Ya. Kursus coding Tulungagung berjalan privat offline di Tulungagung, Jawa Timur. Maksimal 3 peserta per kelas, bisa juga 1 orang."
         },
         {
           "q": "Apakah cocok untuk pemula?",
@@ -88,7 +88,7 @@
         },
         {
           "q": "Berapa biaya dan durasinya?",
-          "a": "Harga dan durasi disepakati saat konsultasi via WhatsApp. Harga berlaku untuk maksimal 2 peserta."
+          "a": "Harga dan durasi disepakati saat konsultasi via WhatsApp. Harga berlaku untuk maksimal 3 peserta."
         },
         {
           "q": "Di mana lokasi kursus?",
@@ -118,8 +118,8 @@
     "visit": "Visit",
     "whatsappCta": "Chat on WhatsApp",
     "whatsappGeneral": "Hello, I would like to ask about the courses.",
-    "whatsappMessage": "Hello, I am interested in the {title} course for 1–2 participants.",
-    "priceNote": "Price covers up to 2 participants (1 person is fine).",
+    "whatsappMessage": "Hello, I am interested in the {title} course for 1–3 participants.",
+    "priceNote": "Price covers up to 3 participants (1 person is fine).",
     "more": "More",
     "repoLabel": "GitHub repository",
     "relatedCourses": "Related courses",
@@ -136,7 +136,7 @@
       "items": [
         {
           "q": "Is the course offline?",
-          "a": "Yes. Courses run as private offline sessions in Tulungagung, East Java. Up to 2 participants per class, 1 person is fine."
+          "a": "Yes. Courses run as private offline sessions in Tulungagung, East Java. Up to 3 participants per class, 1 person is fine."
         },
         {
           "q": "Is it suitable for beginners?",
@@ -148,7 +148,7 @@
         },
         {
           "q": "What about price and duration?",
-          "a": "Price and duration are agreed during a WhatsApp consultation. Price covers up to 2 participants."
+          "a": "Price and duration are agreed during a WhatsApp consultation. Price covers up to 3 participants."
         },
         {
           "q": "Where is the course located?",

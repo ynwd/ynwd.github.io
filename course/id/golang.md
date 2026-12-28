@@ -1,6 +1,6 @@
 # Golang + Modular Monolith + Collection Store
 
-Kursus privat offline Golang, Modular Monolith, dan Collection Store di Tulungagung untuk membangun layanan backend yang cepat dan sederhana. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 2 peserta, bisa juga 1 orang.
+Kursus privat offline Golang, Modular Monolith, dan Collection Store di Tulungagung untuk membangun layanan backend yang cepat dan sederhana. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 3 peserta, bisa juga 1 orang.
 
 ## Yang dipelajari
 
@@ -13,4 +13,4 @@ Kursus privat offline Golang, Modular Monolith, dan Collection Store di Tulungag
 
 ## Format
 
-Private, offline, maksimal 2 peserta (bisa juga 1 orang). Satu harga berlaku untuk hingga 2 peserta. Durasi fleksibel.
+Private, offline, maksimal 3 peserta (bisa juga 1 orang). Satu harga berlaku untuk hingga 3 peserta. Durasi fleksibel.
