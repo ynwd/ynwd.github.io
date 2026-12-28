@@ -123,13 +123,27 @@ px0, py0 = px(W - PAD - pw), px(294 - ph / 2)
 d.rounded_rectangle((px0, py0, px0 + px(pw), py0 + px(ph)), radius=px(6), outline=BORDER, width=S)
 d.text((px0 + px(pw / 2), av_y), langs, font=pill_font, fill=FAINT, anchor="mm")
 
-parts = COPY["title"].split(". ")
-lines = [parts[0] + ".", ". ".join(parts[1:])] if len(parts) >= 2 else [COPY["title"]]
+def split_title(text, font_obj, max_width):
+    words = text.split()
+    best = None
+    for i in range(1, len(words)):
+        left = " ".join(words[:i])
+        right = " ".join(words[i:])
+        if font_obj.getlength(left) <= max_width and font_obj.getlength(right) <= max_width:
+            diff = abs(font_obj.getlength(left) - font_obj.getlength(right))
+            if best is None or diff < best[0]:
+                best = (diff, left, right)
+    if best is not None:
+        return [best[1], best[2]]
+    return wrap_text(text, font_obj, max_width)
+
+max_title_width = px(W - 2 * PAD - 24)
+title_font = font(96, "SemiBold")
+title_lines = split_title(COPY["title"], title_font, max_title_width)
 y = 450
-title_font = font(64, "SemiBold")
-for line in lines:
+for line in title_lines:
     d.text((px(PAD + 24), px(y)), line, font=title_font, fill=TEXT, anchor="lm")
-    y += 86
+    y += 105
 
 subtitle_font = font(28)
 max_subtitle_width = px(W - 2 * PAD - 24)
