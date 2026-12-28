@@ -187,6 +187,17 @@ def usecase_content(lang, slug):
     return heading, first_para
 
 
+def about_content(lang, slug="about"):
+    raw = (ROOT / "about" / lang / f"{slug}.md").read_text(encoding="utf-8")
+    _, body = split_frontmatter(raw)
+    lines = body.splitlines()
+    marker = SITE["headingMarker"]
+    heading = next((line[len(marker):] for line in lines if line.startswith(marker)), slug)
+    body_lines = [line for line in lines if not line.startswith(marker)]
+    first_para = next((line.strip() for line in body_lines if line.strip()), SITE[lang]["description"])
+    return heading, first_para
+
+
 STOPWORDS = {
     "ke", "di", "dan", "yang", "untuk", "dari", "dengan", "pada", "dalam", "ini", "itu",
     "the", "a", "an", "to", "of", "in", "for", "and", "or", "is", "are", "be", "as",

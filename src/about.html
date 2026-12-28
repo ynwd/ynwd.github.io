@@ -94,7 +94,7 @@ fetch('/site.json')
       localStorage.setItem('lang', alt);
       location.reload();
     });
-    fetch('./about.md')
+    fetch(`/about/${lang}/about.md`)
       .then(r => r.text())
       .then(t => {
         const lines = t.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
