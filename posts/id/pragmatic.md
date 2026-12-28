@@ -1,3 +1,7 @@
+---
+tags: pragmatic, developer, productivity
+---
+
 # Kode yang Cukup Baik
 
 📅 26 Desember 2026

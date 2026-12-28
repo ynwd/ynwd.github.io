@@ -1,3 +1,7 @@
+---
+tags: attendance, web-app, crud, productivity
+---
+
 # Employee Attendance
 
 Problem: check-in and check-out are recorded by hand, so errors happen and the monthly recap takes time.

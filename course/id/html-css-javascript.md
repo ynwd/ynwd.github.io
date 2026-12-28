@@ -1,3 +1,7 @@
+---
+tags: html, css, javascript, frontend
+---
+
 # HTML + CSS + JavaScript
 
 Kursus privat offline HTML, CSS, Tailwind CSS, dan JavaScript di Tulungagung dari struktur halaman hingga antarmuka yang jalan. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 3 peserta, bisa juga 1 orang.

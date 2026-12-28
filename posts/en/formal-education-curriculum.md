@@ -1,3 +1,7 @@
+---
+tags: education, curriculum, learning
+---
+
 # Formal Education Is Often Trapped in Its Curriculum
 
 📅 27 December 2026

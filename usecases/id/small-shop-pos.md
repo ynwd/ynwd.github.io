@@ -1,3 +1,7 @@
+---
+tags: pos, sales, inventory, web-app
+---
+
 # Kasir Toko Kecil
 
 Masalah: transaksi dicatat manual, total dihitung tangan, dan struk dibuat terpisah. Proses ini lambat dan rawan salah.

@@ -1,3 +1,7 @@
+---
+tags: education, curriculum, learning
+---
+
 # Pendidikan Formal Sering Terjebak Kurikulum
 
 📅 27 Desember 2026

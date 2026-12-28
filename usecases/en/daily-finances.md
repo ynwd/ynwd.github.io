@@ -1,3 +1,7 @@
+---
+tags: finance, accounting, reporting
+---
+
 # Daily Finances
 
 Problem: income and expenses are scattered, so it is hard to see the daily financial state.

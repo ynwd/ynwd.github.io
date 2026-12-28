@@ -121,32 +121,69 @@ def parse_iso_date(line, marker):
         return ""
 
 
+def split_frontmatter(text):
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}, text
+    end = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end = i
+            break
+    if end is None:
+        return {}, text
+    meta = {}
+    for line in lines[1:end]:
+        if ":" in line:
+            key, val = line.split(":", 1)
+            meta[key.strip()] = val.strip()
+    body = "\n".join(lines[end + 1:])
+    return meta, body
+
+
+def frontmatter_tags(text):
+    meta, _ = split_frontmatter(text)
+    raw = meta.get("tags", "")
+    # support "a, b" or "[a, b]"
+    raw = raw.strip().strip("[]")
+    return {t.strip().lower() for t in raw.split(",") if t.strip()}
+
+
 def post_content(lang, slug):
-    lines = (ROOT / "posts" / lang / f"{slug}.md").read_text(encoding="utf-8").splitlines()
+    raw = (ROOT / "posts" / lang / f"{slug}.md").read_text(encoding="utf-8")
+    meta, body = split_frontmatter(raw)
+    lines = body.splitlines()
     marker = SITE["headingMarker"]
     date_marker = SITE["dateMarker"]
     heading = next((line[len(marker):] for line in lines if line.startswith(marker)), slug)
-    body = [line for line in lines if not line.startswith(marker) and date_marker not in line]
-    first_para = next((line.strip() for line in body if line.strip()), SITE[lang]["description"])
+    body_lines = [line for line in lines if not line.startswith(marker) and date_marker not in line]
+    first_para = next((line.strip() for line in body_lines if line.strip()), SITE[lang]["description"])
     iso_date = next((parse_iso_date(line, date_marker) for line in lines if date_marker in line), "")
+    # allow date from frontmatter
+    if not iso_date and meta.get("date"):
+        iso_date = meta["date"].strip()
     return heading, first_para, iso_date
 
 
 def course_content(lang, slug):
-    lines = (ROOT / "course" / lang / f"{slug}.md").read_text(encoding="utf-8").splitlines()
+    raw = (ROOT / "course" / lang / f"{slug}.md").read_text(encoding="utf-8")
+    _, body = split_frontmatter(raw)
+    lines = body.splitlines()
     marker = SITE["headingMarker"]
     heading = next((line[len(marker):] for line in lines if line.startswith(marker)), slug)
-    body = [line for line in lines if not line.startswith(marker)]
-    first_para = next((line.strip() for line in body if line.strip()), SITE[lang]["description"])
+    body_lines = [line for line in lines if not line.startswith(marker)]
+    first_para = next((line.strip() for line in body_lines if line.strip()), SITE[lang]["description"])
     return heading, first_para
 
 
 def usecase_content(lang, slug):
-    lines = (ROOT / "usecases" / lang / f"{slug}.md").read_text(encoding="utf-8").splitlines()
+    raw = (ROOT / "usecases" / lang / f"{slug}.md").read_text(encoding="utf-8")
+    _, body = split_frontmatter(raw)
+    lines = body.splitlines()
     marker = SITE["headingMarker"]
     heading = next((line[len(marker):] for line in lines if line.startswith(marker)), slug)
-    body = [line for line in lines if not line.startswith(marker)]
-    first_para = next((line.strip() for line in body if line.strip()), SITE[lang]["description"])
+    body_lines = [line for line in lines if not line.startswith(marker)]
+    first_para = next((line.strip() for line in body_lines if line.strip()), SITE[lang]["description"])
     return heading, first_para
 
 
@@ -162,12 +199,23 @@ def _words(text):
 
 def related_courses(lang, text):
     courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
+    post_tags = frontmatter_tags(text)
     words = _words(text)
     related = []
     for item in courses.get(lang, []):
-        title_words = _words(item.get("title", ""))
-        if title_words and (title_words & words):
-            related.append(item)
+        course_slug = item.get("slug", "")
+        try:
+            course_text = (ROOT / "course" / lang / f"{course_slug}.md").read_text(encoding="utf-8")
+        except FileNotFoundError:
+            course_text = ""
+        course_tags = frontmatter_tags(course_text) if course_text else set()
+        if post_tags and course_tags:
+            if post_tags & course_tags:
+                related.append(item)
+        else:
+            title_words = _words(item.get("title", ""))
+            if title_words and (title_words & words):
+                related.append(item)
     if not related:
         related = courses.get(lang, [])[:3]
     return related[:6]

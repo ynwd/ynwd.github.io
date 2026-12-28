@@ -1,3 +1,7 @@
+---
+tags: pos, sales, inventory, web-app
+---
+
 # Small Shop POS
 
 Problem: transactions are recorded by hand, totals are calculated manually, and receipts are made separately. The process is slow and error-prone.

@@ -1,3 +1,7 @@
+---
+tags: ai, agent, vibe-coding, productivity
+---
+
 # Agent Wajib saat Vibe Coding
 
 📅 27 Desember 2026

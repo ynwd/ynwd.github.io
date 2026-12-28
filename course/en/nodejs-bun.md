@@ -1,3 +1,7 @@
+---
+tags: nodejs, bun, backend, api
+---
+
 # Node.js + Bun + Nest.js
 
 Private offline Node.js, Bun, and Nest.js course in Tulungagung for building fast, well-structured JavaScript backends. Includes prompt, vibe coding, & artificial intelligence. Up to 3 participants, 1 person is fine.

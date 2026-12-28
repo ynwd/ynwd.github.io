@@ -1,3 +1,7 @@
+---
+tags: inventory, stock, web-app
+---
+
 # Stok Barang
 
 Masalah: stok dicatat di buku atau spreadsheet, sehingga sulit tahu posisi stok terkini dan kapan harus pesan ulang.

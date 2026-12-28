@@ -1,3 +1,7 @@
+---
+tags: finance, accounting, reporting
+---
+
 # Keuangan Harian
 
 Masalah: pemasukan dan pengeluaran dicatat tersebar, sehingga sulit melihat kondisi keuangan harian.

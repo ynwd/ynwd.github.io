@@ -1,3 +1,7 @@
+---
+tags: deployment, app, devops, gce
+---
+
 # Urutan Pragmatis: dari Git sampai Deploy ke GCE
 
 📅 27 Desember 2026

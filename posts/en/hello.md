@@ -1,3 +1,7 @@
+---
+tags: pragmatic, developer, productivity
+---
+
 # How Important It Is for a Developer to Be Pragmatic
 
 📅 December 26, 2026

@@ -1,3 +1,7 @@
+---
+tags: deployment, gce, devops, cloud
+---
+
 # Deployment ke GCE Secara Gratis
 
 Kursus privat offline deployment aplikasi ke Google Compute Engine (GCE) secara gratis di Tulungagung. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 3 peserta, bisa juga 1 orang.

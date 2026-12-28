@@ -1,3 +1,7 @@
+---
+tags: attendance, web-app, crud, productivity
+---
+
 # Absensi Karyawan
 
 Masalah: pencatatan jam masuk dan keluar masih manual, sehingga rawan salah catat dan rekap bulanan memakan waktu.

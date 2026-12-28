@@ -1,3 +1,7 @@
+---
+tags: ai, agent, vibe-coding, productivity
+---
+
 # Required Agents for Vibe Coding
 
 📅 27 December 2026

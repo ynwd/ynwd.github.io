@@ -27,7 +27,7 @@
 <!-- seo:alternates -->
 <!-- /seo:alternates -->
 <script type="application/ld+json"></script>
-<link rel="icon" href="/favicon.ico" sizes="any" type="image/x-icon">
+<link rel="icon" href="/favicon.ico" type="image/x-icon"><link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="/dist/output.css">
 </head>
 <body class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-200">
@@ -158,7 +158,7 @@ Promise.all([
   fetch('./' + slug + '.md')
     .then(r => r.text())
     .then(t => {
-      const lines = t.split('\n');
+      const lines = t.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
       const h = lines.find(l => l.startsWith(cfg.headingMarker));
       const body = lines.filter(l => l !== h).join('\n').trim();
       const title = h ? h.slice(cfg.headingMarker.length) : (item ? item.title : slug);

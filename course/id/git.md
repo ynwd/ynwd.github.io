@@ -1,3 +1,7 @@
+---
+tags: git, version-control, github
+---
+
 # Git
 
 Kursus privat offline dasar Git di Tulungagung untuk mulai mengelola kode dengan rapi dan aman. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 3 peserta, bisa juga 1 orang.

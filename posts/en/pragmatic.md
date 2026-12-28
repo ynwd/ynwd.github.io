@@ -1,3 +1,7 @@
+---
+tags: pragmatic, developer, productivity
+---
+
 # Good Enough Code
 
 📅 December 26, 2026

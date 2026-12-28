@@ -1,3 +1,7 @@
+---
+tags: ai, agent, skill, coding
+---
+
 # The Use of Agents and Skills in Coding
 
 📅 December 27, 2026

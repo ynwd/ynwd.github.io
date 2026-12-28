@@ -1,3 +1,7 @@
+---
+tags: typescript, react, frontend
+---
+
 # TypeScript + React.js
 
 Private offline TypeScript and React.js course in Tulungagung for building safe, well-structured web interfaces. Includes prompt, vibe coding, & artificial intelligence. Up to 3 participants, 1 person is fine.

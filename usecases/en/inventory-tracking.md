@@ -1,3 +1,7 @@
+---
+tags: inventory, stock, web-app
+---
+
 # Inventory Tracking
 
 Problem: stock is tracked in notebooks or spreadsheets, so it is hard to know current stock and when to reorder.

@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="">
 <meta property="og:site_name" content="">
 <script type="application/ld+json">{"@context":"https://schema.org"}</script>
-<link rel="icon" href="/favicon.ico" sizes="any" type="image/x-icon">
+<link rel="icon" href="/favicon.ico" type="image/x-icon"><link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
 <link rel="preload" href="/site.json" as="fetch" crossorigin>
 <link rel="preload" href="/posts.json" as="fetch" crossorigin>
 <link rel="preload" href="/courses.json" as="fetch" crossorigin>
@@ -246,7 +246,7 @@ function loadFeed() {
   Promise.all(files.map(file => fetch(file + '?v=' + Date.now()).then(r => r.text()).then(text => ({file, text}))))
     .then(results => {
       el.innerHTML = results.map(r => {
-        const lines = r.text.split('\n');
+        const lines = r.text.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
         const heading = lines.find(l => l.startsWith(siteConfig.headingMarker));
         const title = heading ? heading.slice(siteConfig.headingMarker.length) : r.file;
         const date = lines.find(l => l.includes(siteConfig.dateMarker))?.split(siteConfig.dateMarker).pop().trim() || '';
@@ -449,7 +449,7 @@ function openModal(file, title) {
   fetch(file + '?v=' + Date.now())
     .then(r => r.text())
     .then(text => {
-      const lines = text.split('\n');
+      const lines = text.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
       const h = lines.find(l => l.startsWith(siteConfig.headingMarker));
       const content = lines.filter(l => l !== h && !l.includes(siteConfig.dateMarker)).join('\n');
       const renderModalBody = () => { if (modalBody) modalBody.innerHTML = (window.marked ? marked.parse(content) : content); };
