@@ -12,32 +12,32 @@
       "slug": "html-css-javascript",
       "title": "HTML + CSS + JavaScript",
       "description": "Kursus privat offline HTML, CSS, Tailwind CSS, dan JavaScript di Tulungagung (maks. 2 peserta): struktur & semantik, layout responsif, hingga interaksi dan async. Terintegrasi prompt, vibe coding, & kecerdasan buatan.",
-      "price": "Rp 1.000.000",
-      "amount": 1000000,
+      "price": "Rp 500.000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/html-css-javascript.svg"
     },
     {
       "slug": "typescript-reactjs",
       "title": "TypeScript + React.js",
       "description": "Kursus privat offline TypeScript dan React.js di Tulungagung (maks. 2 peserta): tipe aman, komponen, hooks, routing, dan integrasi API. Terintegrasi prompt, vibe coding, & kecerdasan buatan.",
-      "price": "Rp 1.000.000",
-      "amount": 1000000,
+      "price": "Rp 500.000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/typescript-reactjs.svg"
     },
     {
       "slug": "nodejs-bun",
       "title": "Node.js + Bun + Nest.js",
       "description": "Kursus privat offline Node.js, Bun, dan Nest.js di Tulungagung (maks. 2 peserta): runtime, REST API, Express, Nest.js, bundler, dan server cepat. Terintegrasi prompt, vibe coding, & kecerdasan buatan.",
-      "price": "Rp 1.000.000",
-      "amount": 1000000,
+      "price": "Rp 500.000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/nodejs-bun.svg"
     },
     {
       "slug": "golang",
       "title": "Golang + Modular Monolith + Collection Store",
       "description": "Kursus privat offline Golang, Modular Monolith, dan Collection Store di Tulungagung (maks. 2 peserta): sintaks, concurrency, layanan backend, modular monolith, dan collection store. Terintegrasi prompt, vibe coding, & kecerdasan buatan.",
-      "price": "Rp 1.000.000",
-      "amount": 1000000,
+      "price": "Rp 500.000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/golang.svg"
     },
     {
@@ -62,32 +62,32 @@
       "slug": "html-css-javascript",
       "title": "HTML + CSS + JavaScript",
       "description": "Private offline HTML, CSS, Tailwind CSS, and JavaScript course in Tulungagung (max. 2 participants): structure and semantics, responsive layout, to interactivity and async. Includes prompt, vibe coding, & artificial intelligence.",
-      "price": "IDR 1,000,000",
-      "amount": 1000000,
+      "price": "IDR 500,000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/html-css-javascript.svg"
     },
     {
       "slug": "typescript-reactjs",
       "title": "TypeScript + React.js",
       "description": "Private offline TypeScript and React.js course in Tulungagung (max. 2 participants): safe typing, components, hooks, routing, and API integration. Includes prompt, vibe coding, & artificial intelligence.",
-      "price": "IDR 1,000,000",
-      "amount": 1000000,
+      "price": "IDR 500,000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/typescript-reactjs.svg"
     },
     {
       "slug": "nodejs-bun",
       "title": "Node.js + Bun + Nest.js",
       "description": "Private offline Node.js, Bun, and Nest.js course in Tulungagung (max. 2 participants): runtimes, REST APIs, Express, Nest.js, bundler, and fast servers. Includes prompt, vibe coding, & artificial intelligence.",
-      "price": "IDR 1,000,000",
-      "amount": 1000000,
+      "price": "IDR 500,000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/nodejs-bun.svg"
     },
     {
       "slug": "golang",
       "title": "Golang + Modular Monolith + Collection Store",
       "description": "Private offline Golang, Modular Monolith, and Collection Store course in Tulungagung (max. 2 participants): syntax, concurrency, backend services, modular monolith, and collection store. Includes prompt, vibe coding, & artificial intelligence.",
-      "price": "IDR 1,000,000",
-      "amount": 1000000,
+      "price": "IDR 500,000",
+      "amount": 500000,
       "thumbnail": "/course/thumbnails/golang.svg"
     },
     {
