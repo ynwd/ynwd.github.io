@@ -166,7 +166,7 @@ def post_content(lang, slug):
 
 
 def course_content(lang, slug):
-    raw = (ROOT / "course" / lang / f"{slug}.md").read_text(encoding="utf-8")
+    raw = (ROOT / "courses" / lang / f"{slug}.md").read_text(encoding="utf-8")
     _, body = split_frontmatter(raw)
     lines = body.splitlines()
     marker = SITE["headingMarker"]
@@ -205,7 +205,7 @@ def related_courses(lang, text):
     for item in courses.get(lang, []):
         course_slug = item.get("slug", "")
         try:
-            course_text = (ROOT / "course" / lang / f"{course_slug}.md").read_text(encoding="utf-8")
+            course_text = (ROOT / "courses" / lang / f"{course_slug}.md").read_text(encoding="utf-8")
         except FileNotFoundError:
             course_text = ""
         course_tags = frontmatter_tags(course_text) if course_text else set()

@@ -38,7 +38,7 @@ def main():
     for lang, items in courses.items():
         for item in items:
             urls.append({
-                "loc": f"{BASE}/course/{lang}/{item['slug']}.html",
+                "loc": f"{BASE}/courses/{lang}/{item['slug']}.html",
                 "lastmod": today,
                 "changefreq": "monthly",
                 "priority": "0.9",

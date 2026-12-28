@@ -98,7 +98,7 @@ def main():
             related = related_courses(lang, post_text)
             if related:
                 links = "".join(
-                    f'<a href="/course/{lang}/{c["slug"]}.html" class="block py-3 text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200">{html.escape(c["title"])}</a>'
+                    f'<a href="/courses/{lang}/{c["slug"]}.html" class="block py-3 text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200">{html.escape(c["title"])}</a>'
                     for c in related
                 )
                 section = (

@@ -40,7 +40,7 @@ def main():
             items.append({
                 "@type": "ListItem",
                 "position": position,
-                "url": f"{BASE}/course/{lang}/{course['slug']}.html",
+                "url": f"{BASE}/courses/{lang}/{course['slug']}.html",
                 "name": course["title"],
             })
             position += 1

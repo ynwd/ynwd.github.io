@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate course/<lang>/<slug>.html from the single src/course.html template."""
+"""Generate courses/<lang>/<slug>.html from the single src/course.html template."""
 
 import html
 import json
@@ -43,7 +43,7 @@ def main():
                 .replace("{title}", title)
                 .replace("{site}", SITE_NAME)
             )
-            url = f"{BASE}/course/{lang}/{slug}.html"
+            url = f"{BASE}/courses/{lang}/{slug}.html"
             text = template.replace("{{LANG}}", lang)
             text = apply_common(text, title=seo_title, description=description, url=url, image_alt=seo_title)
             text = set_meta(text, "name", "keywords", SITE[lang].get("keywords", ""), required=False)
@@ -52,12 +52,12 @@ def main():
                 text = set_meta(text, "property", "og:locale:alternate", alt_locale)
 
             alternates = [
-                f'<link rel="alternate" hreflang="{l}" href="{BASE}/course/{l}/{slug}.html">'
+                f'<link rel="alternate" hreflang="{l}" href="{BASE}/courses/{l}/{slug}.html">'
                 for l in LANGS if slug in slugs_by_lang.get(l, set())
             ]
             if slug in slugs_by_lang.get(DEFAULT_LANG, set()):
                 alternates.append(
-                    f'<link rel="alternate" hreflang="x-default" href="{BASE}/course/{DEFAULT_LANG}/{slug}.html">'
+                    f'<link rel="alternate" hreflang="x-default" href="{BASE}/courses/{DEFAULT_LANG}/{slug}.html">'
                 )
             text = set_alternates(text, "\n".join(alternates))
 
@@ -156,11 +156,11 @@ def main():
                 flags=re.S,
             )
 
-            out = ROOT / "course" / lang / f"{slug}.html"
+            out = ROOT / "courses" / lang / f"{slug}.html"
             out.write_text(text, encoding="utf-8")
             generated.add(out)
 
-    for stale in (ROOT / "course").glob("*/*.html"):
+    for stale in (ROOT / "courses").glob("*/*.html"):
         if stale not in generated:
             stale.unlink()
             print("Removed stale", stale.relative_to(ROOT))
