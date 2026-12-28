@@ -4,6 +4,7 @@ __pycache__/
 /dist/output.css
 /posts/*/*.html
 /course/*/*.html
+/usecases/*/*.html
 /og-image.png
 /sitemap.xml
 /robots.txt

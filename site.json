@@ -48,8 +48,15 @@
     "sections": {
       "feed": "Feed",
       "portfolio": "Repositori",
-      "courses": "Kursus"
+      "courses": "Kursus",
+      "useCase": "Kasus Penggunaan"
     },
+    "useCases": [
+      { "slug": "employee-attendance", "title": "Absensi karyawan", "description": "Catat jam masuk dan keluar, rekap otomatis per bulan." },
+      { "slug": "small-shop-pos", "title": "Kasir toko kecil", "description": "Input barang, hitung total, cetak struk." },
+      { "slug": "inventory-tracking", "title": "Stok barang", "description": "Pantau stok masuk dan keluar, peringatan stok minimum." },
+      { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan." }
+    ],
     "back": "Beranda",
     "close": "Tutup",
     "share": "Salin tautan",
@@ -108,8 +115,15 @@
     "sections": {
       "feed": "Feed",
       "portfolio": "Repository",
-      "courses": "Courses"
+      "courses": "Courses",
+      "useCase": "Use Cases"
     },
+    "useCases": [
+      { "slug": "employee-attendance", "title": "Employee attendance", "description": "Record check-in and check-out, auto monthly recap." },
+      { "slug": "small-shop-pos", "title": "Small shop POS", "description": "Enter items, calculate totals, print receipts." },
+      { "slug": "inventory-tracking", "title": "Inventory tracking", "description": "Track stock in and out, low-stock alerts." },
+      { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary." }
+    ],
     "back": "Home",
     "close": "Close",
     "share": "Copy link",

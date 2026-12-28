@@ -7,6 +7,7 @@ from datetime import date
 from seo import BASE, LANGS, ROOT, post_content
 
 POSTS = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
+SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 
 
 def main():
@@ -41,6 +42,16 @@ def main():
                 "lastmod": today,
                 "changefreq": "monthly",
                 "priority": "0.9",
+            })
+
+    # Use cases
+    for lang in LANGS:
+        for item in SITE.get(lang, {}).get("useCases", []):
+            urls.append({
+                "loc": f"{BASE}/usecases/{lang}/{item['slug']}.html",
+                "lastmod": today,
+                "changefreq": "monthly",
+                "priority": "0.7",
             })
 
     # sitemap.xml
