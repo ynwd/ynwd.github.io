@@ -37,7 +37,9 @@
 </main>
 <script>
 const lang = localStorage.getItem('lang') || document.documentElement.lang || 'id';
+let siteCfg = null;
 fetch('/site.json').then(r=>r.json()).then(cfg=>{
+  siteCfg = cfg;
   const copy = cfg[lang];
   const langs = cfg.languages;
   const alt = langs[(langs.indexOf(lang)+1)%langs.length];
@@ -85,16 +87,33 @@ fetch('/posts.json').then(r=>r.json()).then(posts=>{
     const h = lines.find(l=>l.startsWith(marker));
     const title = h ? h.slice(marker.length) : slug;
     const firstPara = lines.filter(l=>l.trim() && !l.startsWith(marker)).map(l=>l.trim())[0] || '';
-    return {slug,title,firstPara,date:meta.date||''};
-  }).catch(()=>({slug,title:slug,firstPara:'',date:''}))))
+    const imgMatch = t.match(/!\[[^\]]*\]\(([^)]+)\)/);
+    let thumb = imgMatch ? imgMatch[1].trim() : ((siteCfg && siteCfg.ogImage) || '');
+    if (thumb && !/^https?:\/\//.test(thumb) && !thumb.startsWith('/')) {
+      thumb = '/posts/' + lang + '/' + thumb.replace(/^\.\//, '');
+    }
+    return {slug,title,firstPara,date:meta.date||'',thumb};
+  }).catch(()=>({slug,title:slug,firstPara:'',date:'',thumb:''}))))
   .then(items=>{
     items.sort((a,b)=> (b.date||'').localeCompare(a.date||''));
     items.forEach(it=>{
       const a = document.createElement('a');
       a.href = `/posts/${lang}/${it.slug}.html`;
-      a.className = 'block py-3 transition hover:text-zinc-900 dark:hover:text-zinc-200';
-      a.innerHTML = `<p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${it.title}</p><p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${it.firstPara}</p>`;
+      a.className = 'flex w-full items-center gap-4 py-3 text-left transition hover:text-zinc-900 dark:hover:text-zinc-200';
+      const icon = (siteCfg && siteCfg.icons && siteCfg.icons.external) || '';
+      const thumb = it.thumb
+        ? `<img src="${it.thumb}" alt="" class="feed-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">`
+        : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800">${icon}</div>`;
+      a.innerHTML = `${thumb}<div class="min-w-0 flex-1"><p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${it.title}</p><p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${it.firstPara}</p></div>`;
       list.appendChild(a);
+    });
+    list.querySelectorAll('.feed-thumb').forEach(img=>{
+      img.addEventListener('error', ()=>{
+        const ph = document.createElement('div');
+        ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800';
+        ph.textContent = (siteCfg && siteCfg.icons && siteCfg.icons.external) || '';
+        img.replaceWith(ph);
+      });
     });
   });
 }).catch(e=>console.error(e));

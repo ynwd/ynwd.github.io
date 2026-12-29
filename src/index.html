@@ -382,13 +382,33 @@ function loadFeed() {
         const title = heading ? heading.slice(siteConfig.headingMarker.length) : r.file;
         const contentLines = lines.filter(l => l.trim() && !l.startsWith(siteConfig.headingMarker.trim()) && !l.includes(siteConfig.dateMarker));
         const snippet = contentLines.slice(0,2).join(' ');
+        const imgMatch = r.text.match(/!\[[^\]]*\]\(([^)]+)\)/);
+        let thumb = imgMatch ? imgMatch[1].trim() : (siteConfig.ogImage || '');
+        if (thumb && !/^https?:\/\//.test(thumb) && !thumb.startsWith('/')) {
+          const lang = r.file.split('/')[2];
+          thumb = '/posts/' + lang + '/' + thumb.replace(/^\.\//, '');
+        }
+        const thumbHtml = thumb
+          ? `<img src="${thumb}" alt="" class="feed-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">`
+          : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
         return `
-        <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" data-file="${r.file}" class="feed-item block py-3 transition hover:text-zinc-900 dark:hover:text-zinc-200">
-          <p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${title}</p>
-          <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${snippet}</p>
+        <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" data-file="${r.file}" class="feed-item flex w-full items-center gap-4 py-3 text-left transition hover:text-zinc-900 dark:hover:text-zinc-200">
+          ${thumbHtml}
+          <div class="min-w-0 flex-1">
+            <p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${title}</p>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${snippet}</p>
+          </div>
         </a>
         `;
       }).join('');
+      el.querySelectorAll('.feed-thumb').forEach(img => {
+        img.addEventListener('error', () => {
+          const ph = document.createElement('div');
+          ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800';
+          ph.textContent = siteConfig.icons.external;
+          img.replaceWith(ph);
+        });
+      });
     })
     .catch(err => { el.innerHTML = `<p class="py-3 text-xs sm:text-sm text-red-400">${copy.errors.feed}</p>`; console.error(err); });
 }
