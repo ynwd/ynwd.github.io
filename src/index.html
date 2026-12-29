@@ -73,6 +73,7 @@
 <section class="mt-10">
   <h2 id="feedHeading" class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400"></h2>
   <div id="feed" class="min-h-[16rem] divide-y divide-zinc-200 dark:divide-zinc-800/70"></div>
+  <a id="feedCta" href="" target="_blank" rel="noopener noreferrer" class="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 px-3 py-2 text-xs sm:text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"></a>
 </section>
 
 <section class="mt-8">
@@ -90,6 +91,7 @@
 <section class="mt-8">
   <h2 id="useCasesHeading" class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400"></h2>
   <div id="useCases" class="min-h-[8rem] divide-y divide-zinc-200 dark:divide-zinc-800/70"></div>
+  <a id="useCasesCta" href="" target="_blank" rel="noopener noreferrer" class="mt-4 flex w-full items-center justify-center gap-2 rounded-md border border-zinc-300 px-3 py-2 text-xs sm:text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"></a>
 </section>
 
 <section class="mt-8">
@@ -337,16 +339,26 @@ function applyConfig() {
     siteMap.title = identity.address || '';
   }
   document.getElementById('feedHeading').textContent = copy.sections.feed;
+  const feedCta = document.getElementById('feedCta');
+  if (feedCta) {
+    feedCta.innerHTML = `<span>${copy.feedsCta}</span>${siteConfig.icons.feeds}`;
+    feedCta.href = 'http://127.0.0.1:1313/feeds.html';
+  }
   document.getElementById('coursesHeading').textContent = copy.sections.courses;
   document.getElementById('coursesNote').textContent = copy.priceNote;
   const coursesCta = document.getElementById('coursesCta');
   if (coursesCta) {
-    coursesCta.innerHTML = `<span>${copy.whatsappCta}</span>${siteConfig.icons.whatsapp}`;
-    coursesCta.href = `https://api.whatsapp.com/send?phone=${siteConfig.identity.whatsapp}&text=${encodeURIComponent(copy.whatsappGeneral)}`;
+    coursesCta.innerHTML = `<span>${copy.coursesCta}</span>${siteConfig.icons.courses}`;
+    coursesCta.href = 'http://127.0.0.1:1313/courses.html';
   }
   document.getElementById('portfolioHeading').textContent = copy.sections.portfolio;
   const useCasesHeading = document.getElementById('useCasesHeading');
   if (useCasesHeading && copy.sections && copy.sections.useCase) useCasesHeading.textContent = copy.sections.useCase;
+  const useCasesCta = document.getElementById('useCasesCta');
+  if (useCasesCta) {
+    useCasesCta.innerHTML = `<span>${copy.useCasesCta}</span>${siteConfig.icons.useCases}`;
+    useCasesCta.href = 'http://127.0.0.1:1313/usecases.html';
+  }
   const faqHeading = document.getElementById('faqHeading');
   if (faqHeading && copy.faq) faqHeading.textContent = copy.faq.heading;
   const faqEl = document.getElementById('faq');
@@ -429,7 +441,7 @@ function loadCourses() {
           <div class="flex flex-1 flex-col p-4">
             <p class="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-200 transition group-hover:text-zinc-950 dark:group-hover:text-white">${c.title}</p>
             <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${c.description}</p>
-            <p class="mt-auto pt-3 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-300">${c.price}</p>
+            <p class="mt-auto pt-3 text-xs sm:text-sm font-normal text-zinc-600 dark:text-zinc-400">${c.price}</p>
           </div>
         </a>
       `).join('');
@@ -494,8 +506,8 @@ function loadUseCases() {
   el.innerHTML = copy.useCases.map(item => {
     const t = item.thumbnail || '';
     const thumb = t
-      ? `<img src="${t}" alt="" class="use-case-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">`
-      : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
+      ? `<img src="${t}" alt="" class="use-case-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900 p-2">`
+      : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800 p-2">${siteConfig.icons.external}</div>`;
     return `
     <button type="button" data-file="/usecases/${lang}/${item.slug}.md" data-title="${item.title}" class="use-case-item flex w-full items-center gap-4 py-3 text-left transition hover:text-zinc-900 dark:hover:text-zinc-200">
       ${thumb}
@@ -509,7 +521,7 @@ function loadUseCases() {
   el.querySelectorAll('.use-case-thumb').forEach(img => {
     img.addEventListener('error', () => {
       const ph = document.createElement('div');
-      ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800';
+      ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800 p-2';
       ph.textContent = siteConfig.icons.external;
       img.replaceWith(ph);
     });

@@ -2,7 +2,7 @@
   "id": [
     {
       "slug": "git",
-      "title": "Git",
+      "title": "Git dan Web Statis",
       "description": "Kursus privat offline Git dasar di Tulungagung (maks. 3 peserta): init, commit, branch, merge, dan alur kerja GitHub. Terintegrasi prompt, vibe coding, & kecerdasan buatan.",
       "price": "Rp 500.000",
       "amount": 500000,
@@ -52,7 +52,7 @@
   "en": [
     {
       "slug": "git",
-      "title": "Git",
+      "title": "Git and Static Web",
       "description": "Private offline Git basics course in Tulungagung (max. 3 participants): init, commit, branch, merge, and a GitHub workflow. Includes prompt, vibe coding, & artificial intelligence.",
       "price": "IDR 500,000",
       "amount": 500000,

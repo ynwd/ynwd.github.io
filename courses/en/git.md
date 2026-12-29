@@ -3,7 +3,7 @@ tags: git, version-control, github
 date: 2026-12-28
 ---
 
-# Git
+# Git and Static Web
 
 Private offline Git basics course in Tulungagung for managing your code cleanly and safely. Includes prompt, vibe coding, & artificial intelligence. Up to 3 participants, 1 person is fine.
 

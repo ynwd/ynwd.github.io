@@ -36,6 +36,12 @@
     "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-whatsapp-bot"
   },
   {
+    "title": "template-crm",
+    "description": "Template repository for the crm use case.",
+    "url": "https://github.com/gatralaya/template-crm",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-crm"
+  },
+  {
     "title": "gatralaya.github.io",
     "description": "Template for config-driven static landing pages.",
     "url": "https://github.com/gatralaya/gatralaya.github.io",

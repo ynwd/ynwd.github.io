@@ -3,7 +3,7 @@ tags: git, version-control, github
 date: 2026-12-28
 ---
 
-# Git
+# Git dan Web Statis
 
 Kursus privat offline dasar Git di Tulungagung untuk mulai mengelola kode dengan rapi dan aman. Terintegrasi prompt, vibe coding, & kecerdasan buatan. Maksimal 3 peserta, bisa juga 1 orang.
 

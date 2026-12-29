@@ -47,6 +47,10 @@ def main():
             text = template.replace("{{LANG}}", lang)
             text = apply_common(text, title=seo_title, description=description, url=url, image_alt=seo_title)
             text = set_meta(text, "name", "keywords", SITE[lang].get("keywords", ""), required=False)
+            text = text.replace(
+                '<p id="coursePrice" class="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400"></p>',
+                '<p id="coursePrice" class="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">' + html.escape(str(item.get("price", ""))) + '</p>',
+            )
             text = set_meta(text, "property", "og:locale", LOCALES.get(lang, lang))
             if alt_locale:
                 text = set_meta(text, "property", "og:locale:alternate", alt_locale)
