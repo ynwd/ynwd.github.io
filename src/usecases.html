@@ -21,7 +21,8 @@
 <header class="flex items-center justify-between gap-4">
   <a id="back" href="/" class="inline-flex items-center gap-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-800 dark:hover:text-zinc-200"></a>
   <div class="flex items-center gap-2">
-    <button id="theme" type="button" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7"></button>
+    <a id="gatralayaLink" href="https://gatralaya.com" target="_blank" rel="noopener noreferrer" aria-label="Gatralaya" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7 min-h-[26px]"></a>
+    <button id="theme" type="button" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7 min-h-[26px]"></button>
     <button id="lang" type="button" class="rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-8"></button>
   </div>
 </header>
@@ -45,6 +46,10 @@ fetch('/site.json').then(r=>r.json()).then(cfg=>{
   document.title = (copy.sections && copy.sections.useCase) || 'Use Cases';
   const themeBtn = document.getElementById('theme');
   if(themeBtn){ themeBtn.innerHTML = document.documentElement.classList.contains('dark') ? cfg.icons.sun : cfg.icons.moon; }
+  const backToTopBtn = document.getElementById('backToTop');
+  if(backToTopBtn){ backToTopBtn.setAttribute('aria-label', copy.backToTop); backToTopBtn.innerHTML = cfg.icons.toTop; }
+  const gatralayaLink = document.getElementById('gatralayaLink');
+  if(gatralayaLink){ const prod=(cfg.identity.products||[])[0]; if(prod){gatralayaLink.href=prod.url; gatralayaLink.setAttribute('aria-label', prod.name);} gatralayaLink.innerHTML=cfg.icons.gatralaya; }
   document.getElementById('lang').textContent = lang.toUpperCase();
   document.getElementById('lang').addEventListener('click', ()=>{ localStorage.setItem('lang', alt); location.reload(); });
   const grid = document.getElementById('footerGrid');
@@ -88,6 +93,17 @@ fetch('/site.json').then(r=>r.json()).then(cfg=>{
     });
   });
 }).catch(e=>console.error(e));
+</script>
+<button id="backToTop" type="button" aria-label="" class="fixed bottom-4 right-4 z-40 hidden h-9 w-9 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+<script>
+(function(){
+  var b=document.getElementById('backToTop');
+  if(!b) return;
+  function u(){ if(window.scrollY>300){ b.classList.remove('hidden'); b.classList.add('flex'); } else { b.classList.add('hidden'); b.classList.remove('flex'); } }
+  window.addEventListener('scroll', u, {passive:true});
+  u();
+  b.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
 </script>
 </body>
 </html>
