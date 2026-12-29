@@ -1,5 +1,6 @@
 ---
 tags: html, css, javascript, frontend
+date: 2026-12-28
 ---
 
 # HTML + CSS + JavaScript

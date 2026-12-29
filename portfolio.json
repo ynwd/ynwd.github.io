@@ -28,5 +28,11 @@
     "description": "Template repository for the daily-finances use case.",
     "url": "https://github.com/gatralaya/template-daily-finances",
     "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-daily-finances"
+  },
+  {
+    "title": "template-whatsapp-bot",
+    "description": "Template repository for the whatsapp-bot use case.",
+    "url": "https://github.com/gatralaya/template-whatsapp-bot",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-whatsapp-bot"
   }
 ]

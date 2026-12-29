@@ -27,11 +27,14 @@
     "handle": "@ynwd",
     "avatar": "https://github.com/ynwd.png?size=64",
     "url": "https://github.com/ynwd",
-    "repo": "https://github.com/ynwd/ynwd.github.io",
+    "repo": "https://github.com/gatralaya",
     "whatsapp": "628121619781",
-    "address": "Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, Propinsi Jawa Timur.",
+    "address": "Dibuat di Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, Propinsi Jawa Timur.",
     "mapUrl": "https://maps.app.goo.gl/fgmtQe3u8bejTgrg7",
     "mapEmbed": "https://maps.google.com/maps?q=Gatralaya.com+%E2%80%94+Kursus+Coding+Tulungagung&output=embed",
+    "products": [
+      { "name": "Gatralaya.com", "url": "https://gatralaya.com" }
+    ],
     "addressParts": {
       "streetAddress": "Desa Ketanon, Kecamatan Kedungwaru",
       "addressLocality": "Tulungagung",
@@ -43,8 +46,33 @@
     "title": "Rekayasa Aplikasi Tepat Guna",
     "seoTitle": "Kursus Coding, Programming dan AI Privat Offline Tulungagung | ynwd",
     "coursesSeoTitle": "Kursus Coding Tulungagung: {title} | Kursus Programming Tulungagung | {site}",
-    "subtitle": "Kursus Coding Pragmatis: skip hafalan & slide panjang. Praktik selesaikan masalah nyata dengan kecerdasan buatan, langsung dari kasus sehari-hari.",
-    "footer": "Dikerjakan dengan pendekatan pragmatis. © 2026",
+    "subtitle": "Skip hafalan & slide panjang. Praktik selesaikan masalah nyata dengan kecerdasan buatan, langsung dari kasus sehari-hari.",
+    "footer": "Dengan pendekatan praktis. © 2026",
+    "address": "Dibuat di Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, Propinsi Jawa Timur.",
+    "footerColumns": [
+      {
+        "heading": "Sumber Daya",
+        "items": [
+          { "kind": "section", "key": "feed", "url": "/feeds.html" },
+          { "kind": "section", "key": "useCase", "url": "/usecases.html" },
+          { "kind": "repo" }
+        ]
+      },
+      {
+        "heading": "Produk & Layanan",
+        "items": [
+          { "kind": "product", "index": 0 },
+          { "label": "Kursus Koding & AI Pragmatis", "url": "/courses.html" }
+        ]
+      },
+      {
+        "heading": "Kontak",
+        "items": [
+          { "kind": "whatsapp" },
+          { "label": "Tentang", "url": "/about.html" }
+        ]
+      }
+    ],
     "description": "Kursus coding, programming, dan AI privat offline: HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Node.js, Bun, Nest.js, dan Golang di Tulungagung, Jawa Timur. Setiap kelas terintegrasi prompt, vibe coding, dan kecerdasan buatan, lengkap dengan panduan dan repositori proyek.",
     "keywords": "Kursus Coding Tulungagung, Kursus Programming Tulungagung, Les Programming Tulungagung, kursus coding Tulungagung, les coding Tulungagung, kursus privat programming, belajar programming Tulungagung, kecerdasan buatan, AI, prompt, vibe coding",
     "sections": {
@@ -57,7 +85,8 @@
       { "slug": "employee-attendance", "title": "Absensi karyawan", "description": "Catat jam masuk dan keluar, rekap otomatis per bulan." },
       { "slug": "small-shop-pos", "title": "Kasir toko kecil", "description": "Input barang, hitung total, cetak struk." },
       { "slug": "inventory-tracking", "title": "Stok barang", "description": "Pantau stok masuk dan keluar, peringatan stok minimum." },
-      { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan." }
+      { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan." },
+      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Balas otomatis dan catat interaksi pelanggan." }
     ],
     "back": "Beranda",
     "close": "Tutup",
@@ -111,7 +140,32 @@
     "seoTitle": "Private Offline Coding, Programming and AI Courses in Tulungagung | ynwd",
     "coursesSeoTitle": "Programming Course in Tulungagung: {title} | Coding Lessons | {site}",
     "subtitle": "Skip memorization and long slides. Practice solving real problems with AI, straight from everyday cases.",
-    "footer": "Built with a pragmatic approach. © 2026",
+    "footer": "With a practical approach. © 2026",
+    "address": "Built in Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, East Java Province.",
+    "footerColumns": [
+      {
+        "heading": "Resources",
+        "items": [
+          { "kind": "section", "key": "feed", "url": "/feeds.html" },
+          { "kind": "section", "key": "useCase", "url": "/usecases.html" },
+          { "kind": "repo" }
+        ]
+      },
+      {
+        "heading": "Products & Services",
+        "items": [
+          { "kind": "product", "index": 0 },
+          { "label": "Pragmatic Coding & AI Course", "url": "/courses.html" }
+        ]
+      },
+      {
+        "heading": "Contact",
+        "items": [
+          { "kind": "whatsapp" },
+          { "label": "About", "url": "/about.html" }
+        ]
+      }
+    ],
     "description": "Private offline coding, programming, and AI courses: HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Node.js, Bun, Nest.js, and Golang in Tulungagung, East Java. Every class integrates prompt, vibe coding, and artificial intelligence, complete with guides and project repositories.",
     "keywords": "Programming course Tulungagung, coding lessons Tulungagung, private programming course, learn coding Tulungagung, artificial intelligence, AI, prompt, vibe coding",
     "sections": {
@@ -124,7 +178,8 @@
       { "slug": "employee-attendance", "title": "Employee attendance", "description": "Record check-in and check-out, auto monthly recap." },
       { "slug": "small-shop-pos", "title": "Small shop POS", "description": "Enter items, calculate totals, print receipts." },
       { "slug": "inventory-tracking", "title": "Inventory tracking", "description": "Track stock in and out, low-stock alerts." },
-      { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary." }
+      { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary." },
+      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Auto-reply and log customer interactions." }
     ],
     "back": "Home",
     "close": "Close",

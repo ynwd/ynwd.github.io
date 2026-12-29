@@ -1,5 +1,6 @@
 ---
 tags: ai, agent, vibe-coding, productivity
+date: 2026-12-27
 ---
 
 # Agent Wajib saat Vibe Coding
@@ -38,4 +39,3 @@ Reviewer memeriksa hasil builder. Ia mencari bug, pelanggaran standar, dan dampa
 Jangan satukan semua peran dalam satu agent. Pemisahan peran membuat kesalahan lebih mudah ditemukan. Mulai dari tugas kecil, lalu perbesar cakupan setelah alur stabil.
 
 Agent membantu, tetapi keputusan akhir tetap pada developer.
-

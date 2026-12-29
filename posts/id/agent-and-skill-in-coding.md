@@ -1,5 +1,6 @@
 ---
 tags: ai, agent, skill, coding
+date: 2026-12-27
 ---
 
 # Kegunaan Agent dan Skill dalam Coding
@@ -29,4 +30,3 @@ Agent dan skill sangat berguna saat pekerjaan berulang, seperti membuat boilerpl
 Agent tidak selalu memahami konteks bisnis. Skill yang terlalu panjang juga bisa membingungkan. Gunakan keduanya sebagai alat bantu, lalu andalkan penilaian developer untuk keputusan penting.
 
 > Agent dan skill mempercepat kerja, tetapi kualitas tetap bergantung pada review manusia.
-

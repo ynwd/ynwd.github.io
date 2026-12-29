@@ -1,5 +1,6 @@
 ---
 tags: finance, accounting, reporting
+date: 2026-12-28
 ---
 
 # Daily Finances

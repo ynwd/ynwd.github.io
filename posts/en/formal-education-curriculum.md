@@ -1,5 +1,6 @@
 ---
 tags: education, curriculum, learning
+date: 2026-12-27
 ---
 
 # Formal Education Is Often Trapped in Its Curriculum

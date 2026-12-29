@@ -1,5 +1,6 @@
 ---
 tags: ai, agent, skill, coding
+date: 2026-12-27
 ---
 
 # The Use of Agents and Skills in Coding
@@ -29,4 +30,3 @@ Agents and skills are useful for repetitive work, such as creating boilerplate, 
 An agent does not always understand business context. A skill that is too long can also confuse. Use both as tools, then rely on developer judgment for important decisions.
 
 > Agents and skills speed up work, but quality still depends on human review.
-

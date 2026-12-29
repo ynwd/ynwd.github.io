@@ -1,5 +1,6 @@
 ---
 tags: typescript, react, frontend
+date: 2026-12-28
 ---
 
 # TypeScript + React.js

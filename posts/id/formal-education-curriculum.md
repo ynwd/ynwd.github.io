@@ -1,5 +1,6 @@
 ---
 tags: education, curriculum, learning
+date: 2026-12-27
 ---
 
 # Pendidikan Formal Sering Terjebak Kurikulum

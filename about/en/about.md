@@ -1,3 +1,3 @@
 # @ynwd
 
-Learned at ITS and PENS Surabaya, majoring in computer control and information technology. Then worked as a programmer since 2008. Now I run pragmatic coding courses in Tulungagung: learn from real cases, solve with artificial intelligence. I currently also manage [gatralaya.com](https://gatralaya.com).
+Initiator and manager of gatralaya.com. Works as a programmer on several projects and companies from 2008 until now. Obsessed with lightweight applications that run on minimal resources and scale vertically, so anyone can easily install and use them. Graduate of ITS and PENS Surabaya, majoring in computer control and information technology.

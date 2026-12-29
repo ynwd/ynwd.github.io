@@ -1,5 +1,6 @@
 ---
 tags: git, version-control, github
+date: 2026-12-28
 ---
 
 # Git

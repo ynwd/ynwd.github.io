@@ -1,5 +1,6 @@
 ---
 tags: deployment, gce, devops, cloud
+date: 2026-12-28
 ---
 
 # Deployment ke GCE Secara Gratis

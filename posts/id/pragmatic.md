@@ -1,5 +1,6 @@
 ---
 tags: pragmatic, developer, productivity
+date: 2026-12-26
 ---
 
 # Kode yang Cukup Baik
@@ -17,4 +18,3 @@ Kode yang cukup baik adalah kode yang memenuhi kebutuhan hari ini tanpa menambah
 ## Menjaga Kualitas
 
 Kualitas tetap penting. Pragmatisme tidak berarti mengabaikan testing atau review. Sebaliknya, ia memprioritaskan praktik yang memberi nilai terbesar dengan biaya terkecil. Dengan begitu, tim tetap produktif dan kode tetap sehat.
-

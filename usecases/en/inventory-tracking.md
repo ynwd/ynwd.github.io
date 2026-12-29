@@ -1,5 +1,6 @@
 ---
 tags: inventory, stock, web-app
+date: 2026-12-28
 ---
 
 # Inventory Tracking

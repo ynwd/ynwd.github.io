@@ -1,5 +1,6 @@
 ---
 tags: nodejs, bun, backend, api
+date: 2026-12-28
 ---
 
 # Node.js + Bun + Nest.js

@@ -1,5 +1,6 @@
 ---
 tags: attendance, web-app, crud, productivity
+date: 2026-12-28
 ---
 
 # Absensi Karyawan

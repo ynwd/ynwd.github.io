@@ -1,5 +1,6 @@
 ---
 tags: deployment, app, devops, gce
+date: 2026-12-27
 ---
 
 # Pragmatic Sequence: from Git to Deploy on GCE

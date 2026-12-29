@@ -1,5 +1,6 @@
 ---
 tags: pos, sales, inventory, web-app
+date: 2026-12-28
 ---
 
 # Kasir Toko Kecil

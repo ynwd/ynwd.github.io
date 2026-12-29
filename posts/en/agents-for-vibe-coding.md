@@ -1,5 +1,6 @@
 ---
 tags: ai, agent, vibe-coding, productivity
+date: 2026-12-27
 ---
 
 # Required Agents for Vibe Coding
@@ -38,4 +39,3 @@ The reviewer checks the builder's output. It looks for bugs, standard violations
 Do not merge all roles into one agent. Separating roles makes errors easier to find. Start with small tasks, then expand scope once the flow is stable.
 
 Agents assist, but the final decision stays with the developer.
-

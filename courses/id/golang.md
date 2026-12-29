@@ -1,5 +1,6 @@
 ---
 tags: golang, backend, modular-monolith
+date: 2026-12-28
 ---
 
 # Golang + Modular Monolith + Collection Store

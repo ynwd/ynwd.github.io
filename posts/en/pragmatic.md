@@ -1,5 +1,6 @@
 ---
 tags: pragmatic, developer, productivity
+date: 2026-12-26
 ---
 
 # Good Enough Code
@@ -17,4 +18,3 @@ Good enough code meets today's needs without adding unnecessary future burden. T
 ## Maintaining Quality
 
 Quality still matters. Pragmatism does not mean skipping tests or reviews. Instead, it prioritizes practices that deliver the most value at the lowest cost. This keeps teams productive and code healthy.
-

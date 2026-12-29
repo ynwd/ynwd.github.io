@@ -1,5 +1,6 @@
 ---
 tags: pragmatic, developer, productivity
+date: 2026-12-26
 ---
 
 # How Important It Is for a Developer to Be Pragmatic
@@ -19,4 +20,3 @@ A pragmatic developer focuses on solutions that work, not theoretical perfection
 Pragmatic teams learn faster from user feedback. They do not wait for perfect designs; they release early versions, measure, and refine. This reduces the risk of building features nobody needs.
 
 > Pragmatism is not compromising quality, but focusing on value.
-
