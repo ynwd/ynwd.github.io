@@ -85,11 +85,11 @@
       "useCase": "Kasus Penggunaan"
     },
     "useCases": [
-      { "slug": "employee-attendance", "title": "Absensi karyawan", "description": "Catat jam masuk dan keluar, rekap otomatis per bulan." },
-      { "slug": "small-shop-pos", "title": "Kasir toko kecil", "description": "Input barang, hitung total, cetak struk." },
-      { "slug": "inventory-tracking", "title": "Stok barang", "description": "Pantau stok masuk dan keluar, peringatan stok minimum." },
-      { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan." },
-      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Balas otomatis dan catat interaksi pelanggan." }
+      { "slug": "employee-attendance", "title": "Absensi karyawan", "description": "Catat jam masuk dan keluar, rekap otomatis per bulan.", "thumbnail": "/usecases/thumbnails/employee-attendance.svg" },
+      { "slug": "small-shop-pos", "title": "Kasir toko kecil", "description": "Input barang, hitung total, cetak struk.", "thumbnail": "/usecases/thumbnails/small-shop-pos.svg" },
+      { "slug": "inventory-tracking", "title": "Stok barang", "description": "Pantau stok masuk dan keluar, peringatan stok minimum.", "thumbnail": "/usecases/thumbnails/inventory-tracking.svg" },
+      { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan.", "thumbnail": "/usecases/thumbnails/daily-finances.svg" },
+      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Balas otomatis dan catat interaksi pelanggan.", "thumbnail": "/usecases/thumbnails/whatsapp-bot.svg" }
     ],
     "back": "Beranda",
     "close": "Tutup",
@@ -179,11 +179,11 @@
       "useCase": "Use Cases"
     },
     "useCases": [
-      { "slug": "employee-attendance", "title": "Employee attendance", "description": "Record check-in and check-out, auto monthly recap." },
-      { "slug": "small-shop-pos", "title": "Small shop POS", "description": "Enter items, calculate totals, print receipts." },
-      { "slug": "inventory-tracking", "title": "Inventory tracking", "description": "Track stock in and out, low-stock alerts." },
-      { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary." },
-      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Auto-reply and log customer interactions." }
+      { "slug": "employee-attendance", "title": "Employee attendance", "description": "Record check-in and check-out, auto monthly recap.", "thumbnail": "/usecases/thumbnails/employee-attendance.svg" },
+      { "slug": "small-shop-pos", "title": "Small shop POS", "description": "Enter items, calculate totals, print receipts.", "thumbnail": "/usecases/thumbnails/small-shop-pos.svg" },
+      { "slug": "inventory-tracking", "title": "Inventory tracking", "description": "Track stock in and out, low-stock alerts.", "thumbnail": "/usecases/thumbnails/inventory-tracking.svg" },
+      { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary.", "thumbnail": "/usecases/thumbnails/daily-finances.svg" },
+      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Auto-reply and log customer interactions.", "thumbnail": "/usecases/thumbnails/whatsapp-bot.svg" }
     ],
     "back": "Home",
     "close": "Close",
