@@ -395,8 +395,8 @@ function loadFeed() {
         <a href="${r.file.replace(/\.md$/, '.html')}" data-title="${title}" data-file="${r.file}" class="feed-item flex w-full items-center gap-4 py-3 text-left transition hover:text-zinc-900 dark:hover:text-zinc-200">
           ${thumbHtml}
           <div class="min-w-0 flex-1">
-            <p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${title}</p>
-            <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${snippet}</p>
+            <p class="truncate text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${title}</p>
+            <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${snippet}</p>
           </div>
         </a>
         `;
