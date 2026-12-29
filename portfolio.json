@@ -34,5 +34,11 @@
     "description": "Template repository for the whatsapp-bot use case.",
     "url": "https://github.com/gatralaya/template-whatsapp-bot",
     "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-whatsapp-bot"
+  },
+  {
+    "title": "gatralaya.github.io",
+    "description": "Template for config-driven static landing pages.",
+    "url": "https://github.com/gatralaya/gatralaya.github.io",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/gatralaya.github.io"
   }
 ]
