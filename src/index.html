@@ -489,12 +489,29 @@ function loadUseCases() {
   const copy = siteConfig[lang];
   const el = document.getElementById('useCases');
   if (!el || !copy || !copy.useCases) return;
-  el.innerHTML = copy.useCases.map(item => `
-    <button type="button" data-file="/usecases/${lang}/${item.slug}.md" data-title="${item.title}" class="use-case-item block w-full py-3 text-left transition hover:text-zinc-900 dark:hover:text-zinc-200">
-      <p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${item.title}</p>
-      <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${item.description}</p>
+  el.innerHTML = copy.useCases.map(item => {
+    const t = item.thumbnail || '';
+    const thumb = t
+      ? `<img src="${t}" alt="" class="use-case-thumb h-10 w-10 shrink-0 rounded-md object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 bg-zinc-200 dark:bg-zinc-900">`
+      : `<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800">${siteConfig.icons.external}</div>`;
+    return `
+    <button type="button" data-file="/usecases/${lang}/${item.slug}.md" data-title="${item.title}" class="use-case-item flex w-full items-center gap-4 py-3 text-left transition hover:text-zinc-900 dark:hover:text-zinc-200">
+      ${thumb}
+      <div class="min-w-0 flex-1">
+        <p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${item.title}</p>
+        <p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${item.description}</p>
+      </div>
     </button>
-  `).join('');
+    `;
+  }).join('');
+  el.querySelectorAll('.use-case-thumb').forEach(img => {
+    img.addEventListener('error', () => {
+      const ph = document.createElement('div');
+      ph.className = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-200 dark:bg-zinc-900 text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 ring-1 ring-zinc-200 dark:ring-zinc-800';
+      ph.textContent = siteConfig.icons.external;
+      img.replaceWith(ph);
+    });
+  });
 }
 
 function openPortfolioModal(index) {
