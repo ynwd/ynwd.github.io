@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
-COPY = SITE["id"]
+COPY = SITE[SITE["languages"][0]]
 IDENTITY = SITE["identity"]
 
 W, H, S = 1080, 1080, 2
@@ -137,21 +137,33 @@ def split_title(text, font_obj, max_width):
         return [best[1], best[2]]
     return wrap_text(text, font_obj, max_width)
 
-max_title_width = px(W - 2 * PAD - 24)
-title_font = font(96, "SemiBold")
-title_lines = split_title(COPY["title"], title_font, max_title_width)
-y = 450
-for line in title_lines:
-    d.text((px(PAD + 24), px(y)), line, font=title_font, fill=TEXT, anchor="lm")
-    y += 105
+title_font = font(96, "ExtraBold")
+title_lines = COPY["title"].split()
+TITLE_LINE_HEIGHT = 105
 
 subtitle_font = font(28)
 max_subtitle_width = px(W - 2 * PAD - 24)
 subtitle_lines = wrap_text(COPY["subtitle"], subtitle_font, max_subtitle_width)
-sy = y + 18
+SUBTITLE_LINE_HEIGHT = 34
+GAP = 18
+
+# Vertically center the combined title + subtitle block below the header
+HEADER_BOTTOM = 330
+BOTTOM_MARGIN = 80
+available = H - HEADER_BOTTOM - BOTTOM_MARGIN
+total_height = len(title_lines) * TITLE_LINE_HEIGHT + GAP + len(subtitle_lines) * SUBTITLE_LINE_HEIGHT
+y = HEADER_BOTTOM + (available - total_height) // 2
+if y < HEADER_BOTTOM:
+    y = HEADER_BOTTOM
+
+for line in title_lines:
+    d.text((px(PAD + 24), px(y)), line, font=title_font, fill=TEXT, anchor="lm")
+    y += TITLE_LINE_HEIGHT
+
+sy = y + GAP
 for sline in subtitle_lines:
     d.text((px(PAD + 24), px(sy)), sline, font=subtitle_font, fill=MUTED, anchor="lm")
-    sy += 34
+    sy += SUBTITLE_LINE_HEIGHT
 
 img.resize((W, H), Image.Resampling.LANCZOS).save(ROOT / "og-image.png", optimize=True)
 print("Wrote", ROOT / "og-image.png")
