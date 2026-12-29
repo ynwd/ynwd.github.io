@@ -93,7 +93,7 @@ fetch('/posts.json').then(r=>r.json()).then(posts=>{
       const a = document.createElement('a');
       a.href = `/posts/${lang}/${it.slug}.html`;
       a.className = 'block py-3 transition hover:text-zinc-900 dark:hover:text-zinc-200';
-      a.innerHTML = `<p class="font-medium text-zinc-800 dark:text-zinc-200">${it.title}</p><p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${it.firstPara}</p>`;
+      a.innerHTML = `<p class="text-sm sm:text-base font-medium text-zinc-800 dark:text-zinc-200">${it.title}</p><p class="mt-1 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">${it.firstPara}</p>`;
       list.appendChild(a);
     });
   });
