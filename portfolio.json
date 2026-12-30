@@ -42,6 +42,12 @@
     "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-crm"
   },
   {
+    "title": "template-user-management",
+    "description": "Template repository for the user-management use case.",
+    "url": "https://github.com/gatralaya/template-user-management",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-user-management"
+  },
+  {
     "title": "gatralaya.github.io",
     "description": "Template for config-driven static landing pages.",
     "url": "https://github.com/gatralaya/gatralaya.github.io",
