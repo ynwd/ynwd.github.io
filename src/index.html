@@ -342,14 +342,14 @@ function applyConfig() {
   const feedCta = document.getElementById('feedCta');
   if (feedCta) {
     feedCta.innerHTML = `<span>${copy.feedsCta}</span>${siteConfig.icons.feeds}`;
-    feedCta.href = 'http://127.0.0.1:1313/feeds.html';
+    feedCta.href = '/feeds.html';
   }
   document.getElementById('coursesHeading').textContent = copy.sections.courses;
   document.getElementById('coursesNote').textContent = copy.priceNote;
   const coursesCta = document.getElementById('coursesCta');
   if (coursesCta) {
     coursesCta.innerHTML = `<span>${copy.coursesCta}</span>${siteConfig.icons.courses}`;
-    coursesCta.href = 'http://127.0.0.1:1313/courses.html';
+    coursesCta.href = '/courses.html';
   }
   document.getElementById('portfolioHeading').textContent = copy.sections.portfolio;
   const useCasesHeading = document.getElementById('useCasesHeading');
@@ -357,7 +357,7 @@ function applyConfig() {
   const useCasesCta = document.getElementById('useCasesCta');
   if (useCasesCta) {
     useCasesCta.innerHTML = `<span>${copy.useCasesCta}</span>${siteConfig.icons.useCases}`;
-    useCasesCta.href = 'http://127.0.0.1:1313/usecases.html';
+    useCasesCta.href = '/usecases.html';
   }
   const faqHeading = document.getElementById('faqHeading');
   if (faqHeading && copy.faq) faqHeading.textContent = copy.faq.heading;
