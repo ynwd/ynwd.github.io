@@ -94,7 +94,8 @@
       { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan.", "thumbnail": "/usecases/thumbnails/daily-finances.svg" },
       { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Balas otomatis dan catat interaksi pelanggan.", "thumbnail": "/usecases/thumbnails/whatsapp-bot.svg" },
       { "slug": "crm", "title": "Customer Relationship Management", "description": "Catat pelanggan, interaksi, dan tindak lanjut dalam satu tempat.", "thumbnail": "/usecases/thumbnails/crm.svg" },
-      { "slug": "user-management", "title": "Manajemen pengguna", "description": "Kelola akun, peran, dan izin akses pengguna dalam satu tempat.", "thumbnail": "/usecases/thumbnails/user-management.svg" }
+      { "slug": "user-management", "title": "Manajemen pengguna", "description": "Kelola akun, peran, dan izin akses pengguna dalam satu tempat.", "thumbnail": "/usecases/thumbnails/user-management.svg" },
+      { "slug": "posts-management", "title": "Manajemen postingan", "description": "Kelola postingan, kategori, dan status publikasi dalam satu tempat.", "thumbnail": "/usecases/thumbnails/posts-management.svg" }
     ],
     "back": "Beranda",
     "close": "Tutup",
@@ -193,7 +194,8 @@
       { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary.", "thumbnail": "/usecases/thumbnails/daily-finances.svg" },
       { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Auto-reply and log customer interactions.", "thumbnail": "/usecases/thumbnails/whatsapp-bot.svg" },
       { "slug": "crm", "title": "Customer Relationship Management", "description": "Record customers, interactions, and follow-ups in one place.", "thumbnail": "/usecases/thumbnails/crm.svg" },
-      { "slug": "user-management", "title": "User management", "description": "Manage user accounts, roles, and access permissions in one place.", "thumbnail": "/usecases/thumbnails/user-management.svg" }
+      { "slug": "user-management", "title": "User management", "description": "Manage user accounts, roles, and access permissions in one place.", "thumbnail": "/usecases/thumbnails/user-management.svg" },
+      { "slug": "posts-management", "title": "Posts management", "description": "Manage posts, categories, and publication status in one place.", "thumbnail": "/usecases/thumbnails/posts-management.svg" }
     ],
     "back": "Home",
     "close": "Close",

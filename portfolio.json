@@ -48,6 +48,12 @@
     "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-user-management"
   },
   {
+    "title": "template-posts-management",
+    "description": "Template repository for the posts-management use case.",
+    "url": "https://github.com/gatralaya/template-posts-management",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-posts-management"
+  },
+  {
     "title": "gatralaya.github.io",
     "description": "Template for config-driven static landing pages.",
     "url": "https://github.com/gatralaya/gatralaya.github.io",
