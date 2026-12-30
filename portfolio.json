@@ -54,6 +54,12 @@
     "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-posts-management"
   },
   {
+    "title": "template-tasks-management",
+    "description": "Template repository for the tasks-management use case.",
+    "url": "https://github.com/gatralaya/template-tasks-management",
+    "thumbnail": "https://opengraph.githubassets.com/1/gatralaya/template-tasks-management"
+  },
+  {
     "title": "gatralaya.github.io",
     "description": "Template for config-driven static landing pages.",
     "url": "https://github.com/gatralaya/gatralaya.github.io",
