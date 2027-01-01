@@ -49,8 +49,14 @@
 </header>
 
 <div class="mt-10 sm:mt-12">
-  <h1 id="postTitle" class="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl"><div class="h-8 w-2/3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-900"></div></h1>
-  <div class="mt-2 flex items-center gap-3">
+  <h1 id="postTitle" class="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl"><div class="h-8 w-2/3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-900 sm:h-9"></div></h1>
+  <div class="mt-2 flex items-center gap-1.5">
+    <span class="relative h-4 w-4 shrink-0 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+      <div id="postAvatarSkeleton" class="absolute inset-0 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+      <img id="postAvatar" alt="" class="absolute inset-0 hidden h-full w-full rounded-full object-cover">
+    </span>
+    <span id="postAuthor" class="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400"></span>
+    <span id="postAuthorSep" class="hidden text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400">·</span>
     <p class="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400"><time id="postDate" datetime=""></time></p>
   </div>
 </div>
@@ -69,7 +75,7 @@
 
 </main>
 
-<footer class="border-t border-zinc-200 dark:border-zinc-800">
+<footer class="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
   <div class="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
     <div id="footerGrid" class="grid grid-cols-1 gap-8 sm:grid-cols-3"></div>
     <div class="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-4 text-xs text-zinc-500 dark:text-zinc-400">
@@ -292,6 +298,28 @@ fetch('/site.json')
     fetch('./' + slug + '.md')
       .then(r => r.text())
       .then(t => {
+        const fmMatch = t.match(/^---\n([\s\S]*?)\n---\n/);
+        const fm = fmMatch ? fmMatch[1] : '';
+        const authorMatch = fm.match(/^author:\s*(.+)$/m);
+        const avatarMatch = fm.match(/^avatar:\s*(.+)$/m);
+        const author = authorMatch ? authorMatch[1].trim() : '';
+        const avatar = avatarMatch ? avatarMatch[1].trim() : '';
+        const authorEl = document.getElementById('postAuthor');
+        if (authorEl) authorEl.textContent = author;
+        const sepEl = document.getElementById('postAuthorSep');
+        if (sepEl) sepEl.classList.toggle('hidden', !author);
+        const avatarEl = document.getElementById('postAvatar');
+        const avatarSkeleton = document.getElementById('postAvatarSkeleton');
+        if (avatarEl && avatar) {
+          avatarEl.classList.add('hidden');
+          if (avatarSkeleton) avatarSkeleton.classList.remove('hidden');
+          avatarEl.onload = () => { avatarEl.classList.remove('hidden'); if (avatarSkeleton) avatarSkeleton.classList.add('hidden'); };
+          avatarEl.onerror = () => { if (avatarSkeleton) avatarSkeleton.classList.add('hidden'); };
+          avatarEl.src = avatar;
+          avatarEl.alt = author;
+        } else if (avatarSkeleton) {
+          avatarSkeleton.classList.add('hidden');
+        }
         const lines = t.replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
         const h = lines.find(l => l.startsWith(cfg.headingMarker));
         const date = lines.find(l => l.includes(cfg.dateMarker))?.split(cfg.dateMarker).pop().trim() || '';
