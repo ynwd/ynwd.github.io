@@ -44,12 +44,14 @@
       {
         "name": "Kursus Coding & AI",
         "url": "https://gatralaya.github.io",
-        "icon": "code"
+        "icon": "code",
+        "image": "https://gatralaya.github.io/og-image.png"
       },
       {
         "name": "Project Management",
         "url": "https://gatralaya.com",
-        "icon": "clipboardList"
+        "icon": "clipboardList",
+        "image": "https://gatralaya.com/static/og-image.png"
       },
       {
         "name": "Artikel Pragmatis",
@@ -110,7 +112,12 @@
       "post": "Gagal memuat artikel.",
       "courses": "Gagal memuat kursus.",
       "course": "Gagal memuat kursus."
-    }
+    },
+    "ctaDescriptions": [
+      "Kursus coding, programming, dan AI privat offline di Tulungagung.",
+      "Manajemen proyek dan pengembangan aplikasi.",
+      "Artikel pragmatis tentang coding dan AI."
+    ]
   },
   "en": {
     "title": "Build Practical Apps",
@@ -158,6 +165,11 @@
       "post": "Failed to load post.",
       "courses": "Failed to load courses.",
       "course": "Failed to load course."
-    }
+    },
+    "ctaDescriptions": [
+      "Private offline coding, programming, and AI courses in Tulungagung.",
+      "Project management and app development.",
+      "Pragmatic articles about coding and AI."
+    ]
   }
 }
