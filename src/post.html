@@ -61,11 +61,6 @@
 <!-- seo:related -->
 <!-- /seo:related -->
 
-<footer class="mt-12 border-t border-zinc-200 dark:border-zinc-900 pt-8 text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400">
-  <div id="footerGrid" class="grid grid-cols-1 gap-8 sm:grid-cols-3">
-  </div>
-  <p id="footerAddress" class="mt-6"></p>
-</footer>
 </main>
 
 <script src="/js/marked.min.js"></script>
@@ -167,7 +162,7 @@ fetch('/site.json')
     const copy = cfg[lang];
     const langs = cfg.languages;
     const alt = langs[(langs.indexOf(lang) + 1) % langs.length];
-    document.getElementById('back').innerHTML = cfg.icons.back + copy.back;
+    document.getElementById('back').textContent = copy.back;
     document.getElementById('lang').textContent = lang.toUpperCase();
     const themeBtn = document.getElementById('theme');
     if (themeBtn) {
