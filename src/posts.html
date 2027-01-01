@@ -41,7 +41,7 @@
       function renderLanguage(lang) {
         document.documentElement.lang = lang;
         const copy = site[lang] || {};
-        const title = copy.postsTitle || copy.title || 'Posts';
+        const title = tagFilter ? tagFilter : (copy.postsTitle || copy.title || 'Posts');
         document.title = title;
         const backLink = document.getElementById('backLink');
         if (backLink) backLink.textContent = copy.back || 'Back';
@@ -50,30 +50,46 @@
         const titleEl = document.getElementById('postsTitle');
         if (titleEl) titleEl.textContent = title;
         const subtitleEl = document.getElementById('postsSubtitle');
-        if (subtitleEl) subtitleEl.textContent = copy.postsSubtitle || copy.subtitle || '';
+        if (subtitleEl) subtitleEl.textContent = tagFilter ? '' : (copy.postsSubtitle || copy.subtitle || '');
         if (langToggle) {
           const idx = languages.indexOf(lang);
           langToggle.textContent = lang.toUpperCase();
         }
         renderPosts(lang);
       }
+      function relativeTime(value, lang) {
+        if (!value) return '';
+        const date = new Date(String(value).includes('T') ? value : value + 'T00:00:00');
+        if (isNaN(date.getTime())) return value;
+        const now = new Date();
+        const diffSec = Math.round((date.getTime() - now.getTime()) / 1000);
+        const abs = Math.abs(diffSec);
+        const rtf = new Intl.RelativeTimeFormat(lang || document.documentElement.lang, { numeric: 'auto' });
+        if (abs < 60) return rtf.format(diffSec, 'second');
+        if (abs < 3600) return rtf.format(Math.round(diffSec / 60), 'minute');
+        if (abs < 86400) return rtf.format(Math.round(diffSec / 3600), 'hour');
+        if (abs < 2592000) return rtf.format(Math.round(diffSec / 86400), 'day');
+        if (abs < 31536000) return rtf.format(Math.round(diffSec / 2592000), 'month');
+        return rtf.format(Math.round(diffSec / 31536000), 'year');
+      }
+      const tagFilter = new URLSearchParams(location.search).get('tag');
       function renderPosts(lang) {
         const list = document.getElementById('postsList');
         if (!list) return;
         list.innerHTML = '';
-        const items = (postsIndex[lang] || []);
+        let items = (postsIndex[lang] || []);
+        if (tagFilter) items = items.filter(item => Array.isArray(item.tags) && item.tags.includes(tagFilter));
         items.forEach(item => {
           const row = document.createElement('a');
           row.href = item.url || '#';
           row.className = 'block py-4 transition hover:text-zinc-900 dark:hover:text-zinc-200';
-          const status = item.status ? ` · ${item.status}` : '';
           row.innerHTML = `
         <div class="flex items-start gap-3">
-          <img src="${item.avatar || ''}" alt="${item.author || ''}" class="h-8 w-8 rounded-full object-cover">
+          <img src="${item.avatar || ''}" alt="" class="h-8 w-8 rounded-full object-cover">
           <div class="flex-1">
             <h2 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">${item.title || ''}</h2>
-            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">${item.subtitle || item.description || ''}</p>
-            <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-500">${item.date || ''}${status} · ${item.author || ''}</p>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">${item.description || ''}</p>
+            <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-500">${[relativeTime(item.date || '', lang), (Array.isArray(item.tags) ? item.tags.map(t => '<a href="/posts.html?tag=' + encodeURIComponent(t) + '" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-200">' + t + '</a>').join(', ') : '')].filter(Boolean).join(' · ')}</p>
           </div>
         </div>
       `;

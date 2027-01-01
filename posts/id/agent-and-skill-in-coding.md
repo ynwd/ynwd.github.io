@@ -1,12 +1,11 @@
 ---
 title: Kegunaan Agent dan Skill dalam Coding
-subtitle: Agent dan skill membantu developer bekerja lebih cepat dan terstruktur. Agent menjalankan tugas otomatis seperti menulis kode, menjalankan perintah, atau memeriksa hasil. Skill memberi panduan singkat agar output tetap konsisten dan sesuai standar tim.
 description: Agent dan skill membantu developer bekerja lebih cepat dan terstruktur. Agent menjalankan tugas otomatis seperti menulis kode, menjalankan perintah, atau memeriksa hasil. Skill memberi panduan singkat agar output tetap konsisten dan sesuai standar tim.
-descripsi: Agent dan skill membantu developer bekerja lebih cepat dan terstruktur. Agent menjalankan tugas otomatis seperti menulis kode, menjalankan perintah, atau memeriksa hasil. Skill memberi panduan singkat agar output tetap konsisten dan sesuai standar tim.
 date: 2026-12-27
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
+tags: agent, skill, coding
 ---
 # Kegunaan Agent dan Skill dalam Coding
 

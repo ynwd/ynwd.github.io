@@ -234,13 +234,23 @@ def related_courses(lang, text):
 
 def related_posts(lang, text):
     posts = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
+    post_tags = frontmatter_tags(text)
     words = _words(text)
     related = []
     for slug in posts.get(lang, []):
+        try:
+            other_raw = (ROOT / "posts" / lang / f"{slug}.md").read_text(encoding="utf-8")
+        except FileNotFoundError:
+            other_raw = ""
+        other_tags = frontmatter_tags(other_raw) if other_raw else set()
         title, _, _ = post_content(lang, slug)
-        title_words = _words(title)
-        if title_words and (title_words & words):
-            related.append((slug, title))
+        if post_tags and other_tags:
+            if post_tags & other_tags:
+                related.append((slug, title))
+        else:
+            title_words = _words(title)
+            if title_words and (title_words & words):
+                related.append((slug, title))
     if not related:
         for slug in posts.get(lang, [])[:3]:
             title, _, _ = post_content(lang, slug)

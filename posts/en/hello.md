@@ -1,12 +1,11 @@
 ---
 title: How Important It Is for a Developer to Be Pragmatic
-subtitle: A pragmatic developer focuses on solutions that work, not theoretical perfection. They choose simple tools, ship features faster, then iterate based on real needs. Pragmatism avoids over-engineering and keeps code maintainable.
 description: A pragmatic developer focuses on solutions that work, not theoretical perfection. They choose simple tools, ship features faster, then iterate based on real needs. Pragmatism avoids over-engineering and keeps code maintainable.
-descripsi: A pragmatic developer focuses on solutions that work, not theoretical perfection. They choose simple tools, ship features faster, then iterate based on real needs. Pragmatism avoids over-engineering and keeps code maintainable.
 date: 2026-12-26
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
+tags: pragmatic, developer, coding
 ---
 # How Important It Is for a Developer to Be Pragmatic
 

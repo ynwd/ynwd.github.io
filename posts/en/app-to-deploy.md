@@ -1,12 +1,11 @@
 ---
 title: Pragmatic Sequence: from Git to Deploy on GCE
-subtitle: I learned that an app is not born from one big technology. It is born from small steps in order. Start with safe code, build a real interface, add a backend only when needed, then deploy. Stop at each step once the app is useful.
 description: I learned that an app is not born from one big technology. It is born from small steps in order. Start with safe code, build a real interface, add a backend only when needed, then deploy. Stop at each step once the app is useful.
-descripsi: I learned that an app is not born from one big technology. It is born from small steps in order. Start with safe code, build a real interface, add a backend only when needed, then deploy. Stop at each step once the app is useful.
 date: 2026-12-27
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
+tags: deploy, git, pragmatic
 ---
 # Pragmatic Sequence: from Git to Deploy on GCE
 

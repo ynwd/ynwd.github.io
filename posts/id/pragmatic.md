@@ -1,12 +1,11 @@
 ---
 title: Kode yang Cukup Baik
-subtitle: Kode yang cukup baik adalah kode yang memenuhi kebutuhan hari ini tanpa menambah beban masa depan. Tujuannya bukan kesempurnaan, melainkan kejelasan dan kemampuan beradaptasi.
 description: Kode yang cukup baik adalah kode yang memenuhi kebutuhan hari ini tanpa menambah beban masa depan. Tujuannya bukan kesempurnaan, melainkan kejelasan dan kemampuan beradaptasi.
-descripsi: Kode yang cukup baik adalah kode yang memenuhi kebutuhan hari ini tanpa menambah beban masa depan. Tujuannya bukan kesempurnaan, melainkan kejelasan dan kemampuan beradaptasi.
 date: 2026-12-26
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
+tags: pragmatic, code-quality, coding
 ---
 # Kode yang Cukup Baik
 

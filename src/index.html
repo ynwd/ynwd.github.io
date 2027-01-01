@@ -44,29 +44,36 @@
   </div>
 </div>
 <main class="relative mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-5 py-10 text-center sm:px-6 sm:py-14">
-  <div class="absolute right-5 top-5 z-10 flex items-center gap-2">
-    <button id="theme" type="button" aria-label="" class="inline-flex h-7 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
-    <button id="langToggle" type="button" class="inline-flex items-center h-7 rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
-  </div>
-  <a href="/about.html" class="relative mb-6 h-16 w-16 shrink-0 overflow-hidden rounded-full bg-zinc-200 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-800">
-    <div id="siteAvatarSkeleton" class="absolute inset-0 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
-    <img id="siteAvatar" alt="" class="absolute inset-0 hidden h-full w-full rounded-full object-cover">
-  </a>
-  <div id="siteTitleSkeleton" class="h-8 w-3/4 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800 sm:h-12"></div>
+  <header class="flex w-full items-center justify-between gap-4">
+    <a id="siteProfileLink" href="" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
+      <span class="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-zinc-200 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-800">
+        <div id="siteAvatarSkeleton" class="absolute inset-0 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+        <img id="siteAvatar" alt="" class="absolute inset-0 hidden h-full w-full rounded-full object-cover">
+      </span>
+      <span id="siteHandle" class="text-sm font-medium text-zinc-700 dark:text-zinc-300"></span>
+    </a>
+    <div class="flex items-center gap-2">
+      <button id="theme" type="button" aria-label="" class="inline-flex h-7 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+      <button id="langToggle" type="button" class="inline-flex items-center h-7 rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+    </div>
+  </header>
+  <div class="mt-10 sm:mt-12 w-full text-center">
+    <div id="siteTitleSkeleton" class="h-8 w-3/4 mx-auto animate-pulse rounded bg-zinc-200 dark:bg-zinc-800 sm:h-12"></div>
   <h1 id="siteTitle" class="hidden text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-5xl"></h1>
   <div id="siteMetaSkeleton" class="mt-2 h-5 w-full animate-pulse rounded bg-zinc-200 dark:bg-zinc-800 sm:h-6"></div>
   <p id="siteMeta" class="mt-2 hidden text-sm sm:text-base text-zinc-600 dark:text-zinc-400"></p>
-  <div class="mt-6 grid w-full grid-cols-1 gap-2 min-[360px]:grid-cols-2">
-    <a id="siteCta0" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
-    <a id="siteCta1" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
-    <a id="siteCta2" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
-    <a id="siteCta3" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-sm font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
   </div>
-  <section class="mt-4 w-full">
+  <section class="mt-6 w-full">
     <div class="mt-2 rounded-md border border-zinc-300 px-4 py-3 text-left dark:border-zinc-800">
       <div id="homeFeed" class="divide-y divide-zinc-200 dark:divide-zinc-800/70"><div class="h-14 animate-pulse rounded-md bg-zinc-100 dark:bg-zinc-900"></div></div>
     </div>
   </section>
+  <div class="mt-6 grid w-full grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+    <a id="siteCta2" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
+    <a id="siteCta3" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
+    <a id="siteCta0" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
+    <a id="siteCta1" href="" target="_blank" rel="noopener noreferrer" class="flex h-24 w-full flex-col items-center justify-center gap-2 rounded-md border border-zinc-300 px-4 py-3 text-center text-xs font-medium text-zinc-800 transition hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"><div class="h-9 w-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800"></div></a>
+  </div>
 </main>
 <script>
 fetch('/site.json').then(r => r.json()).then(site => {
@@ -74,6 +81,10 @@ fetch('/site.json').then(r => r.json()).then(site => {
   const identity = site.identity || {};
   const avatar = document.getElementById('siteAvatar');
   const avatarSkeleton = document.getElementById('siteAvatarSkeleton');
+  const siteHandle = document.getElementById('siteHandle');
+  if (siteHandle) siteHandle.textContent = (identity.handle || '');
+  const siteProfileLink = document.getElementById('siteProfileLink');
+  if (siteProfileLink) siteProfileLink.href = (identity.url || '');
   if (avatar) {
     avatar.alt = (identity.handle || '').replace(/^@/, '');
     if (identity.avatar) {
@@ -164,11 +175,26 @@ fetch('/site.json').then(r => r.json()).then(site => {
     const mc = document.getElementById('ctaModalClose');
     if (mc) mc.textContent = copy.close || 'Close';
   }
+  function relativeTime(value, lang) {
+    if (!value) return '';
+    const date = new Date(String(value).includes('T') ? value : value + 'T00:00:00');
+    if (isNaN(date.getTime())) return value;
+    const now = new Date();
+    const diffSec = Math.round((date.getTime() - now.getTime()) / 1000);
+    const abs = Math.abs(diffSec);
+    const rtf = new Intl.RelativeTimeFormat(lang || document.documentElement.lang, { numeric: 'auto' });
+    if (abs < 60) return rtf.format(diffSec, 'second');
+    if (abs < 3600) return rtf.format(Math.round(diffSec / 60), 'minute');
+    if (abs < 86400) return rtf.format(Math.round(diffSec / 3600), 'hour');
+    if (abs < 2592000) return rtf.format(Math.round(diffSec / 86400), 'day');
+    if (abs < 31536000) return rtf.format(Math.round(diffSec / 2592000), 'month');
+    return rtf.format(Math.round(diffSec / 31536000), 'year');
+  }
   function renderHomeFeed(lang) {
     const list = document.getElementById('homeFeed');
     if (!list) return;
     list.innerHTML = '';
-    const items = (postsIndex[lang] || []).slice(0, 1);
+    const items = (postsIndex[lang] || []).slice(0, 3);
     items.forEach(item => {
       const row = document.createElement('a');
       row.href = item.url || '#';
@@ -179,7 +205,7 @@ fetch('/site.json').then(r => r.json()).then(site => {
         <div class="min-w-0 flex-1 self-start">
           <div class="truncate text-sm font-medium text-zinc-900 dark:text-zinc-200 transition group-hover:text-zinc-950 dark:group-hover:text-white">${item.title || ''}</div>
           <div class="mt-1 truncate text-xs text-zinc-600 dark:text-zinc-500">${item.subtitle || item.description || ''}</div>
-          <div class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-500">${item.date || ''}</div>
+          <div class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-500">${[relativeTime(item.date || '', lang), (Array.isArray(item.tags) ? item.tags.map(t => '<a href="/posts.html?tag=' + encodeURIComponent(t) + '" class="underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-200">' + t + '</a>').join(', ') : '')].filter(Boolean).join(' · ')}</div>
         </div>
       `;
       list.appendChild(row);

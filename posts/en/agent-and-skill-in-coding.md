@@ -1,12 +1,11 @@
 ---
 title: The Use of Agents and Skills in Coding
-subtitle: Agents and skills help developers work faster and more consistently. An agent runs tasks such as writing code, running commands, or checking results. A skill gives short guidance so the output stays consistent and meets team standards.
 description: Agents and skills help developers work faster and more consistently. An agent runs tasks such as writing code, running commands, or checking results. A skill gives short guidance so the output stays consistent and meets team standards.
-descripsi: Agents and skills help developers work faster and more consistently. An agent runs tasks such as writing code, running commands, or checking results. A skill gives short guidance so the output stays consistent and meets team standards.
 date: 2026-12-27
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
+tags: agent, skill, coding
 ---
 # The Use of Agents and Skills in Coding
 

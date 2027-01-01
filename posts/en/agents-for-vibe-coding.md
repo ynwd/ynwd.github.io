@@ -1,12 +1,11 @@
 ---
 title: Required Agents for Vibe Coding
-subtitle: Vibe coding moves fast. Without clear roles, code gets messy. Four agents are essential to keep quality: planner, orchestrator, builder, and reviewer.
 description: Vibe coding moves fast. Without clear roles, code gets messy. Four agents are essential to keep quality: planner, orchestrator, builder, and reviewer.
-descripsi: Vibe coding moves fast. Without clear roles, code gets messy. Four agents are essential to keep quality: planner, orchestrator, builder, and reviewer.
 date: 2026-12-27
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
+tags: agent, vibe-coding, ai
 ---
 # Required Agents for Vibe Coding
 
