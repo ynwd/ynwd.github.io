@@ -1,7 +1,7 @@
 ---
 title: Formal Education Is Often Trapped in Its Curriculum
 description: Formal education often moves slowly because its curriculum must pass centralized approval from official bodies. This process matters for standards, but it takes a long time to change. Meanwhile, industry moves very fast. Technology, tools, and job needs change in months, not years.
-date: 2026-12-27
+date: 2026-12-27T11:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

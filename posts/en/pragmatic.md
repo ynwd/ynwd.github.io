@@ -1,7 +1,7 @@
 ---
 title: Good Enough Code
 description: Good enough code meets today's needs without adding unnecessary future burden. The goal is not perfection, but clarity and adaptability.
-date: 2026-12-26
+date: 2026-12-26T10:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

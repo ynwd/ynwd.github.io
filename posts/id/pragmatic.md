@@ -1,7 +1,7 @@
 ---
 title: Kode yang Cukup Baik
 description: Kode yang cukup baik adalah kode yang memenuhi kebutuhan hari ini tanpa menambah beban masa depan. Tujuannya bukan kesempurnaan, melainkan kejelasan dan kemampuan beradaptasi.
-date: 2026-12-26
+date: 2026-12-26T10:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

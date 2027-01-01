@@ -17,7 +17,6 @@ def main():
             items.append({
                 "slug": slug,
                 "title": meta.get("title", slug),
-                "subtitle": meta.get("subtitle", ""),
                 "description": meta.get("description", ""),
                 "date": meta.get("date", ""),
                 "status": meta.get("status", "published"),

@@ -19,9 +19,9 @@
   <header class="flex items-center justify-between gap-4">
     <a id="backLink" href="/" class="inline-flex items-center gap-1 h-7 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200"></a>
     <div class="flex items-center gap-2">
-      <button id="copyLink" type="button" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
-      <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7 min-h-[26px]"></button>
-      <button id="langToggle" type="button" class="inline-flex items-center h-7 rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+      <button id="copyLink" type="button" class="inline-flex items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 px-2 py-1.5 text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+      <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7 min-h-[26px]"></button>
+      <button id="langToggle" type="button" class="inline-flex items-center h-7 rounded-md border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
     </div>
   </header>
     <article id="aboutBody" class="mt-8 prose dark:prose-invert prose-sm sm:prose-base max-w-none"></article>
@@ -46,17 +46,17 @@
           const colEl = document.createElement('div');
           colEl.className = 'min-w-0 footer-col-dynamic';
           const heading = document.createElement('p');
-          heading.className = 'font-medium text-zinc-800 dark:text-zinc-200';
+          heading.className = 'text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200';
           heading.textContent = col.heading || '';
           colEl.appendChild(heading);
           if (col.descriptionKey && copy[col.descriptionKey]) {
             const desc = document.createElement('p');
-            desc.className = 'mt-2 text-sm text-zinc-600 dark:text-zinc-400';
+            desc.className = 'mt-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400';
             desc.textContent = copy[col.descriptionKey];
             colEl.appendChild(desc);
           }
           const list = document.createElement('ul');
-          list.className = 'mt-2 space-y-1 text-sm';
+          list.className = 'mt-2 space-y-1 text-xs sm:text-sm';
           (col.items || []).forEach(item => {
             const li = document.createElement('li');
             if (item.kind === 'repo') {
@@ -68,7 +68,7 @@
               else { li.textContent = identity.address || ''; }
             } else if (item.kind === 'product') {
               const prod = (identity.products || [])[item.index || 0];
-              if (prod) { const a = document.createElement('a'); a.href = prod.url || ''; a.target='_blank'; a.rel='noopener noreferrer'; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = prod.name || ''; li.appendChild(a); }
+              if (prod) { const a = document.createElement('a'); a.href = prod.url || ''; if (/^https?:/i.test(prod.url || '')) { a.target='_blank'; a.rel='noopener noreferrer'; } a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = prod.name || ''; li.appendChild(a); }
             } else if (item.kind === 'section') {
               const a = document.createElement('a'); a.href = item.url || ''; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; const label = (copy.sections && copy.sections[item.key]) || item.key || ''; a.textContent = label; li.appendChild(a);
             } else {

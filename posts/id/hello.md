@@ -1,7 +1,7 @@
 ---
 title: Betapa Pentingnya Developer yang Pragmatik
 description: Developer yang pragmatik fokus pada solusi yang bekerja, bukan kesempurnaan teoritis. Mereka memilih alat sederhana, mengirim fitur lebih cepat, lalu iterasi berdasarkan kebutuhan nyata. Pragmatisme menghindari over-engineering dan menjaga kode tetap mudah dirawat.
-date: 2026-12-26
+date: 2026-12-26T09:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

@@ -1,7 +1,7 @@
 ---
 title: Agent Wajib saat Vibe Coding
 description: Vibe coding berjalan cepat. Tanpa peran yang jelas, kode mudah berantakan. Empat agent wajib menjaga kualitas: planner, orkestrator, builder, dan reviewer.
-date: 2026-12-27
+date: 2026-12-27T10:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

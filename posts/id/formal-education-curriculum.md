@@ -1,7 +1,7 @@
 ---
 title: Pendidikan Formal Sering Terjebak Kurikulum
 description: Pendidikan formal sering bergerak lambat karena kurikulumnya harus melewati persetujuan terpusat dari lembaga resmi. Proses ini penting untuk standar, tetapi membuat perubahan memakan waktu lama. Sementara itu, industri bergerak sangat cepat. Teknologi, alat, dan kebutuhan kerja berubah dalam hitungan bulan, bukan tahun.
-date: 2026-12-27
+date: 2026-12-27T11:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

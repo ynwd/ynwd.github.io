@@ -1,7 +1,7 @@
 ---
 title: Urutan Pragmatis: dari Git sampai Deploy ke GCE
 description: Saya belajar bahwa aplikasi tidak lahir dari satu teknologi besar. Ia lahir dari langkah kecil yang berurutan. Mulai dari kode yang aman, antarmuka yang nyata, backend bila perlu, lalu server. Setiap langkah berhenti saat aplikasi sudah berguna.
-date: 2026-12-27
+date: 2026-12-27T12:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64

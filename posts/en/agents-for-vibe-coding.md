@@ -1,7 +1,7 @@
 ---
 title: Required Agents for Vibe Coding
 description: Vibe coding moves fast. Without clear roles, code gets messy. Four agents are essential to keep quality: planner, orchestrator, builder, and reviewer.
-date: 2026-12-27
+date: 2026-12-27T10:00:00
 status: published
 author: ynwd
 avatar: https://github.com/ynwd.png?size=64
