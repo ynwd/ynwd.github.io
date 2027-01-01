@@ -58,6 +58,13 @@
 
 <article id="post" class="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-6 prose dark:prose-invert prose-sm sm:prose-base max-w-none prose-headings:font-semibold prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100 prose-p:text-zinc-600 dark:prose-p:text-zinc-400 prose-a:text-zinc-800 dark:prose-a:text-zinc-200 prose-strong:text-zinc-800 dark:prose-strong:text-zinc-200 prose-blockquote:border-zinc-300 dark:prose-blockquote:border-zinc-700 prose-blockquote:text-zinc-600 dark:prose-blockquote:text-zinc-400 prose-li:text-zinc-600 dark:prose-li:text-zinc-400"><div class="animate-pulse space-y-3"><div class="h-4 w-3/4 rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-full rounded bg-zinc-200 dark:bg-zinc-900"></div><div class="h-4 w-5/6 rounded bg-zinc-200 dark:bg-zinc-900"></div></div></article>
 
+<nav id="postNav" class="mt-8 hidden border-t border-zinc-200 dark:border-zinc-800 pt-6" aria-label="Post navigation">
+  <div class="flex items-center justify-between gap-4">
+    <a id="prevPost" href="" class="group min-w-0 flex-1"></a>
+    <a id="nextPost" href="" class="group min-w-0 flex-1 text-right"></a>
+  </div>
+</nav>
+
 <!-- seo:related -->
 <!-- /seo:related -->
 
@@ -238,6 +245,35 @@ fetch('/site.json')
       localStorage.setItem('lang', alt);
       location.href = `/posts/${alt}/${slug}.html`;
     });
+    fetch('/posts-index.json')
+      .then(r => r.json())
+      .then(idx => {
+        const items = ((idx && idx[lang]) || []).slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+        const i = items.findIndex(item => item.slug === slug || (item.url || '').endsWith('/' + slug + '.html'));
+        const prev = i > 0 ? items[i - 1] : null;
+        const next = i >= 0 && i < items.length - 1 ? items[i + 1] : null;
+        const nav = document.getElementById('postNav');
+        const prevLink = document.getElementById('prevPost');
+        const nextLink = document.getElementById('nextPost');
+        if (!nav || (!prev && !next)) return;
+        nav.classList.remove('hidden');
+        function fill(link, item, label) {
+          if (!link) return;
+          if (!item) { link.classList.add('hidden'); link.removeAttribute('href'); link.innerHTML = ''; return; }
+          link.classList.remove('hidden');
+          link.href = item.url || '#';
+          const labelEl = document.createElement('span');
+          labelEl.className = 'block text-[11px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400';
+          labelEl.textContent = label || '';
+          const titleEl = document.createElement('span');
+          titleEl.className = 'mt-1 block truncate text-sm font-medium text-zinc-900 dark:text-zinc-100 transition group-hover:text-zinc-950 dark:group-hover:text-white';
+          titleEl.textContent = item.title || '';
+          link.replaceChildren(labelEl, titleEl);
+        }
+        fill(prevLink, prev, copy.prevPost);
+        fill(nextLink, next, copy.nextPost);
+      })
+      .catch(err => console.error(err));
     fetch('./' + slug + '.md')
       .then(r => r.text())
       .then(t => {

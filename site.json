@@ -113,6 +113,8 @@
     "repoLabel": "Repositori GitHub",
     "relatedCourses": "Kursus terkait",
     "relatedPosts": "Artikel terkait",
+    "prevPost": "Sebelumnya",
+    "nextPost": "Selanjutnya",
     "themeToggle": "Ganti tema",
     "errors": {
       "feed": "Gagal memuat feed.",
@@ -168,6 +170,8 @@
     "repoLabel": "GitHub repository",
     "relatedCourses": "Related courses",
     "relatedPosts": "Related posts",
+    "prevPost": "Previous",
+    "nextPost": "Next",
     "themeToggle": "Toggle theme",
     "errors": {
       "feed": "Failed to load feed.",
