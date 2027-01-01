@@ -26,8 +26,62 @@
   </header>
     <article id="aboutBody" class="mt-8 prose dark:prose-invert prose-sm sm:prose-base max-w-none"></article>
   </main>
+
+  <footer class="border-t border-zinc-200 dark:border-zinc-800">
+    <div class="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
+      <div id="footerGrid" class="grid grid-cols-1 gap-8 sm:grid-cols-3"></div>
+      <div class="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <p id="footerAddress" class="mt-1"></p>
+      </div>
+    </div>
+  </footer>
   <script>
     fetch('/site.json').then(r => r.json()).then(site => {
+      function renderFooterColumns(cfg, copy) {
+        const grid = document.getElementById('footerGrid');
+        if (!grid) return;
+        grid.querySelectorAll('.footer-col-dynamic').forEach(el => el.remove());
+        const identity = cfg.identity || {};
+        (copy.footerColumns || []).forEach(col => {
+          const colEl = document.createElement('div');
+          colEl.className = 'min-w-0 footer-col-dynamic';
+          const heading = document.createElement('p');
+          heading.className = 'font-medium text-zinc-800 dark:text-zinc-200';
+          heading.textContent = col.heading || '';
+          colEl.appendChild(heading);
+          if (col.descriptionKey && copy[col.descriptionKey]) {
+            const desc = document.createElement('p');
+            desc.className = 'mt-2 text-sm text-zinc-600 dark:text-zinc-400';
+            desc.textContent = copy[col.descriptionKey];
+            colEl.appendChild(desc);
+          }
+          const list = document.createElement('ul');
+          list.className = 'mt-2 space-y-1 text-sm';
+          (col.items || []).forEach(item => {
+            const li = document.createElement('li');
+            if (item.kind === 'repo') {
+              const a = document.createElement('a'); a.href = identity.repo || ''; a.target='_blank'; a.rel='noopener noreferrer'; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = copy.repoLabel || ''; li.appendChild(a);
+            } else if (item.kind === 'whatsapp') {
+              const a = document.createElement('a'); const msg = copy.whatsappGeneral || ''; a.href = `https://api.whatsapp.com/send?phone=${identity.whatsapp || ''}&text=${encodeURIComponent(msg)}`; a.target='_blank'; a.rel='noopener noreferrer'; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = copy.whatsappCta || ''; li.appendChild(a);
+            } else if (item.kind === 'address') {
+              if (identity.mapUrl) { const a = document.createElement('a'); a.href = identity.mapUrl; a.target='_blank'; a.rel='noopener noreferrer'; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = (copy.address || identity.address) || ''; li.appendChild(a); }
+              else { li.textContent = identity.address || ''; }
+            } else if (item.kind === 'product') {
+              const prod = (identity.products || [])[item.index || 0];
+              if (prod) { const a = document.createElement('a'); a.href = prod.url || ''; a.target='_blank'; a.rel='noopener noreferrer'; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = prod.name || ''; li.appendChild(a); }
+            } else if (item.kind === 'section') {
+              const a = document.createElement('a'); a.href = item.url || ''; a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; const label = (copy.sections && copy.sections[item.key]) || item.key || ''; a.textContent = label; li.appendChild(a);
+            } else {
+              const a = document.createElement('a'); if (item.url) a.href = item.url; if (item.external) { a.target='_blank'; a.rel='noopener noreferrer'; } a.className='transition hover:text-zinc-900 dark:hover:text-zinc-300'; a.textContent = item.label || ''; li.appendChild(a);
+            }
+            list.appendChild(li);
+          });
+          colEl.appendChild(list);
+          grid.appendChild(colEl);
+        });
+        const brand = document.getElementById('footerBrand');
+        if (brand) brand.textContent = identity.handle || '';
+      }
       const storedTheme = localStorage.getItem('theme');
       if (storedTheme) document.documentElement.classList.toggle('dark', storedTheme === 'dark');
       const languages = site.languages || ['id', 'en'];
@@ -37,6 +91,21 @@
       const langToggle = document.getElementById('langToggle');
       if (langToggle) langToggle.textContent = lang.toUpperCase();
       const copy = site[lang] || {};
+      renderFooterColumns(site, copy);
+      const footerAddressEl = document.getElementById('footerAddress');
+      if (footerAddressEl) {
+        footerAddressEl.textContent = '';
+        if (site.identity && site.identity.mapUrl) {
+          const a = document.createElement('a');
+          a.href = site.identity.mapUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+          a.textContent = (copy.address || (site.identity.address || '')) || '';
+          footerAddressEl.appendChild(a);
+        } else {
+          footerAddressEl.textContent = (copy.address || (site.identity.address || '')) || '';
+        }
+        footerAddressEl.appendChild(document.createTextNode(' ' + (copy.footer || '')));
+      }
       const backLink = document.getElementById('backLink');
       if (backLink) backLink.textContent = copy.back || 'Back';
       const themeBtn = document.getElementById('theme');

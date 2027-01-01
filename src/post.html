@@ -69,6 +69,15 @@
 
 </main>
 
+<footer class="border-t border-zinc-200 dark:border-zinc-800">
+  <div class="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
+    <div id="footerGrid" class="grid grid-cols-1 gap-8 sm:grid-cols-3"></div>
+    <div class="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p id="footerAddress" class="mt-1"></p>
+    </div>
+  </div>
+</footer>
+
 <script src="/js/marked.min.js"></script>
 <script>
 const lang = document.documentElement.lang;
@@ -171,8 +180,6 @@ function renderFooterColumns(cfg, copy) {
     colEl.appendChild(list);
     grid.appendChild(colEl);
   });
-  const brand = document.getElementById('footerBrand');
-  if (brand) brand.textContent = identity.handle || '';
   const brandDesc = document.getElementById('footerBrandDesc');
   if (brandDesc) brandDesc.textContent = '';
 }
@@ -210,20 +217,20 @@ fetch('/site.json')
     }
     const footerAddress = document.getElementById('footerAddress');
     if (footerAddress) {
-    footerAddress.textContent = '';
-    if (cfg.identity.mapUrl) {
-      const a = document.createElement('a');
-      a.href = cfg.identity.mapUrl;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
-      a.textContent = (copy.address || cfg.identity.address) || '';
-      footerAddress.appendChild(a);
-    } else {
-      footerAddress.textContent = (copy.address || cfg.identity.address) || '';
+      footerAddress.textContent = '';
+      if (cfg.identity.mapUrl) {
+        const a = document.createElement('a');
+        a.href = cfg.identity.mapUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+        a.textContent = (copy.address || cfg.identity.address) || '';
+        footerAddress.appendChild(a);
+      } else {
+        footerAddress.textContent = (copy.address || cfg.identity.address) || '';
+      }
+      footerAddress.appendChild(document.createTextNode(' ' + (copy.footer || '')));
     }
-    footerAddress.appendChild(document.createTextNode(' ' + (copy.footer || '')));
-  }
     document.querySelector('meta[name="description"]').content = copy.description;
     const postKeywordsMeta = document.querySelector('meta[name="keywords"]');
     if (postKeywordsMeta) postKeywordsMeta.content = copy.keywords || '';

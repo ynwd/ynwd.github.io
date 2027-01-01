@@ -23,13 +23,104 @@
       <button id="langToggle" type="button" class="inline-flex items-center h-7 rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
     </div>
   </header>
-    <h1 id="postsTitle" class="mt-8 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
-    </h1>
-    <p id="postsSubtitle" class="mt-2 text-sm text-zinc-600 dark:text-zinc-400"></p>
-    <div id="postsList" class="mt-8 divide-y divide-zinc-200 dark:divide-zinc-800"></div>
+    <div id="postsTitleSkeleton" class="mt-8 h-8 w-2/3 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800 sm:h-10"></div>
+    <h1 id="postsTitle" class="mt-8 hidden text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl"></h1>
+    <div id="postsSubtitleSkeleton" class="mt-2 h-4 w-1/2 animate-pulse rounded bg-zinc-200 dark:bg-zinc-800"></div>
+    <p id="postsSubtitle" class="mt-2 hidden text-sm text-zinc-600 dark:text-zinc-400"></p>
+    <div id="postsList" class="mt-8 divide-y divide-zinc-200 dark:divide-zinc-800">
+      <div class="h-14 animate-pulse rounded-md bg-zinc-100 dark:bg-zinc-900"></div>
+      <div class="h-14 animate-pulse rounded-md bg-zinc-100 dark:bg-zinc-900"></div>
+      <div class="h-14 animate-pulse rounded-md bg-zinc-100 dark:bg-zinc-900"></div>
+    </div>
   </main>
+
+  <footer class="border-t border-zinc-200 dark:border-zinc-800">
+    <div class="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
+      <div id="footerGrid" class="grid grid-cols-1 gap-8 sm:grid-cols-3"></div>
+      <div class="mt-8 border-t border-zinc-200 dark:border-zinc-800 pt-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <p id="footerAddress" class="mt-1"></p>
+      </div>
+    </div>
+  </footer>
   <script>
     fetch('/site.json').then(r => r.json()).then(site => {
+      function renderFooterColumns(cfg, copy) {
+        const grid = document.getElementById('footerGrid');
+        if (!grid) return;
+        grid.querySelectorAll('.footer-col-dynamic').forEach(el => el.remove());
+        const identity = cfg.identity || {};
+        (copy.footerColumns || []).forEach(col => {
+          const colEl = document.createElement('div');
+          colEl.className = 'min-w-0 footer-col-dynamic';
+          const heading = document.createElement('p');
+          heading.className = 'font-medium text-zinc-800 dark:text-zinc-200';
+          heading.textContent = col.heading || '';
+          colEl.appendChild(heading);
+          if (col.descriptionKey && copy[col.descriptionKey]) {
+            const desc = document.createElement('p');
+            desc.className = 'mt-2 text-sm text-zinc-600 dark:text-zinc-400';
+            desc.textContent = copy[col.descriptionKey];
+            colEl.appendChild(desc);
+          }
+          const list = document.createElement('ul');
+          list.className = 'mt-2 space-y-1 text-sm';
+          (col.items || []).forEach(item => {
+            const li = document.createElement('li');
+            if (item.kind === 'repo') {
+              const a = document.createElement('a');
+              a.href = identity.repo || '';
+              a.target = '_blank'; a.rel = 'noopener noreferrer';
+              a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+              a.textContent = copy.repoLabel || '';
+              li.appendChild(a);
+            } else if (item.kind === 'whatsapp') {
+              const a = document.createElement('a');
+              const msg = copy.whatsappGeneral || '';
+              a.href = `https://api.whatsapp.com/send?phone=${identity.whatsapp || ''}&text=${encodeURIComponent(msg)}`;
+              a.target = '_blank'; a.rel = 'noopener noreferrer';
+              a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+              a.textContent = copy.whatsappCta || '';
+              li.appendChild(a);
+            } else if (item.kind === 'address') {
+              if (identity.mapUrl) {
+                const a = document.createElement('a');
+                a.href = identity.mapUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+                a.textContent = (copy.address || identity.address) || '';
+                li.appendChild(a);
+              } else { li.textContent = identity.address || ''; }
+            } else if (item.kind === 'product') {
+              const prod = (identity.products || [])[item.index || 0];
+              if (prod) {
+                const a = document.createElement('a');
+                a.href = prod.url || ''; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+                a.textContent = prod.name || '';
+                li.appendChild(a);
+              }
+            } else if (item.kind === 'section') {
+              const a = document.createElement('a');
+              a.href = item.url || '';
+              a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+              const label = (copy.sections && copy.sections[item.key]) || item.key || '';
+              a.textContent = label;
+              li.appendChild(a);
+            } else {
+              const a = document.createElement('a');
+              if (item.url) a.href = item.url;
+              if (item.external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+              a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+              a.textContent = item.label || '';
+              li.appendChild(a);
+            }
+            list.appendChild(li);
+          });
+          colEl.appendChild(list);
+          grid.appendChild(colEl);
+        });
+        const brand = document.getElementById('footerBrand');
+        if (brand) brand.textContent = identity.handle || '';
+      }
       const languages = site.languages || [document.documentElement.lang];
       const langToggle = document.getElementById('langToggle');
       let postsIndex = {};
@@ -47,12 +138,31 @@
         const lt = document.getElementById('langToggle');
         if (lt) lt.textContent = lang.toUpperCase();
         const titleEl = document.getElementById('postsTitle');
-        if (titleEl) titleEl.textContent = title;
+        const titleSkeleton = document.getElementById('postsTitleSkeleton');
+        if (titleEl) { titleEl.textContent = title; titleEl.classList.remove('hidden'); }
+        if (titleSkeleton) titleSkeleton.classList.add('hidden');
         const subtitleEl = document.getElementById('postsSubtitle');
-        if (subtitleEl) subtitleEl.textContent = tagFilter ? '' : (copy.postsSubtitle || copy.subtitle || '');
+        const subtitleSkeleton = document.getElementById('postsSubtitleSkeleton');
+        if (subtitleEl) { subtitleEl.textContent = tagFilter ? '' : (copy.postsSubtitle || copy.subtitle || ''); subtitleEl.classList.remove('hidden'); }
+        if (subtitleSkeleton) subtitleSkeleton.classList.add('hidden');
         if (langToggle) {
           const idx = languages.indexOf(lang);
           langToggle.textContent = lang.toUpperCase();
+        }
+        renderFooterColumns(site, copy);
+        const footerAddressEl = document.getElementById('footerAddress');
+        if (footerAddressEl) {
+          footerAddressEl.textContent = '';
+          if (site.identity && site.identity.mapUrl) {
+            const a = document.createElement('a');
+            a.href = site.identity.mapUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            a.className = 'transition hover:text-zinc-900 dark:hover:text-zinc-300';
+            a.textContent = (copy.address || (site.identity.address || '')) || '';
+            footerAddressEl.appendChild(a);
+          } else {
+            footerAddressEl.textContent = (copy.address || (site.identity.address || '')) || '';
+          }
+          footerAddressEl.appendChild(document.createTextNode(' ' + (copy.footer || '')));
         }
         renderPosts(lang);
       }
@@ -84,7 +194,10 @@
           row.className = 'block py-4 transition hover:text-zinc-900 dark:hover:text-zinc-200';
           row.innerHTML = `
         <div class="flex items-start gap-3">
-          <img src="${item.avatar || ''}" alt="" class="h-8 w-8 rounded-full object-cover">
+          <span class="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-zinc-300 dark:bg-zinc-700">
+            <span class="absolute inset-0 animate-pulse rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+            <img src="${item.avatar || ''}" alt="" class="absolute inset-0 hidden h-full w-full rounded-full object-cover" onload="this.classList.remove('hidden'); if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden');" onerror="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden');">
+          </span>
           <div class="flex-1">
             <h2 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">${item.title || ''}</h2>
             <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">${item.description || ''}</p>
@@ -93,6 +206,12 @@
         </div>
       `;
           list.appendChild(row);
+          row.querySelectorAll('img').forEach(img => {
+            if (img.complete && img.naturalWidth > 0) {
+              img.classList.remove('hidden');
+              if (img.previousElementSibling) img.previousElementSibling.classList.add('hidden');
+            }
+          });
         });
       }
       const storedTheme = localStorage.getItem('theme');

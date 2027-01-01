@@ -38,6 +38,8 @@ def main():
             text = set_attr(text, "siteCta" + str(index), "href", product["url"])
 
     org = organization()
+    if copy.get("description"):
+        org["description"] = copy["description"]
     if copy.get("keywords"):
         org["keywords"] = copy["keywords"]
     if IDENTITY.get("whatsapp"):
@@ -58,6 +60,7 @@ def main():
                 "@type": "WebSite",
                 "name": SITE_NAME,
                 "url": BASE + "/",
+                "description": copy.get("description", ""),
                 "inLanguage": LOCALES.get(DEFAULT_LANG, DEFAULT_LANG),
             },
             org,
