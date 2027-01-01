@@ -12,3 +12,5 @@ __pycache__/
 /og-image.png
 /sitemap.xml
 /robots.txt
+/posts.html
+/posts-index.json

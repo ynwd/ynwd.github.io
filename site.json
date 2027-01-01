@@ -12,7 +12,6 @@
   "dateMarker": "📅",
   "headingMarker": "# ",
   "ogImage": "/og-image.png",
-  "coursesMaxParticipants": 3,
   "icons": {
     "external": "↗",
     "dot": "·",
@@ -27,7 +26,10 @@
     "gatralaya": "<svg class='h-3' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 700'><path fill='currentColor' fill-rule='evenodd' d='M100 0h600v100h100v500h-100v100h-600v-100h-100v-500h100z M200 200h600v100h-500v100h300v100h-400z'/></svg>",
     "courses": "<svg class='h-3.5 w-3.5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M22 9l-10 -4l-10 4l10 4l10 -4v6'/><path d='M6 10.6v5.4a6 3 0 0 0 12 0v-5.4'/></svg>",
     "feeds": "<svg class='h-3.5 w-3.5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'/><path d='M4 4a16 16 0 0 1 16 16'/><path d='M4 11a9 9 0 0 1 9 9'/></svg>",
-    "useCases": "<svg class='h-3.5 w-3.5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 6h11'/><path d='M9 12h11'/><path d='M9 18h11'/><path d='M5 6l0 .01'/><path d='M5 12l0 .01'/><path d='M5 18l0 .01'/></svg>"
+    "useCases": "<svg class='h-3.5 w-3.5' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 6h11'/><path d='M9 12h11'/><path d='M9 18h11'/><path d='M5 6l0 .01'/><path d='M5 12l0 .01'/><path d='M5 18l0 .01'/></svg>",
+    "code": "<svg class=\"h-4 w-4 shrink-0\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/><path d=\"M7 8l-4 4l4 4\"/><path d=\"M17 8l4 4l-4 4\"/><path d=\"M14 4l-4 16\"/></svg>",
+    "clipboardList": "<svg class=\"h-4 w-4 shrink-0\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/><path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\"/><path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\"/><path d=\"M9 12l.01 0\"/><path d=\"M13 12l2 0\"/><path d=\"M9 16l.01 0\"/><path d=\"M13 16l2 0\"/></svg>",
+    "article": "<svg class=\"h-4 w-4 shrink-0\" xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/><path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12\"/><path d=\"M7 8h10\"/><path d=\"M7 12h10\"/><path d=\"M7 16h10\"/></svg>"
   },
   "identity": {
     "handle": "@ynwd",
@@ -39,7 +41,21 @@
     "mapUrl": "https://maps.app.goo.gl/fgmtQe3u8bejTgrg7",
     "mapEmbed": "https://maps.google.com/maps?q=Gatralaya.com+%E2%80%94+Kursus+Coding+Tulungagung&output=embed",
     "products": [
-      { "name": "Gatralaya.com", "url": "https://gatralaya.com" }
+      {
+        "name": "Kursus Coding & AI",
+        "url": "https://gatralaya.github.io",
+        "icon": "code"
+      },
+      {
+        "name": "Project Management",
+        "url": "https://gatralaya.com",
+        "icon": "clipboardList"
+      },
+      {
+        "name": "Artikel Pragmatis",
+        "url": "/posts.html",
+        "icon": "article"
+      }
     ],
     "addressParts": {
       "streetAddress": "Desa Ketanon, Kecamatan Kedungwaru",
@@ -49,36 +65,19 @@
     }
   },
   "id": {
-    "title": "Rekayasa Aplikasi Tepat Guna",
+    "title": "Rekayasa Aplikasi Praktis",
+    "postsTitle": "Artikel",
+    "postsSubtitle": "Semua tulisan.",
     "seoTitle": "Kursus Coding, Programming dan AI Privat Offline Tulungagung | ynwd",
-    "coursesSeoTitle": "Kursus Coding Tulungagung: {title} | Kursus Programming Tulungagung | {site}",
-    "subtitle": "Skip hafalan & slide panjang. Praktik selesaikan masalah nyata dengan kecerdasan buatan, langsung dari kasus sehari-hari.",
+    "subtitle": "Belajar coding lewat praktik nyata dan AI, bukan hafalan.",
+    "ctaLabels": [
+      "Kursus Coding & AI",
+      "Project Management",
+      "Artikel Pragmatis"
+    ],
     "footer": "Dengan pendekatan praktis. © 2026",
     "address": "Dibuat di Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, Propinsi Jawa Timur.",
-    "footerColumns": [
-      {
-        "heading": "Sumber Daya",
-        "items": [
-          { "kind": "section", "key": "feed", "url": "/feeds.html" },
-          { "kind": "section", "key": "useCase", "url": "/usecases.html" },
-          { "kind": "repo" }
-        ]
-      },
-      {
-        "heading": "Produk & Layanan",
-        "items": [
-          { "kind": "product", "index": 0 },
-          { "label": "Kursus Koding & AI Pragmatis", "url": "/courses.html" }
-        ]
-      },
-      {
-        "heading": "Kontak",
-        "items": [
-          { "kind": "whatsapp" },
-          { "label": "Tentang", "url": "/about.html" }
-        ]
-      }
-    ],
+    "footerColumns": [],
     "description": "Kursus coding, programming, dan AI privat offline: HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Node.js, Bun, Nest.js, dan Golang di Tulungagung, Jawa Timur. Setiap kelas terintegrasi prompt, vibe coding, dan kecerdasan buatan, lengkap dengan panduan dan repositori proyek.",
     "keywords": "Kursus Coding Tulungagung, Kursus Programming Tulungagung, Les Programming Tulungagung, kursus coding Tulungagung, les coding Tulungagung, kursus privat programming, belajar programming Tulungagung, kecerdasan buatan, AI, prompt, vibe coding",
     "sections": {
@@ -87,17 +86,6 @@
       "courses": "Kursus",
       "useCase": "Kasus Penggunaan"
     },
-    "useCases": [
-      { "slug": "employee-attendance", "title": "Absensi karyawan", "description": "Catat jam masuk dan keluar, rekap otomatis per bulan.", "thumbnail": "/usecases/thumbnails/employee-attendance.svg" },
-      { "slug": "small-shop-pos", "title": "Kasir toko kecil", "description": "Input barang, hitung total, cetak struk.", "thumbnail": "/usecases/thumbnails/small-shop-pos.svg" },
-      { "slug": "inventory-tracking", "title": "Stok barang", "description": "Pantau stok masuk dan keluar, peringatan stok minimum.", "thumbnail": "/usecases/thumbnails/inventory-tracking.svg" },
-      { "slug": "daily-finances", "title": "Keuangan harian", "description": "Catat pemasukan dan pengeluaran, lihat ringkasan.", "thumbnail": "/usecases/thumbnails/daily-finances.svg" },
-      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Balas otomatis dan catat interaksi pelanggan.", "thumbnail": "/usecases/thumbnails/whatsapp-bot.svg" },
-      { "slug": "crm", "title": "Customer Relationship Management", "description": "Catat pelanggan, interaksi, dan tindak lanjut dalam satu tempat.", "thumbnail": "/usecases/thumbnails/crm.svg" },
-      { "slug": "user-management", "title": "Manajemen pengguna", "description": "Kelola akun, peran, dan izin akses pengguna dalam satu tempat.", "thumbnail": "/usecases/thumbnails/user-management.svg" },
-      { "slug": "posts-management", "title": "Manajemen postingan", "description": "Kelola postingan, kategori, dan status publikasi dalam satu tempat.", "thumbnail": "/usecases/thumbnails/posts-management.svg" },
-      { "slug": "tasks-management", "title": "Manajemen tugas", "description": "Kelola tugas, prioritas, dan tenggat waktu dalam satu tempat.", "thumbnail": "/usecases/thumbnails/tasks-management.svg" }
-    ],
     "back": "Beranda",
     "close": "Tutup",
     "share": "Salin tautan",
@@ -122,64 +110,22 @@
       "post": "Gagal memuat artikel.",
       "courses": "Gagal memuat kursus.",
       "course": "Gagal memuat kursus."
-    },
-    "faq": {
-      "heading": "FAQ",
-      "items": [
-        {
-          "q": "Apakah kursus berjalan offline?",
-          "a": "Ya. Kursus coding Tulungagung berjalan privat offline di Tulungagung, Jawa Timur. Maksimal 3 peserta per kelas, bisa juga 1 orang."
-        },
-        {
-          "q": "Apakah cocok untuk pemula?",
-          "a": "Bisa. Materi dimulai dari dasar dan disesuaikan dengan kemampuan peserta."
-        },
-        {
-          "q": "Apakah memakai kecerdasan buatan?",
-          "a": "Ya. Setiap kelas terintegrasi prompt, vibe coding, dan kecerdasan buatan untuk menyelesaikan masalah nyata."
-        },
-        {
-          "q": "Berapa biaya dan durasinya?",
-          "a": "Harga dan durasi disepakati saat konsultasi via WhatsApp. Harga berlaku untuk maksimal 3 peserta."
-        },
-        {
-          "q": "Di mana lokasi kursus?",
-          "a": "Di Tulungagung, Jawa Timur. Alamat lengkap dikirim saat konfirmasi jadwal."
-        }
-      ]
     }
   },
   "en": {
-    "title": "Build Apps That Fit the Need",
+    "title": "Build Practical Apps",
+    "postsTitle": "Posts",
+    "postsSubtitle": "All posts.",
     "seoTitle": "Private Offline Coding, Programming and AI Courses in Tulungagung | ynwd",
-    "coursesSeoTitle": "Programming Course in Tulungagung: {title} | Coding Lessons | {site}",
-    "subtitle": "Skip memorization and long slides. Practice solving real problems with AI, straight from everyday cases.",
+    "subtitle": "Learn coding through real practice and AI, not memorization.",
+    "ctaLabels": [
+      "Coding & AI Course",
+      "Project Management",
+      "Pragmatic Articles"
+    ],
     "footer": "With a practical approach. © 2026",
     "address": "Built in Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, East Java Province.",
-    "footerColumns": [
-      {
-        "heading": "Resources",
-        "items": [
-          { "kind": "section", "key": "feed", "url": "/feeds.html" },
-          { "kind": "section", "key": "useCase", "url": "/usecases.html" },
-          { "kind": "repo" }
-        ]
-      },
-      {
-        "heading": "Products & Services",
-        "items": [
-          { "kind": "product", "index": 0 },
-          { "label": "Pragmatic Coding & AI Course", "url": "/courses.html" }
-        ]
-      },
-      {
-        "heading": "Contact",
-        "items": [
-          { "kind": "whatsapp" },
-          { "label": "About", "url": "/about.html" }
-        ]
-      }
-    ],
+    "footerColumns": [],
     "description": "Private offline coding, programming, and AI courses: HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Node.js, Bun, Nest.js, and Golang in Tulungagung, East Java. Every class integrates prompt, vibe coding, and artificial intelligence, complete with guides and project repositories.",
     "keywords": "Programming course Tulungagung, coding lessons Tulungagung, private programming course, learn coding Tulungagung, artificial intelligence, AI, prompt, vibe coding",
     "sections": {
@@ -188,17 +134,6 @@
       "courses": "Courses",
       "useCase": "Use Cases"
     },
-    "useCases": [
-      { "slug": "employee-attendance", "title": "Employee attendance", "description": "Record check-in and check-out, auto monthly recap.", "thumbnail": "/usecases/thumbnails/employee-attendance.svg" },
-      { "slug": "small-shop-pos", "title": "Small shop POS", "description": "Enter items, calculate totals, print receipts.", "thumbnail": "/usecases/thumbnails/small-shop-pos.svg" },
-      { "slug": "inventory-tracking", "title": "Inventory tracking", "description": "Track stock in and out, low-stock alerts.", "thumbnail": "/usecases/thumbnails/inventory-tracking.svg" },
-      { "slug": "daily-finances", "title": "Daily finances", "description": "Record income and expenses, view summary.", "thumbnail": "/usecases/thumbnails/daily-finances.svg" },
-      { "slug": "whatsapp-bot", "title": "WhatsApp Bot", "description": "Auto-reply and log customer interactions.", "thumbnail": "/usecases/thumbnails/whatsapp-bot.svg" },
-      { "slug": "crm", "title": "Customer Relationship Management", "description": "Record customers, interactions, and follow-ups in one place.", "thumbnail": "/usecases/thumbnails/crm.svg" },
-      { "slug": "user-management", "title": "User management", "description": "Manage user accounts, roles, and access permissions in one place.", "thumbnail": "/usecases/thumbnails/user-management.svg" },
-      { "slug": "posts-management", "title": "Posts management", "description": "Manage posts, categories, and publication status in one place.", "thumbnail": "/usecases/thumbnails/posts-management.svg" },
-      { "slug": "tasks-management", "title": "Tasks management", "description": "Manage tasks, priorities, and deadlines in one place.", "thumbnail": "/usecases/thumbnails/tasks-management.svg" }
-    ],
     "back": "Home",
     "close": "Close",
     "share": "Copy link",
@@ -223,31 +158,6 @@
       "post": "Failed to load post.",
       "courses": "Failed to load courses.",
       "course": "Failed to load course."
-    },
-    "faq": {
-      "heading": "FAQ",
-      "items": [
-        {
-          "q": "Is the course offline?",
-          "a": "Yes. Courses run as private offline sessions in Tulungagung, East Java. Up to 3 participants per class, 1 person is fine."
-        },
-        {
-          "q": "Is it suitable for beginners?",
-          "a": "Yes. The material starts from the basics and adapts to the participant's level."
-        },
-        {
-          "q": "Does it use artificial intelligence?",
-          "a": "Yes. Every class integrates prompt, vibe coding, and artificial intelligence to solve real problems."
-        },
-        {
-          "q": "What about price and duration?",
-          "a": "Price and duration are agreed during a WhatsApp consultation. Price covers up to 3 participants."
-        },
-        {
-          "q": "Where is the course located?",
-          "a": "In Tulungagung, East Java. The full address is sent when the schedule is confirmed."
-        }
-      ]
     }
   }
 }

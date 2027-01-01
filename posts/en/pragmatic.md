@@ -1,8 +1,13 @@
 ---
-tags: pragmatic, developer, productivity
+title: Good Enough Code
+subtitle: Good enough code meets today's needs without adding unnecessary future burden. The goal is not perfection, but clarity and adaptability.
+description: Good enough code meets today's needs without adding unnecessary future burden. The goal is not perfection, but clarity and adaptability.
+descripsi: Good enough code meets today's needs without adding unnecessary future burden. The goal is not perfection, but clarity and adaptability.
 date: 2026-12-26
+status: published
+author: ynwd
+avatar: https://github.com/ynwd.png?size=64
 ---
-
 # Good Enough Code
 
 📅 December 26, 2026

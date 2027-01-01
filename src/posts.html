@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="/dist/output.css">
+</head>
+
+<body class="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-200">
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 -left-24 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl"></div>
+    <div class="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"></div>
+  </div>
+<main class="relative mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-14">
+  <header class="flex items-center justify-between gap-4">
+    <a id="backLink" href="/" class="inline-flex items-center gap-1 h-7 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200"></a>
+    <div class="flex items-center gap-2">
+      <button id="copyLink" type="button" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+      <a id="gatralayaLink" href="https://gatralaya.com" target="_blank" rel="noopener noreferrer" aria-label="Gatralaya" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7 min-h-[26px]"></a>
+      <button id="theme" type="button" aria-label="" class="inline-flex items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1.5 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200 min-w-7 min-h-[26px]"></button>
+      <button id="langToggle" type="button" class="inline-flex items-center h-7 rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-1 text-[11px] sm:text-xs font-medium tracking-wide text-zinc-600 dark:text-zinc-400 transition hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200"></button>
+    </div>
+  </header>
+    <h1 id="postsTitle" class="mt-8 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
+    </h1>
+    <p id="postsSubtitle" class="mt-2 text-sm text-zinc-600 dark:text-zinc-400"></p>
+    <div id="postsList" class="mt-8 divide-y divide-zinc-200 dark:divide-zinc-800"></div>
+  </main>
+  <script>
+    fetch('/site.json').then(r => r.json()).then(site => {
+      const languages = site.languages || [document.documentElement.lang];
+      const langToggle = document.getElementById('langToggle');
+      let postsIndex = {};
+      fetch('/posts-index.json').then(r => r.json()).then(idx => {
+        postsIndex = idx || {};
+        renderPosts(document.documentElement.lang);
+      }).catch(err => console.error(err));
+      function renderLanguage(lang) {
+        document.documentElement.lang = lang;
+        const copy = site[lang] || {};
+        const title = copy.postsTitle || copy.title || 'Posts';
+        document.title = title;
+        const backLink = document.getElementById('backLink');
+        if (backLink) backLink.textContent = copy.back || 'Back';
+        const lt = document.getElementById('langToggle');
+        if (lt) lt.textContent = lang.toUpperCase();
+        const titleEl = document.getElementById('postsTitle');
+        if (titleEl) titleEl.textContent = title;
+        const subtitleEl = document.getElementById('postsSubtitle');
+        if (subtitleEl) subtitleEl.textContent = copy.postsSubtitle || copy.subtitle || '';
+        if (langToggle) {
+          const idx = languages.indexOf(lang);
+          langToggle.textContent = lang.toUpperCase();
+        }
+        renderPosts(lang);
+      }
+      function renderPosts(lang) {
+        const list = document.getElementById('postsList');
+        if (!list) return;
+        list.innerHTML = '';
+        const items = (postsIndex[lang] || []);
+        items.forEach(item => {
+          const row = document.createElement('a');
+          row.href = item.url || '#';
+          row.className = 'block py-4 transition hover:text-zinc-900 dark:hover:text-zinc-200';
+          const status = item.status ? ` · ${item.status}` : '';
+          row.innerHTML = `
+        <div class="flex items-start gap-3">
+          <img src="${item.avatar || ''}" alt="${item.author || ''}" class="h-8 w-8 rounded-full object-cover">
+          <div class="flex-1">
+            <h2 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">${item.title || ''}</h2>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">${item.subtitle || item.description || ''}</p>
+            <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-500">${item.date || ''}${status} · ${item.author || ''}</p>
+          </div>
+        </div>
+      `;
+          list.appendChild(row);
+        });
+      }
+      const storedTheme = localStorage.getItem('theme');
+      if (storedTheme) document.documentElement.classList.toggle('dark', storedTheme === 'dark');
+      let currentLang = localStorage.getItem('lang');
+      if (!languages.includes(currentLang)) currentLang = languages[0];
+      renderLanguage(currentLang);
+      const themeBtn = document.getElementById('theme');
+      const copyBtn = document.getElementById('copyLink');
+      const gatLink = document.getElementById('gatralayaLink');
+      if (gatLink) {
+        const prod = (site.identity.products || [])[0];
+        if (prod) { gatLink.href = prod.url; gatLink.setAttribute('aria-label', prod.name); }
+        gatLink.innerHTML = site.icons.gatralaya || '';
+      }
+      if (themeBtn) {
+        themeBtn.innerHTML = document.documentElement.classList.contains('dark') ? site.icons.sun : site.icons.moon;
+        if (!themeBtn.dataset.bound) {
+          themeBtn.dataset.bound = '1';
+          themeBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeBtn.innerHTML = isDark ? site.icons.sun : site.icons.moon;
+          });
+        }
+      }
+      if (copyBtn) {
+        copyBtn.innerHTML = '<svg class="h-3 w-3" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></svg>';
+        copyBtn.addEventListener('click', () => { navigator.clipboard.writeText(location.href); });
+      }
+      if (langToggle) {
+        langToggle.addEventListener('click', () => {
+          const idx = languages.indexOf(document.documentElement.lang);
+          const next = languages[(idx + 1) % languages.length];
+          localStorage.setItem('lang', next);
+          renderLanguage(next);
+        });
+      }
+    }).catch(err => console.error(err));
+  </script>
+</body>
+
+</html>

@@ -14,6 +14,7 @@ from seo import (
     SITE_NAME,
     apply_common,
     organization,
+    set_attr,
     set_jsonld,
     set_meta,
 )
@@ -31,19 +32,10 @@ def main():
         image_alt=copy["title"],
     )
     text = set_meta(text, "name", "keywords", copy.get("keywords", ""), required=False)
-
-    courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
-    items = []
-    position = 1
-    for lang in LANGS:
-        for course in courses.get(lang, []):
-            items.append({
-                "@type": "ListItem",
-                "position": position,
-                "url": f"{BASE}/courses/{lang}/{course['slug']}.html",
-                "name": course["title"],
-            })
-            position += 1
+    products = IDENTITY.get("products") or []
+    for index, product in enumerate(products):
+        if product.get("url"):
+            text = set_attr(text, "siteCta" + str(index), "href", product["url"])
 
     org = organization()
     if copy.get("keywords"):
@@ -69,25 +61,6 @@ def main():
                 "inLanguage": LOCALES.get(DEFAULT_LANG, DEFAULT_LANG),
             },
             org,
-            {
-                "@type": "ItemList",
-                "name": copy["sections"]["courses"],
-                "itemListElement": items,
-            },
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": item["q"],
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": item["a"],
-                        },
-                    }
-                    for item in copy.get("faq", {}).get("items", [])
-                ],
-            },
         ],
     }
     text = set_jsonld(text, structured)

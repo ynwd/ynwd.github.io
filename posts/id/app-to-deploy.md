@@ -1,8 +1,13 @@
 ---
-tags: deployment, app, devops, gce
+title: Urutan Pragmatis: dari Git sampai Deploy ke GCE
+subtitle: Saya belajar bahwa aplikasi tidak lahir dari satu teknologi besar. Ia lahir dari langkah kecil yang berurutan. Mulai dari kode yang aman, antarmuka yang nyata, backend bila perlu, lalu server. Setiap langkah berhenti saat aplikasi sudah berguna.
+description: Saya belajar bahwa aplikasi tidak lahir dari satu teknologi besar. Ia lahir dari langkah kecil yang berurutan. Mulai dari kode yang aman, antarmuka yang nyata, backend bila perlu, lalu server. Setiap langkah berhenti saat aplikasi sudah berguna.
+descripsi: Saya belajar bahwa aplikasi tidak lahir dari satu teknologi besar. Ia lahir dari langkah kecil yang berurutan. Mulai dari kode yang aman, antarmuka yang nyata, backend bila perlu, lalu server. Setiap langkah berhenti saat aplikasi sudah berguna.
 date: 2026-12-27
+status: published
+author: ynwd
+avatar: https://github.com/ynwd.png?size=64
 ---
-
 # Urutan Pragmatis: dari Git sampai Deploy ke GCE
 
 📅 27 Desember 2026

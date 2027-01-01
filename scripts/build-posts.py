@@ -94,21 +94,7 @@ def main():
             }
             text = set_jsonld(text, {k: v for k, v in structured.items() if v})
 
-            post_text = (ROOT / "posts" / lang / f"{slug}.md").read_text(encoding="utf-8")
-            related = related_courses(lang, post_text)
-            if related:
-                links = "".join(
-                    f'<a href="/courses/{lang}/{c["slug"]}.html" class="block py-3 text-sm text-zinc-600 dark:text-zinc-400 transition hover:text-zinc-900 dark:hover:text-zinc-200">{html.escape(c["title"])}</a>'
-                    for c in related
-                )
-                section = (
-                    f'<section class="mt-8">\n'
-                    f'  <h2 class="border-b border-zinc-200 dark:border-zinc-800 pb-2 text-[11px] sm:text-xs font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-400">{html.escape(SITE[lang].get("relatedCourses", ""))}</h2>\n'
-                    f'  <div class="divide-y divide-zinc-200 dark:divide-zinc-800/70">{links}</div>\n'
-                    f'</section>'
-                )
-            else:
-                section = ""
+            section = ""
             text = re.sub(
                 r"<!-- seo:related -->.*?<!-- /seo:related -->",
                 lambda _: section,
