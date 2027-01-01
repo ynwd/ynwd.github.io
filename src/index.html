@@ -43,7 +43,11 @@
     </div>
   </div>
 </div>
-<main class="relative mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-5 py-10 text-center sm:px-6 sm:py-14">
+<a id="siteBanner" href="" target="_blank" rel="noopener noreferrer" class="fixed top-0 left-0 right-0 z-40 flex w-full items-center justify-center gap-2 bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700">
+  <span id="siteBannerText"></span>
+  <span id="siteBannerCta" class="inline-flex items-center rounded-full bg-white px-3 py-1 text-xs font-medium text-blue-600"></span>
+</a>
+<main class="relative mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-5 pt-16 pb-10 text-center sm:px-6 sm:pt-20 sm:pb-14">
   <header class="flex w-full items-center justify-between gap-4">
     <a id="siteProfileLink" href="" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3">
       <span class="relative h-6 w-6 shrink-0 overflow-hidden rounded-full bg-zinc-200 ring-1 ring-zinc-200 dark:bg-zinc-800 dark:ring-zinc-800">
@@ -118,6 +122,18 @@ fetch('/site.json').then(r => r.json()).then(site => {
     if (feedHeading) feedHeading.textContent = (copy.sections && copy.sections.feed) || 'Feed';
     renderHomeFeed(lang);
     const products = (site.identity && site.identity.products) || [];
+    const bannerEl = document.getElementById('siteBanner');
+    const bannerTextEl = document.getElementById('siteBannerText');
+    const bannerCtaEl = document.getElementById('siteBannerCta');
+    if (bannerTextEl) bannerTextEl.textContent = copy.banner || '';
+    if (bannerCtaEl) bannerCtaEl.textContent = copy.visit || '';
+    if (bannerEl) {
+      const prod0 = products[0];
+      if (prod0 && prod0.url) bannerEl.href = prod0.url;
+      bannerEl.classList.toggle('hidden', !copy.banner);
+      const mainEl = document.querySelector('main');
+      if (mainEl && bannerEl) mainEl.style.paddingTop = (bannerEl.offsetHeight + 16) + 'px';
+    }
     const labels = copy.ctaLabels || [];
     const modal = document.getElementById('ctaModal');
     const modalImg = document.getElementById('ctaModalImage');
@@ -194,7 +210,7 @@ fetch('/site.json').then(r => r.json()).then(site => {
     const list = document.getElementById('homeFeed');
     if (!list) return;
     list.innerHTML = '';
-    const items = (postsIndex[lang] || []).slice(0, 3);
+    const items = (postsIndex[lang] || []).slice(0, 2);
     items.forEach(item => {
       const row = document.createElement('a');
       row.href = item.url || '#';
@@ -218,12 +234,6 @@ fetch('/site.json').then(r => r.json()).then(site => {
   renderLanguage(currentLang);
   const themeBtn = document.getElementById('theme');
   const copyBtn = document.getElementById('copyLink');
-  const gatLink = document.getElementById('gatralayaLink');
-  if (gatLink) {
-    const prod = (site.identity.products || [])[0];
-    if (prod) { gatLink.href = prod.url; gatLink.setAttribute('aria-label', prod.name); }
-    gatLink.innerHTML = site.icons.gatralaya || '';
-  }
   if (themeBtn) {
     themeBtn.innerHTML = document.documentElement.classList.contains('dark') ? site.icons.sun : site.icons.moon;
     if (!themeBtn.dataset.bound) {
