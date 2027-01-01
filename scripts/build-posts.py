@@ -40,6 +40,9 @@ def main():
             url = f"{BASE}/posts/{lang}/{slug}.html"
             text = template.replace("{{LANG}}", lang)
             text = apply_common(text, title=title, description=description, url=url, image_alt=title)
+            post_image = f"{BASE}/posts/{lang}/{slug}.png"
+            text = set_meta(text, "property", "og:image", post_image)
+            text = set_meta(text, "name", "twitter:image", post_image, required=False)
             text = set_meta(text, "name", "keywords", SITE[lang].get("keywords", ""), required=False)
             text = set_meta(text, "property", "og:locale", LOCALES.get(lang, lang))
             if alt_locale:
