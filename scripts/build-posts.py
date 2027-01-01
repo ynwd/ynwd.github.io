@@ -17,6 +17,7 @@ from seo import (
     SITE_NAME,
     apply_common,
     post_content,
+    split_frontmatter,
     related_courses,
     related_posts,
     set_alternates,
@@ -49,6 +50,10 @@ def main():
                 text = set_meta(text, "property", "og:locale:alternate", alt_locale)
             text = set_meta(text, "property", "article:published_time", iso_date)
             text = set_meta(text, "property", "article:author", IDENTITY["url"])
+            raw_for_author = (ROOT / "posts" / lang / f"{slug}.md").read_text(encoding="utf-8")
+            author_meta, _ = split_frontmatter(raw_for_author)
+            author_name = author_meta.get("author", IDENTITY["handle"].lstrip("@"))
+            text = set_meta(text, "name", "author", author_name, required=False)
             text = set_attr(text, "postDate", "datetime", iso_date)
 
             alternates = [
