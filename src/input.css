@@ -77,6 +77,24 @@
   height: 6px;
 }
 
+/* Keyboard focus visibility for all interactive elements. */
+:focus-visible {
+  outline: 2px solid rgb(113 113 122);
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Harmonize prose dividers with the modal border color (subtle). */
 .prose hr {
   border-color: rgb(228 228 231);
