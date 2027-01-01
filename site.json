@@ -85,29 +85,45 @@
       "Artikel Pragmatis",
       "Tentang"
     ],
-    "footer": "Dengan pendekatan praktis. © 2026",
+    "footer": "Dengan pendekatan pragmatis. © 2026",
     "address": "Dibuat di Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, Propinsi Jawa Timur.",
     "footerColumns": [
       {
         "heading": "@ynwd",
         "descriptionKey": "subtitle",
         "items": [
-          { "kind": "product", "index": 3 }
+          {
+            "kind": "product",
+            "index": 3
+          }
         ]
       },
       {
         "heading": "Tautan",
         "items": [
-          { "kind": "product", "index": 0 },
-          { "kind": "product", "index": 1 },
-          { "kind": "product", "index": 2 }
+          {
+            "kind": "product",
+            "index": 0
+          },
+          {
+            "kind": "product",
+            "index": 1
+          },
+          {
+            "kind": "product",
+            "index": 2
+          }
         ]
       },
       {
         "heading": "Kontak",
         "items": [
-          { "kind": "whatsapp" },
-          { "kind": "repo" }
+          {
+            "kind": "whatsapp"
+          },
+          {
+            "kind": "repo"
+          }
         ]
       }
     ],
@@ -166,29 +182,45 @@
       "Pragmatic Articles",
       "About"
     ],
-    "footer": "With a practical approach. © 2026",
+    "footer": "With a pragmatic approach. © 2026",
     "address": "Built in Desa Ketanon, Kecamatan Kedungwaru, Kabupaten Tulungagung, East Java Province.",
     "footerColumns": [
       {
         "heading": "@ynwd",
         "descriptionKey": "subtitle",
         "items": [
-          { "kind": "product", "index": 3 }
+          {
+            "kind": "product",
+            "index": 3
+          }
         ]
       },
       {
         "heading": "Links",
         "items": [
-          { "kind": "product", "index": 0 },
-          { "kind": "product", "index": 1 },
-          { "kind": "product", "index": 2 }
+          {
+            "kind": "product",
+            "index": 0
+          },
+          {
+            "kind": "product",
+            "index": 1
+          },
+          {
+            "kind": "product",
+            "index": 2
+          }
         ]
       },
       {
         "heading": "Contact",
         "items": [
-          { "kind": "whatsapp" },
-          { "kind": "repo" }
+          {
+            "kind": "whatsapp"
+          },
+          {
+            "kind": "repo"
+          }
         ]
       }
     ],
