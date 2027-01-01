@@ -33,26 +33,21 @@ def main():
                 "priority": "0.8",
             })
 
-    # Courses
-    courses = json.loads((ROOT / "courses.json").read_text(encoding="utf-8"))
-    for lang, items in courses.items():
-        for item in items:
-            urls.append({
-                "loc": f"{BASE}/courses/{lang}/{item['slug']}.html",
-                "lastmod": today,
-                "changefreq": "monthly",
-                "priority": "0.9",
-            })
+    # Posts index
+    urls.append({
+        "loc": f"{BASE}/posts.html",
+        "lastmod": today,
+        "changefreq": "weekly",
+        "priority": "0.9",
+    })
 
-    # Use cases
-    for lang in LANGS:
-        for item in SITE.get(lang, {}).get("useCases", []):
-            urls.append({
-                "loc": f"{BASE}/usecases/{lang}/{item['slug']}.html",
-                "lastmod": today,
-                "changefreq": "monthly",
-                "priority": "0.7",
-            })
+    # About
+    urls.append({
+        "loc": f"{BASE}/about.html",
+        "lastmod": today,
+        "changefreq": "monthly",
+        "priority": "0.7",
+    })
 
     # sitemap.xml
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
